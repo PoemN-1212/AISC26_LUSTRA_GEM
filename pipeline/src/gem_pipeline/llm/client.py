@@ -106,36 +106,52 @@ class GEMAdvisorLLM:
                             else:
                                 break
 
-                    print(f"[GEMAdvisorLLM] All Gemini candidate models failed. Circuit Breaker activated for 10m, switching to Ollama.")
-                    GEMAdvisorLLM._gemini_disabled_until = now + 600
+                    print(f"[GEMAdvisorLLM] All Gemini candidate models failed. Circuit Breaker activated for 60s, switching to Ollama.")
+                    GEMAdvisorLLM._gemini_disabled_until = now + 60
                 except Exception as ex:
                     print(f"[GEMAdvisorLLM] Gemini client exception: {ex}")
-                    GEMAdvisorLLM._gemini_disabled_until = now + 600
+                    GEMAdvisorLLM._gemini_disabled_until = now + 60
 
-        # 2. Thử gọi Ollama Qwen local có GPU offload
-        try:
-            payload = {
-                "model": self.ollama_model,
-                "prompt": prompt,
-                "stream": False,
-                "options": {
-                    "temperature": temperature,
-                    "num_predict": max_tokens,
-                    "num_gpu": 16,
-                    "num_ctx": 2048,
-                },
-            }
-            req = urllib.request.Request(
-                f"{self.ollama_base_url}/api/generate",
-                data=json.dumps(payload).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-            )
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                res_data = json.loads(resp.read().decode("utf-8"))
-                output = res_data.get("response", "").strip()
-                if output:
-                    return output
-        except Exception as o_err:
-            print(f"[GEMAdvisorLLM] Ollama call error: {o_err}")
+        # 2. Thử gọi Ollama Qwen local có GPU offload (tự động fallback sang model đang cài sẵn nếu thiếu qwen2.5:7b)
+        ollama_candidates = [
+            self.ollama_model,
+            "qwen2.5:7b",
+            "qwen2.5-coder:7b",
+            "qwen2.5:3b",
+            "llama3.1:8b",
+            "mistral:7b",
+        ]
+        seen_ollama = set()
+        ollama_models = [m for m in ollama_candidates if m and not (m in seen_ollama or seen_ollama.add(m))]
+
+        for o_model in ollama_models:
+            try:
+                payload = {
+                    "model": o_model,
+                    "prompt": prompt,
+                    "stream": False,
+                    "options": {
+                        "temperature": temperature,
+                        "num_predict": max_tokens,
+                        "num_gpu": 16,
+                        "num_ctx": 4096,
+                    },
+                }
+                req = urllib.request.Request(
+                    f"{self.ollama_base_url}/api/generate",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    res_data = json.loads(resp.read().decode("utf-8"))
+                    output = res_data.get("response", "").strip()
+                    if output:
+                        self.ollama_model = o_model
+                        return output
+            except Exception as o_err:
+                if "404" in str(o_err):
+                    continue
+                print(f"[GEMAdvisorLLM] Ollama call error ({o_model}): {o_err}")
+                break
 
         return ""

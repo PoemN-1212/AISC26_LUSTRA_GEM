@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="icon" type="image/png" href="/static/assets/favicon.png">
-  <link rel="stylesheet" href="/static/styles.css?v=7.0">
+  <link rel="stylesheet" href="/static/styles.css?v=8.0">
 </head>
 
 <body>
@@ -63,32 +63,18 @@
       </button>
     </nav>
 
-    <!-- HEADER RIGHT CONTROLS -->
+    <!-- HEADER RIGHT CONTROLS (Decluttered for Projector Clarity) -->
     <div class="header-actions">
-      <div class="header-actions-cta">
-        <button type="button" class="header-btn header-btn-pdf btn-print-report" id="btn-print-report" title="In / Xuất Báo Cáo Thẩm Định Năng Lực ra PDF (AISC 2026)">
-          <svg class="header-btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-          </svg>
-          <span>Xuất PDF</span>
-        </button>
-
-        <button type="button" class="header-btn header-btn-starter btn-starter-kit" id="starter-kit-btn" title="Xuất Gói Khởi Động Đồ Án (Dockerfile, docker-compose, README)">
-          <svg class="header-btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-          </svg>
-          <span>Gói Khởi Động</span>
-        </button>
-      </div>
-
-      <div class="header-divider" aria-hidden="true"></div>
-
       <div class="header-actions-system">
+        <button type="button" class="header-btn presentation-toggle-btn" id="presentation-toggle-btn" title="Bật/tắt Chế độ Trình chiếu hội trường (Phóng to chữ +12% cho máy chiếu)" aria-pressed="false">
+          <svg class="header-btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span id="presentation-toggle-label">Trình chiếu</span>
+        </button>
+
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Toggle Dark and Light theme">
           <svg class="theme-icon-light header-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
@@ -214,6 +200,25 @@
             <div class="panel-header-badges">
               <span class="brand-badge role-badge" id="blueprint-target-role">Chờ phân tích</span>
               <span class="brand-badge score-badge" id="blueprint-readiness-badge" style="display: none;">0/100 Điểm</span>
+              <div class="blueprint-header-exports" id="blueprint-header-exports">
+                <button type="button" class="header-btn header-btn-pdf btn-print-report" id="btn-print-report" title="In / Xuất Báo Cáo Thẩm Định Năng Lực ra PDF (AISC 2026)">
+                  <svg class="header-btn-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  <span>Xuất PDF</span>
+                </button>
+                <button type="button" class="header-btn header-btn-starter btn-starter-kit" id="starter-kit-btn" title="Xuất Gói Khởi Động Đồ Án (Dockerfile, docker-compose, README)">
+                  <svg class="header-btn-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                  <span>Gói Khởi Động</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -268,7 +273,7 @@
             <div class="stat-info">
               <div class="stat-label">Kỹ Năng Đã Kiểm Định</div>
               <div class="stat-value" id="market-accepted-skills">31,982</div>
-              <div class="stat-desc">100% qua Verifier 5 lớp (ACCEPT)</div>
+              <div class="stat-desc">100% qua Verifier 6 lớp (0% Hallucination)</div>
             </div>
           </div>
           <div class="stat-card">

@@ -453,17 +453,36 @@ def seed_from_file(reset: bool = True):
         insert_sql = f"""
             INSERT INTO {tbl} ({cols_str})
             VALUES %s
-            ON CONFLICT ({cfg['conflict_col']}) DO NOTHING;
+            ON CONFLICT DO NOTHING;
         """
 
-        # Chuyển đổi bản ghi thành tuple
+        # Chuyển đổi bản ghi thành tuple (tự cấp id tuần tự nếu bản ghi JSONL thiếu id)
+        max_existing_id = 0
+        if "id" in cfg["cols"]:
+            for r in records:
+                raw_id = r.get("id")
+                if raw_id is not None and raw_id != "" and raw_id != "None":
+                    try:
+                        max_existing_id = max(max_existing_id, int(raw_id))
+                    except (TypeError, ValueError):
+                        pass
+
         rows_to_insert = []
+        next_auto_id = max_existing_id + 1
+        from datetime import datetime, timezone
+        ts_cols = {"scraped_at", "cleaned_at", "created_at"}
         for r in records:
             row_vals = []
             for col in cfg["cols"]:
                 val = r.get(col)
                 if val == "None" or val == "":
                     val = None
+                if col == "id" and val is None:
+                    val = next_auto_id
+                    next_auto_id += 1
+                if col in ts_cols and isinstance(val, (int, float)) and tbl != "raw_github_projects" and tbl != "cleaned_github_projects":
+                    sec = val / 1000.0 if val > 1e11 else float(val)
+                    val = datetime.fromtimestamp(sec, tz=timezone.utc).replace(tzinfo=None)
                 row_vals.append(val)
             rows_to_insert.append(tuple(row_vals))
 
@@ -507,6 +526,9 @@ def seed_qdrant():
     if os.path.exists(market_snap) and os.path.exists(proj_snap):
         print("  ⚡ Tìm thấy file Vector Snapshots trong data/qdrant_snapshots/! Khôi phục tức thì trong vài giây...", flush=True)
         try:
+            # Xóa collection cũ (nếu khác schema Single vs Multi/Hybrid) trước khi restore snapshot
+            requests.delete(f"{qdrant_url}/collections/market_jds", timeout=15)
+            requests.delete(f"{qdrant_url}/collections/student_projects", timeout=15)
             with open(market_snap, "rb") as f1:
                 r1 = requests.post(
                     f"{qdrant_url}/collections/market_jds/snapshots/upload?priority=snapshot",

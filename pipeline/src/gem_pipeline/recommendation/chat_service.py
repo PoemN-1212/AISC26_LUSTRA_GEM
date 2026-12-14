@@ -541,5 +541,57 @@ class ChatService:
             readiness_score_info=readiness_score_info,
             previous_role=previous_role,
         )
-        return self.llm.generate_text(prompt, temperature=0.25, max_tokens=2048)
+        reply = self.llm.generate_text(prompt, temperature=0.62, max_tokens=3072)
+        if reply and reply.strip():
+            return reply
+
+        # Fallback tất định từ dữ liệu Blueprint thật để khung chat KHÔNG BAO GIỜ bị trắng
+        role = blueprint.get("target_role") or session.get("target_role") or "IT Engineer"
+        domain = blueprint.get("domain") or session.get("idea") or "Đồ án CNTT"
+        time_m = session.get("time_months", 3)
+        gap = blueprint.get("skill_gap_report") or {}
+        metrics = blueprint.get("readiness_metrics") or gap.get("metrics") or {}
+        score = metrics.get("readiness_score", 0)
+        covered = gap.get("covered_skills") or []
+        gaps = gap.get("actionable_gaps") or []
+        deferred = gap.get("deferred_or_overkill") or []
+
+        covered_names = ", ".join(f"**{c.get('skill', '')}** ({c.get('demand_pct', 0)}% JD)" for c in covered[:3] if c.get("skill"))
+        covered_block = (
+            "### Bản chất kỹ thuật & Điểm mạnh sẵn có\n\n"
+            f"Với đề tài này, bản thân bài toán đã tự nhiên giúp bạn rèn luyện nhóm năng lực nền tảng rất sát thị trường như {covered_names}. "
+            f"Đây là điểm cộng rõ rệt khi phỏng vấn vị trí **{role}**, miễn là bạn thiết kế sạch sẽ và có tài liệu kiến trúc minh bạch.\n\n"
+            if covered_names
+            else ""
+        )
+
+        rows = "\n".join(
+            f"| **{g.get('skill', '')}** | {g.get('demand_pct', 0)}% | {g.get('why_needed', '')} — *{g.get('proof_deliverable', '')}* |"
+            for g in gaps[:3]
+        )
+        table_block = (
+            "### Gaps cần lấp đầy để ghi điểm trên Git\n\n"
+            f"Để đồ án vượt khỏi mức làm bài tập môn học và tạo lợi thế thật sự khi nộp CV **{role}**, mình gợi ý bạn ưu tiên lấp 3 khoảng trống giá trị cao nhất dưới đây:\n\n"
+            "| Kỹ năng | % JD TopCV | Lý do & Bằng chứng nộp Git |\n"
+            "| :--- | :---: | :--- |\n"
+            f"{rows}\n\n"
+            if rows
+            else ""
+        )
+        warn_block = (
+            f"*(Cảnh báo: Trong quỹ thời gian {time_m} tháng, bạn nên tạm hoãn **{deferred[0].get('skill', '')}** — {deferred[0].get('reason', 'tránh sa lầy over-engineering')}. Tập trung làm chắc phần lõi kèm test và Docker sẽ ghi điểm cao hơn nhiều khi bảo vệ.)*\n\n"
+            if deferred
+            else ""
+        )
+        return (
+            f"Ý tưởng **{domain}** theo hướng **{role}** rất đáng làm luôn! Khi đối chiếu trực tiếp với dữ liệu tuyển dụng TopCV, đồ án này đạt **{score}/100 điểm thực chiến** — đủ sức tạo điểm nhấn mạnh trên Portfolio nếu bạn đi đúng trọng tâm.\n\n"
+            f"{covered_block}"
+            f"{table_block}"
+            f"{warn_block}"
+            "### Câu hỏi mở để mình đồng hành sát hơn với bạn\n\n"
+            "Để mình tinh chỉnh lộ trình thật vừa sức với bạn, bạn chia sẻ thêm giúp mình nhé:\n\n"
+            "1. Hiện tại bạn đã quen tay với ngôn ngữ hoặc công cụ nào nhất trong danh sách trên?\n"
+            "2. Bạn đang làm đồ án một mình hay theo nhóm mấy thành viên?\n"
+            "3. Bạn muốn mình đi sâu vào thiết kế kiến trúc chi tiết hay chốt kế hoạch 4 tuần đầu tiên trước?"
+        )
 

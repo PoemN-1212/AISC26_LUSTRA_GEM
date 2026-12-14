@@ -1,0 +1,479 @@
+/* ===================================================================
+   GEM v3.0 — Competition Finals Polish (AISC 2026)
+   Executive Showcase, Live Pipeline Stepper, Git File Chips,
+   Projector Presentation Mode & Market Bento Grid
+   =================================================================== */
+
+/* -------------------------------------------------------------------
+   1. HEADER DECLUTTER & PRESENTATION MODE
+   ------------------------------------------------------------------- */
+.app-header {
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 0 rgba(30, 58, 138, 0.05);
+}
+
+.presentation-toggle-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.presentation-toggle-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: var(--bg-card-hover);
+}
+
+.presentation-toggle-btn.active {
+  background: var(--gradient-gem);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.28);
+}
+
+.presentation-toggle-btn.active svg {
+  stroke: #ffffff;
+}
+
+.blueprint-header-exports {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.blueprint-header-exports.has-report {
+  opacity: 1;
+}
+
+.blueprint-header-exports .header-btn {
+  height: 28px;
+  padding: 0 0.62rem;
+  font-size: 0.73rem;
+}
+
+/* Projector-Ready Presentation Mode (+12% readability, wider canvas) */
+html[data-presentation="true"] {
+  font-size: 17.5px;
+}
+
+html[data-presentation="true"] .input-hint-row,
+html[data-presentation="true"] .market-subtab-hint {
+  display: none;
+}
+
+html[data-presentation="true"] .copilot-workspace {
+  grid-template-columns: 0.92fr 1.28fr;
+}
+
+html[data-presentation="true"] .gauge-score-value {
+  font-size: 1.85rem;
+}
+
+html[data-presentation="true"] .stat-value {
+  font-size: 1.75rem;
+}
+
+/* -------------------------------------------------------------------
+   2. EXECUTIVE SHOWCASE (EMPTY BLUEPRINT STATE)
+   ------------------------------------------------------------------- */
+.executive-showcase {
+  align-items: stretch !important;
+  text-align: left !important;
+  padding: 1.25rem !important;
+  gap: 1.1rem;
+  max-width: 100% !important;
+}
+
+.showcase-hero {
+  position: relative;
+  background: linear-gradient(145deg, rgba(30, 58, 138, 0.055) 0%, rgba(37, 99, 235, 0.035) 55%, rgba(5, 150, 105, 0.045) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.25rem;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .showcase-hero {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.14) 0%, rgba(79, 70, 229, 0.09) 60%, rgba(16, 185, 129, 0.08) 100%);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.showcase-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-gem);
+}
+
+.showcase-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+  margin-bottom: 0.45rem;
+}
+
+.showcase-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+}
+
+.showcase-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.showcase-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 0.9rem;
+}
+
+.showcase-desc code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(37, 99, 235, 0.09);
+  padding: 0.08rem 0.36rem;
+  border-radius: 4px;
+}
+
+.showcase-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.showcase-kpi {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.showcase-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.showcase-kpi-val.emerald {
+  color: var(--accent-emerald);
+}
+
+.showcase-kpi-val.indigo {
+  color: var(--accent-purple);
+}
+
+.showcase-kpi-lbl {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.showcase-pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border-highlight);
+}
+
+.pipe-node {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.pipe-node b {
+  color: var(--accent-cyan);
+}
+
+.pipe-arrow {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Enhanced 1-Click Demo Cards */
+.demo-btn-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.15rem;
+}
+
+.demo-case-tag {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.demo-case-tag.tag-blue {
+  background: rgba(37, 99, 235, 0.11);
+  color: var(--accent-cyan);
+}
+
+.demo-case-tag.tag-emerald {
+  background: rgba(5, 150, 105, 0.11);
+  color: var(--accent-emerald);
+}
+
+.demo-case-tag.tag-purple {
+  background: rgba(79, 70, 229, 0.11);
+  color: var(--accent-purple);
+}
+
+.demo-case-tag.tag-amber {
+  background: rgba(217, 119, 6, 0.13);
+  color: var(--accent-amber);
+}
+
+.demo-btn-crag {
+  border-style: dashed !important;
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+
+.demo-btn-crag:hover {
+  border-color: var(--accent-amber) !important;
+  background: rgba(217, 119, 6, 0.05) !important;
+}
+
+/* -------------------------------------------------------------------
+   3. LIVE PIPELINE TRACE STEPPER (WHILE WAITING FOR AI)
+   ------------------------------------------------------------------- */
+.pipeline-trace-card {
+  padding: 0.85rem 1rem !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid rgba(37, 99, 235, 0.24) !important;
+  box-shadow: var(--shadow-glow);
+  min-width: 280px;
+}
+
+.pipeline-trace-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pipeline-trace-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(37, 99, 235, 0.2);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.pipeline-trace-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pipeline-trace-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  opacity: 0.52;
+  transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.pipeline-step.active {
+  opacity: 1;
+  color: var(--text-primary);
+  font-weight: 600;
+  transform: translateX(2px);
+}
+
+.pipeline-step.done {
+  opacity: 0.85;
+  color: var(--accent-emerald);
+}
+
+.pipeline-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-highlight);
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pipeline-step.active .pipeline-step-dot {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.pipeline-step.done .pipeline-step-dot {
+  background: var(--accent-emerald);
+}
+
+.pipeline-step-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.08rem 0.4rem;
+  border-radius: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pipeline-step.active .pipeline-step-tag {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: var(--accent-cyan);
+}
+
+.pipeline-step.done .pipeline-step-tag {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.3);
+  color: var(--accent-emerald);
+}
+
+.pipeline-step-text {
+  line-height: 1.35;
+}
+
+/* -------------------------------------------------------------------
+   4. BLUEPRINT HERO ELEVATION & VERIFIABLE GIT FILE CHIPS
+   ------------------------------------------------------------------- */
+.readiness-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--accent-cyan) !important;
+  box-shadow: var(--shadow-glow) !important;
+}
+
+.gauge-score-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.proof-artifact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(5, 150, 105, 0.12);
+  color: var(--accent-emerald);
+  flex-shrink: 0;
+}
+
+.git-file-chip {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent-indigo, #1e3a8a);
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  padding: 0.05rem 0.38rem;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .git-file-chip {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.34);
+}
+
+/* -------------------------------------------------------------------
+   5. TAB 2 MARKET BENTO GRID POLISH
+   ------------------------------------------------------------------- */
+.stats-overview .stat-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--accent-cyan);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stats-overview .stat-card:nth-child(2) {
+  border-top-color: var(--accent-emerald);
+}
+
+.stats-overview .stat-card:nth-child(3) {
+  border-top-color: var(--accent-purple);
+}
+
+.stats-overview .stat-card:nth-child(4) {
+  border-top-color: #0ea5e9;
+}
+
+.stats-overview .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-grid .chart-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.analytics-grid .chart-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.analytics-grid .chart-card.wide {
+  border-top: 3px solid var(--accent-purple);
+}
