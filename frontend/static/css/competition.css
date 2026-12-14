@@ -477,3 +477,23 @@ html[data-presentation="true"] .stat-value {
 .analytics-grid .chart-card.wide {
   border-top: 3px solid var(--accent-purple);
 }
+
+/* -------------------------------------------------------------------
+   6. TAB 3 ABOUT HERO — GEM LOGO + LUSTRA MASCOT PAIR
+   ------------------------------------------------------------------- */
+.about-hero-brand-pair {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  margin: 0.85rem auto 0.55rem;
+}
+
+.about-hero-mascot {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(37, 99, 235, 0.32));
+}
+
