@@ -1,0 +1,37 @@
+/* ===================================================================
+   GEM — Printable Academic Assessment Report (A4 Print Media)
+   =================================================================== */
+
+/* Strictly hidden on normal screen so it never leaks below the app */
+.printable-report-container {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .app-header,
+  .main-container,
+  .modal-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+
+  .printable-report-container {
+    display: block !important;
+    padding: 12mm 14mm;
+    color: #111827;
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.55;
+    background: #ffffff !important;
+  }
+
+  .printable-report-container table,
+  .printable-report-container tr {
+    page-break-inside: avoid;
+  }
+}

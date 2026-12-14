@@ -1,0 +1,812 @@
+{
+  "postgres database": {
+    "raw_skill": "Postgres Database",
+    "canonical_name": "PostgreSQL",
+    "category": "DATABASE_STORAGE",
+    "confidence": 0.837,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8365,
+    "top_candidate": "PostgreSQL"
+  },
+  "ms sql server db": {
+    "raw_skill": "MS SQL Server DB",
+    "canonical_name": "Microsoft SQL Server",
+    "category": "DATABASE_STORAGE",
+    "confidence": 0.815,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8852,
+    "top_candidate": "SQL"
+  },
+  "restful web apis": {
+    "raw_skill": "RESTful Web APIs",
+    "canonical_name": "REST API",
+    "category": "API_ARCHITECTURE",
+    "confidence": 0.816,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8161,
+    "top_candidate": "REST API"
+  },
+  "docker containerization": {
+    "raw_skill": "Docker Containerization",
+    "canonical_name": "Docker",
+    "category": "CLOUD_DEVOPS",
+    "confidence": 0.769,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.7695,
+    "top_candidate": "Docker"
+  },
+  "k8s orchestration": {
+    "raw_skill": "K8s Orchestration",
+    "canonical_name": "Kubernetes",
+    "category": "CLOUD_DEVOPS",
+    "confidence": 0.754,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.7545,
+    "top_candidate": "Kubernetes"
+  },
+  "apache kafka streaming": {
+    "raw_skill": "Apache Kafka Streaming",
+    "canonical_name": "Apache Kafka",
+    "category": "API_ARCHITECTURE",
+    "confidence": 0.818,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8175,
+    "top_candidate": "Apache Kafka"
+  },
+  "mongodb nosql database": {
+    "raw_skill": "MongoDB NoSQL Database",
+    "canonical_name": "MongoDB",
+    "category": "DATABASE_STORAGE",
+    "confidence": 0.829,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8294,
+    "top_candidate": "MongoDB"
+  },
+  "redis caching": {
+    "raw_skill": "Redis Caching",
+    "canonical_name": "Redis",
+    "category": "DATABASE_STORAGE",
+    "confidence": 0.869,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8692,
+    "top_candidate": "Redis"
+  },
+  "elasticsearch engine": {
+    "raw_skill": "Elasticsearch Engine",
+    "canonical_name": "Elasticsearch",
+    "category": "DATABASE_STORAGE",
+    "confidence": 0.831,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8307,
+    "top_candidate": "Elasticsearch"
+  },
+  "amazon web services cloud": {
+    "raw_skill": "Amazon Web Services Cloud",
+    "canonical_name": "AWS",
+    "category": "CLOUD_DEVOPS",
+    "confidence": 0.827,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8272,
+    "top_candidate": "AWS"
+  },
+  "google cloud platform gcp": {
+    "raw_skill": "Google Cloud Platform GCP",
+    "canonical_name": "Google Cloud Platform",
+    "category": "CLOUD_DEVOPS",
+    "confidence": 0.843,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8431,
+    "top_candidate": "Google Cloud Platform"
+  },
+  "git version control": {
+    "raw_skill": "Git Version Control",
+    "canonical_name": "Git",
+    "category": "CLOUD_DEVOPS",
+    "confidence": 0.793,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.7928,
+    "top_candidate": "Git"
+  },
+  "reactjs frontend": {
+    "raw_skill": "ReactJS Frontend",
+    "canonical_name": "React",
+    "category": "FRONTEND_FRAMEWORK",
+    "confidence": 0.828,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8275,
+    "top_candidate": "React"
+  },
+  "nodejs backend": {
+    "raw_skill": "NodeJS Backend",
+    "canonical_name": "Node.js",
+    "category": "BACKEND_FRAMEWORK",
+    "confidence": 0.831,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.831,
+    "top_candidate": "Node.js"
+  },
+  "fastapi framework": {
+    "raw_skill": "FastAPI Framework",
+    "canonical_name": "FastAPI",
+    "category": "BACKEND_FRAMEWORK",
+    "confidence": 0.889,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8887,
+    "top_candidate": "FastAPI"
+  },
+  "langgraph": {
+    "raw_skill": "LangGraph",
+    "canonical_name": "LangGraph",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7259,
+    "top_candidate": "GraphQL"
+  },
+  "duckdb": {
+    "raw_skill": "DuckDB",
+    "canonical_name": "DuckDB",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7224,
+    "top_candidate": "MongoDB"
+  },
+  "vllm": {
+    "raw_skill": "vLLM",
+    "canonical_name": "vLLM",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7484,
+    "top_candidate": "Kotlin"
+  },
+  "bun": {
+    "raw_skill": "Bun",
+    "canonical_name": "BUN",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7325,
+    "top_candidate": "Rust"
+  },
+  "clickhouse": {
+    "raw_skill": "ClickHouse",
+    "canonical_name": "ClickHouse",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.678,
+    "top_candidate": "OpenCV"
+  },
+  "dbt": {
+    "raw_skill": "dbt",
+    "canonical_name": "DBT",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.776,
+    "top_candidate": "Dart"
+  },
+  "qdrant": {
+    "raw_skill": "Qdrant",
+    "canonical_name": "Qdrant",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7322,
+    "top_candidate": "Cypress"
+  },
+  "polars": {
+    "raw_skill": "Polars",
+    "canonical_name": "Polars",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7093,
+    "top_candidate": "SQL"
+  },
+  "grpc-web": {
+    "raw_skill": "gRPC-Web",
+    "canonical_name": "gRPC-Web",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8804,
+    "top_candidate": "gRPC"
+  },
+  "sveltekit": {
+    "raw_skill": "SvelteKit",
+    "canonical_name": "SvelteKit",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7595,
+    "top_candidate": "SQLite"
+  },
+  "rust actix": {
+    "raw_skill": "Rust Actix",
+    "canonical_name": "Rust",
+    "category": "PROGRAMMING_LANGUAGE",
+    "confidence": 0.847,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8473,
+    "top_candidate": "Rust"
+  },
+  "supabase": {
+    "raw_skill": "Supabase",
+    "canonical_name": "Supabase",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8017,
+    "top_candidate": "Firebase"
+  },
+  "snowflake": {
+    "raw_skill": "Snowflake",
+    "canonical_name": "Snowflake",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7427,
+    "top_candidate": "SQLite"
+  },
+  "apache iceberg": {
+    "raw_skill": "Apache Iceberg",
+    "canonical_name": "Apache Iceberg",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7206,
+    "top_candidate": "WebSocket"
+  },
+  "terraform cdk": {
+    "raw_skill": "Terraform CDK",
+    "canonical_name": "Terraform",
+    "category": "CLOUD_DEVOPS",
+    "confidence": 0.824,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.8236,
+    "top_candidate": "Terraform"
+  },
+  "photoshop": {
+    "raw_skill": "Photoshop",
+    "canonical_name": "Photoshop",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7378,
+    "top_candidate": "Rust"
+  },
+  "illustrator": {
+    "raw_skill": "Illustrator",
+    "canonical_name": "Illustrator",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7528,
+    "top_candidate": "Dart"
+  },
+  "figma": {
+    "raw_skill": "Figma",
+    "canonical_name": "Figma",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.6973,
+    "top_candidate": "RAG"
+  },
+  "jira": {
+    "raw_skill": "Jira",
+    "canonical_name": "JIRA",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7575,
+    "top_candidate": "R"
+  },
+  "scrum": {
+    "raw_skill": "Scrum",
+    "canonical_name": "Scrum",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7761,
+    "top_candidate": "SQL"
+  },
+  "api": {
+    "raw_skill": "API",
+    "canonical_name": "API",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8311,
+    "top_candidate": "WebSocket"
+  },
+  "excel": {
+    "raw_skill": "Excel",
+    "canonical_name": "Excel",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8253,
+    "top_candidate": "SQL"
+  },
+  "adobe photoshop": {
+    "raw_skill": "Adobe Photoshop",
+    "canonical_name": "Adobe Photoshop",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7322,
+    "top_candidate": "Rust"
+  },
+  "erp": {
+    "raw_skill": "ERP",
+    "canonical_name": "ERP",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7981,
+    "top_candidate": "R"
+  },
+  "grafana": {
+    "raw_skill": "Grafana",
+    "canonical_name": "Grafana",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7021,
+    "top_candidate": "Laravel"
+  },
+  "prometheus": {
+    "raw_skill": "Prometheus",
+    "canonical_name": "Prometheus",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.6951,
+    "top_candidate": "GitHub"
+  },
+  "claude": {
+    "raw_skill": "Claude",
+    "canonical_name": "Claude",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7029,
+    "top_candidate": "C"
+  },
+  "cloud": {
+    "raw_skill": "Cloud",
+    "canonical_name": "Cloud",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8215,
+    "top_candidate": "GitHub"
+  },
+  "firewall": {
+    "raw_skill": "Firewall",
+    "canonical_name": "Firewall",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7949,
+    "top_candidate": "Firebase"
+  },
+  "agile": {
+    "raw_skill": "Agile",
+    "canonical_name": "Agile",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.776,
+    "top_candidate": "RAG"
+  },
+  "after effects": {
+    "raw_skill": "After Effects",
+    "canonical_name": "After Effects",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7371,
+    "top_candidate": "Laravel"
+  },
+  "chatgpt": {
+    "raw_skill": "ChatGPT",
+    "canonical_name": "ChatGPT",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7427,
+    "top_candidate": "C"
+  },
+  "crm": {
+    "raw_skill": "CRM",
+    "canonical_name": "CRM",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7861,
+    "top_candidate": "SQL"
+  },
+  "dns": {
+    "raw_skill": "DNS",
+    "canonical_name": "DNS",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7631,
+    "top_candidate": "Deep Learning"
+  },
+  "oop": {
+    "raw_skill": "OOP",
+    "canonical_name": "OOP",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7486,
+    "top_candidate": "WebSocket"
+  },
+  "gemini": {
+    "raw_skill": "Gemini",
+    "canonical_name": "Gemini",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7026,
+    "top_candidate": "Ruby"
+  },
+  "bash": {
+    "raw_skill": "Bash",
+    "canonical_name": "BASH",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7772,
+    "top_candidate": "SQL"
+  },
+  "power bi": {
+    "raw_skill": "Power BI",
+    "canonical_name": "Power BI",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7654,
+    "top_candidate": "SQL"
+  },
+  "adobe illustrator": {
+    "raw_skill": "Adobe Illustrator",
+    "canonical_name": "Adobe Illustrator",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7406,
+    "top_candidate": "C"
+  },
+  "windows": {
+    "raw_skill": "Windows",
+    "canonical_name": "Windows",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7867,
+    "top_candidate": "SQL"
+  },
+  "canva": {
+    "raw_skill": "Canva",
+    "canonical_name": "Canva",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7422,
+    "top_candidate": "OpenCV"
+  },
+  "tcp/ip": {
+    "raw_skill": "TCP/IP",
+    "canonical_name": "TCP/IP",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.78,
+    "top_candidate": "WebSocket"
+  },
+  "unity": {
+    "raw_skill": "Unity",
+    "canonical_name": "Unity",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7399,
+    "top_candidate": "Rust"
+  },
+  "confluence": {
+    "raw_skill": "Confluence",
+    "canonical_name": "Confluence",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7258,
+    "top_candidate": "Flutter"
+  },
+  "vpn": {
+    "raw_skill": "VPN",
+    "canonical_name": "VPN",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7501,
+    "top_candidate": "WebSocket"
+  },
+  "gitlab ci": {
+    "raw_skill": "GitLab CI",
+    "canonical_name": "GitLab CI",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8612,
+    "top_candidate": "GitLab"
+  },
+  "indesign": {
+    "raw_skill": "InDesign",
+    "canonical_name": "InDesign",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7502,
+    "top_candidate": "C"
+  },
+  "json": {
+    "raw_skill": "JSON",
+    "canonical_name": "JSON",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7881,
+    "top_candidate": "SQL"
+  },
+  "blender": {
+    "raw_skill": "Blender",
+    "canonical_name": "Blender",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7589,
+    "top_candidate": "R"
+  },
+  "database": {
+    "raw_skill": "Database",
+    "canonical_name": "Database",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.851,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.851,
+    "top_candidate": "SQL"
+  },
+  "capcut": {
+    "raw_skill": "CapCut",
+    "canonical_name": "CapCut",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7362,
+    "top_candidate": "OpenCV"
+  },
+  "premiere": {
+    "raw_skill": "Premiere",
+    "canonical_name": "Premiere",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7333,
+    "top_candidate": "C"
+  },
+  "elk": {
+    "raw_skill": "ELK",
+    "canonical_name": "ELK",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7335,
+    "top_candidate": "SQL"
+  },
+  "github copilot": {
+    "raw_skill": "GitHub Copilot",
+    "canonical_name": "GitHub Copilot",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.807,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8072,
+    "top_candidate": "GitHub"
+  },
+  "cisco": {
+    "raw_skill": "Cisco",
+    "canonical_name": "Cisco",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8064,
+    "top_candidate": "C"
+  },
+  "playwright": {
+    "raw_skill": "Playwright",
+    "canonical_name": "Playwright",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.685,
+    "top_candidate": "OpenCV"
+  },
+  "vmware": {
+    "raw_skill": "VMware",
+    "canonical_name": "VMware",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7688,
+    "top_candidate": "SQLite"
+  },
+  "cursor": {
+    "raw_skill": "Cursor",
+    "canonical_name": "Cursor",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7484,
+    "top_candidate": "C"
+  },
+  "net": {
+    "raw_skill": "NET",
+    "canonical_name": ".NET",
+    "category": "BACKEND_FRAMEWORK",
+    "confidence": 0.77,
+    "decision": "RAG_LLM_MERGE",
+    "top_cosine": 0.7729,
+    "top_candidate": "SQL"
+  },
+  "wan": {
+    "raw_skill": "WAN",
+    "canonical_name": "WAN",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7503,
+    "top_candidate": "WebSocket"
+  },
+  "active directory": {
+    "raw_skill": "Active Directory",
+    "canonical_name": "Active Directory",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7302,
+    "top_candidate": "SQLite"
+  },
+  "mastercam": {
+    "raw_skill": "Mastercam",
+    "canonical_name": "Mastercam",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7107,
+    "top_candidate": "OpenCV"
+  },
+  "data warehouse": {
+    "raw_skill": "Data Warehouse",
+    "canonical_name": "Data Warehouse",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8013,
+    "top_candidate": "Firebase"
+  },
+  "argocd": {
+    "raw_skill": "ArgoCD",
+    "canonical_name": "ArgoCD",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.85,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7239,
+    "top_candidate": "OpenCV"
+  },
+  "lan": {
+    "raw_skill": "LAN",
+    "canonical_name": "LAN",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7806,
+    "top_candidate": "C"
+  },
+  "etl": {
+    "raw_skill": "ETL",
+    "canonical_name": "ETL",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7632,
+    "top_candidate": "Kotlin"
+  },
+  "nosql": {
+    "raw_skill": "NoSQL",
+    "canonical_name": "NoSQL",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8418,
+    "top_candidate": "SQL"
+  },
+  "ccna": {
+    "raw_skill": "CCNA",
+    "canonical_name": "CCNA",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.8068,
+    "top_candidate": "C"
+  },
+  "plc": {
+    "raw_skill": "PLC",
+    "canonical_name": "PLC",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7894,
+    "top_candidate": "C"
+  },
+  "word": {
+    "raw_skill": "Word",
+    "canonical_name": "WORD",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7918,
+    "top_candidate": "Swift"
+  },
+  "ui": {
+    "raw_skill": "UI",
+    "canonical_name": "UI",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.795,
+    "top_candidate": "SQL"
+  },
+  "san": {
+    "raw_skill": "SAN",
+    "canonical_name": "SAN",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7545,
+    "top_candidate": "SQL"
+  },
+  "hibernate": {
+    "raw_skill": "Hibernate",
+    "canonical_name": "Hibernate",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7458,
+    "top_candidate": "SQLite"
+  },
+  "powerpoint": {
+    "raw_skill": "PowerPoint",
+    "canonical_name": "PowerPoint",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7639,
+    "top_candidate": "SQL"
+  },
+  "user story": {
+    "raw_skill": "User Story",
+    "canonical_name": "User Story",
+    "category": "EMERGING_TECHNOLOGY",
+    "confidence": 0.82,
+    "decision": "NEW_CONCEPT",
+    "top_cosine": 0.7573,
+    "top_candidate": "SQL"
+  }
+}

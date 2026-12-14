@@ -423,10 +423,18 @@ class ChatService:
         # Trạng thái 19: Giải thích điểm số phù hợp / Readiness Score / Matching Score (Nhóm 7 - TC21)
         m_score = re.search(r'(\d{1,3})\s*%', message)
         detected_score = float(m_score.group(1)) if m_score else 72.0
+        score_context_keywords = [
+            "mức độ phù hợp", "readiness score", "matching score", "điểm thực chiến",
+            "điểm số", "điểm này", "phù hợp", "đánh giá", "công thức",
+            "tính dựa trên", "yếu tố nào", "nghĩa là gì", "tăng điểm",
+        ]
         is_readiness_score_explanation = (
-            bool(m_score)
-            or any(k in msg_lower for k in ["72%", "mức độ phù hợp là 72%", "điểm này có nghĩa là gì", "được tính dựa trên những yếu tố nào"])
-            or (any(k in msg_lower for k in ["mức độ phù hợp", "readiness score", "matching score", "điểm số"]) and any(k in msg_lower for k in ["nghĩa là gì", "tính dựa trên", "yếu tố nào", "công thức", "tại sao"]))
+            (bool(m_score) and any(k in msg_lower for k in score_context_keywords))
+            or any(k in msg_lower for k in ["mức độ phù hợp là 72%", "điểm này có nghĩa là gì", "được tính dựa trên những yếu tố nào"])
+            or (
+                any(k in msg_lower for k in ["mức độ phù hợp", "readiness score", "matching score", "điểm số", "điểm thực chiến"])
+                and any(k in msg_lower for k in ["nghĩa là gì", "tính dựa trên", "yếu tố nào", "công thức", "tại sao"])
+            )
         )
 
         return {

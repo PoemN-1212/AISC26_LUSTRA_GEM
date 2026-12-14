@@ -72,6 +72,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def disable_static_js_css_cache(request, call_next):
+    """Ngăn trình duyệt cache cũ ES6 JS/CSS modules gây lệch export khi cập nhật giao diện."""
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.endswith((".js", ".css", ".html")):
+        response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
+
 # Cấu hình Mount Thư mục Tĩnh Frontend (Vanilla UI)
 static_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "static"))
 if os.path.exists(static_dir):
@@ -195,6 +207,12 @@ def chat_copilot(req: ChatRequest):
 def get_roles_summary():
     """Lấy danh sách các nhóm vị trí việc làm IT và tỷ trọng trong kho JD TopCV."""
     return profiler.get_all_role_summaries()
+
+
+@app.get("/api/market/analytics", tags=["Market Data"])
+def get_market_analytics():
+    """Phân tích đa chiều toàn hệ sinh thái: Lĩnh vực, Mức lương, Cung-Cầu (TopCV vs GitHub), Xu hướng kỹ năng."""
+    return sanitize_for_json(profiler.get_market_analytics())
 
 
 @app.get("/api/market/role-profile/{role_name}", tags=["Market Data"])

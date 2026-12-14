@@ -249,9 +249,13 @@ data/processed/*
 
 # Dữ liệu nhãn vàng & Benchmark
 !data/gold/
-!data/gold/benchmark_e1_results.json
+!data/gold/benchmark_*.json
 !data/gold/annotations/
 !data/gold/annotations/GEM_Golden_Set_280Docs.xlsx
+
+# Cache toán học nhỏ (< 2MB: PPMI, Ontology BGE-M3, Links) được đẩy Git để đồng bộ tức thì;
+# BỎ QUA model ONNX Reranker (570 MB > giới hạn 100 MB của GitHub -> tự tải 1 lần trên máy đồng đội)
+data/cache/fastembed_reranker/
 
 # Qdrant Vector Snapshots (Bao gồm để khôi phục vector tức thì cho nhóm)
 !data/qdrant_snapshots/

@@ -1,14 +1,302 @@
 /* ===================================================================
-   💎 GEM PLATFORM (AISC 2026 - UIT)
-   MAIN WORKSPACE & 2-COLUMN GRID LAYOUT
+   GEM — App Header, Navigation Tabs & Page Shell Layout
+   Clean SaaS Navigation Bar (High-Clarity Light + Minimal Dark)
    =================================================================== */
 
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 60px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Brand Identity */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  user-select: none;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo-wrapper {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.brand-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(37, 99, 235, 0.09);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+}
+
+.brand-tagline {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Segmented Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.nav-tab-svg {
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+
+.nav-tab-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+.nav-tab-btn.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tab-btn.active .nav-tab-svg {
+  stroke: var(--accent-cyan);
+  opacity: 1;
+}
+
+/* Header Right Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.header-actions-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.header-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  user-select: none;
+  transition: all 0.16s ease;
+}
+
+.header-btn:active { transform: scale(0.98); }
+.header-btn-svg { flex-shrink: 0; }
+
+/* Secondary Action Button (Báo Cáo PDF) */
+.header-btn-pdf {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-highlight);
+  color: var(--text-primary);
+}
+
+.header-btn-pdf:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--text-muted);
+}
+
+/* Primary Subtle Action Button (Gói Khởi Động) */
+.header-btn-starter,
+.btn-starter-kit {
+  background: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  color: var(--bg-surface);
+}
+
+.header-btn-starter:hover,
+.btn-starter-kit:hover {
+  opacity: 0.9;
+}
+
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+  margin: 0 0.1rem;
+  flex-shrink: 0;
+}
+
+.header-actions-system {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Theme Toggle */
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border-color: var(--border-highlight);
+}
+
+[data-theme="dark"] .theme-icon-light { display: inline-flex; }
+[data-theme="dark"] .theme-icon-dark { display: none; }
+[data-theme="light"] .theme-icon-light { display: none; }
+[data-theme="light"] .theme-icon-dark { display: inline-flex; }
+
+/* Live System Status Pill */
+.status-pill {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
+  background: rgba(5, 150, 105, 0.08);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(5, 150, 105, 0.22);
+}
+
+.status-pill.offline {
+  background: rgba(220, 38, 38, 0.08) !important;
+  color: var(--accent-rose) !important;
+  border-color: rgba(220, 38, 38, 0.25) !important;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-pill.offline .status-dot {
+  background: var(--accent-rose);
+}
+
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  animation: statusPulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Main Container & Tabs */
 .main-container {
   flex: 1;
-  max-width: 1680px;
+  max-width: 1640px;
   width: 100%;
   margin: 0 auto;
-  padding: 1.25rem 1.75rem;
+  padding: 1.15rem 1.5rem;
   display: flex;
   flex-direction: column;
 }
@@ -16,7 +304,7 @@
 .tab-pane {
   display: none;
   flex: 1;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.2s ease;
 }
 
 .tab-pane.active {
@@ -24,18 +312,99 @@
   flex-direction: column;
 }
 
-/* COPILOT WORKSPACE (2-COLUMN BALANCED) */
+/* 2-Column Copilot Workspace */
 .copilot-workspace {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  gap: 1.5rem;
-  height: calc(100vh - 105px);
-  min-height: 620px;
+  gap: 1.25rem;
+  height: calc(100vh - 96px);
+  min-height: 600px;
 }
 
+/* Shared Panel Header */
+.panel-header {
+  padding: 0.8rem 1.15rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panel-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.panel-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-primary);
+}
+
+.panel-title .ui-icon {
+  color: var(--accent-cyan);
+}
+
+.panel-subtitle {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.panel-header-actions,
+.panel-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.header-action-btn,
+.reset-chat-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.34rem 0.68rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.header-action-btn:hover,
+.reset-chat-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border-color: var(--border-highlight);
+}
+
+/* Responsive Breakpoints */
 @media (max-width: 1180px) {
   .copilot-workspace {
     grid-template-columns: 1fr;
     height: auto;
   }
+}
+
+@media (max-width: 1100px) {
+  .app-header { padding: 0 1rem; gap: 0.65rem; }
+  .brand-tagline { display: none; }
+  .nav-tab-btn { padding: 0 10px; font-size: 0.78rem; }
+  .header-btn { padding: 0 10px; font-size: 0.76rem; }
+}
+
+@media (max-width: 900px) {
+  .nav-tabs span:not(.nav-tab-svg),
+  .status-pill span:not(.status-dot) { display: none; }
+  .nav-tab-btn,
+  .status-pill { padding: 0 10px; }
 }
