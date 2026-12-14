@@ -14,14 +14,22 @@ Chức năng:
 
 import os
 import re
+import math
 import requests
 from typing import List, Dict, Optional, Any
 from qdrant_client import QdrantClient
 from qdrant_client.http import models
-from qdrant_client.http.models import Distance, VectorParams, PointStruct
+from qdrant_client.http.models import Distance, VectorParams, SparseVectorParams, SparseVector, Modifier, PointStruct
 from sqlalchemy import create_engine, text
 import pandas as pd
+import numpy as np
 from gem_pipeline.market.role_profiler import RoleSkillProfiler
+from gem_pipeline.vector_store.hybrid_retrieval import (
+    sparse_encoder,
+    onnx_reranker,
+    evaluate_crag_confidence,
+    build_role_expanded_query,
+)
 
 
 
@@ -41,9 +49,33 @@ class QdrantVectorService:
         self.ollama_url = ollama_url or os.getenv("OLLAMA_URL", "http://localhost:11434")
         self.embedding_model = embedding_model
         self.db_uri = db_uri or self._get_default_db_uri()
-        self.client = QdrantClient(url=self.qdrant_url)
+        self.client = QdrantClient(url=self.qdrant_url, timeout=5.0)
         self.profiler = RoleSkillProfiler(db_uri=self.db_uri)
         self._embedding_cache: Dict[str, List[float]] = {}
+        self._collections_ensured: bool = False
+        self._hybrid_flags: Dict[str, bool] = {}
+
+    def _is_hybrid_collection(self, collection_name: str) -> bool:
+        """Tự động phát hiện collection dùng Named Vectors ('dense' + 'sparse') hay Flat Vector cũ."""
+        if collection_name in self._hybrid_flags:
+            return self._hybrid_flags[collection_name]
+        try:
+            info = self.client.get_collection(collection_name)
+            vecs = info.config.params.vectors
+            is_hyb = isinstance(vecs, dict) and ("dense" in vecs)
+            self._hybrid_flags[collection_name] = is_hyb
+            return is_hyb
+        except Exception:
+            return False
+
+    @staticmethod
+    def _cosine_sim(v1: Optional[List[float]], v2: Optional[List[float]]) -> float:
+        if not v1 or not v2 or len(v1) != len(v2):
+            return 0.0
+        a = np.asarray(v1, dtype=np.float32)
+        b = np.asarray(v2, dtype=np.float32)
+        denom = float(np.linalg.norm(a) * np.linalg.norm(b))
+        return float(np.dot(a, b) / denom) if denom > 1e-8 else 0.0
 
     @staticmethod
     def _get_default_db_uri() -> str:
@@ -55,15 +87,24 @@ class QdrantVectorService:
         return f"postgresql+psycopg2://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_name}"
 
     def ensure_collections(self) -> None:
-        """Tạo collections nếu chưa tồn tại."""
+        """Tạo collections chế độ Full Hybrid (Dense 1024d + Sparse IDF) nếu chưa tồn tại."""
+        if self._collections_ensured:
+            return
         existing = [c.name for c in self.client.get_collections().collections]
         for name in [self.COLLECTION_JDS, self.COLLECTION_PROJECTS]:
             if name not in existing:
                 self.client.create_collection(
                     collection_name=name,
-                    vectors_config=VectorParams(size=self.VECTOR_DIM, distance=Distance.COSINE),
+                    vectors_config={
+                        "dense": VectorParams(size=self.VECTOR_DIM, distance=Distance.COSINE)
+                    },
+                    sparse_vectors_config={
+                        "sparse": SparseVectorParams(modifier=Modifier.IDF)
+                    },
                 )
-                print(f"[Qdrant] Initialized collection: {name}")
+                self._hybrid_flags[name] = True
+                print(f"[Qdrant] Initialized Full Hybrid collection: {name}")
+        self._collections_ensured = True
 
     def embed_text(self, text: str, timeout: float = 15.0) -> Optional[List[float]]:
         """
@@ -283,18 +324,136 @@ class QdrantVectorService:
         print(f"[Qdrant] Indexed {len(df)} projects (with enriched skills) into collection {self.COLLECTION_PROJECTS}.")
         return len(df)
 
-    def search_relevant_jds(
-        self, query_text: str, role_filter: Optional[str] = None, limit: int = 5
+    def _query_jds_single_pass(
+        self,
+        query_text: str,
+        query_vec: Optional[List[float]],
+        search_filter: Optional[models.Filter],
+        limit: int,
+        mode: str = "hybrid_rerank",
     ) -> List[Dict[str, Any]]:
         """
-        Tìm kiếm ngữ nghĩa các JD thị trường phù hợp nhất với ý tưởng của sinh viên.
-        Nếu BGE-M3 embedding khả dụng -> Dùng Qdrant Semantic Vector Search (Cosine).
-        Nếu Ollama bận / Embedding không khả dụng -> Fallback minh bạch sang SQL Keyword matching (không dùng hash giả mạo).
+        Thực thi 1 lượt truy xuất Qdrant theo 4 chế độ rõ ràng:
+          - 'sparse'        : Chỉ dùng Sparse Lexical Vector (BM25/IDF)
+          - 'dense'         : Chỉ dùng Dense Vector BGE-M3 (Cosine 1024d)
+          - 'hybrid_rrf'    : Kết hợp Dense + Sparse qua Qdrant Native Reciprocal Rank Fusion (RRF)
+          - 'hybrid_rerank' : Hybrid RRF Top-20 -> Cross-Encoder Reranker (bge-reranker-v2-m3-int8) Top-K
         """
-        self.ensure_collections()
+        is_hybrid = self._is_hybrid_collection(self.COLLECTION_JDS)
+        sp_indices, sp_values = sparse_encoder.encode(query_text)
+        has_sparse = bool(sp_indices)
+
+        if is_hybrid and mode == "sparse" and has_sparse:
+            response = self.client.query_points(
+                collection_name=self.COLLECTION_JDS,
+                query=SparseVector(indices=sp_indices, values=sp_values),
+                using="sparse",
+                query_filter=search_filter,
+                limit=limit,
+                with_vectors=["dense"],
+            )
+            out = []
+            for hit in response.points:
+                item = dict(hit.payload)
+                d_vec = hit.vector.get("dense") if isinstance(hit.vector, dict) else None
+                d_cos = round(self._cosine_sim(query_vec, d_vec), 4) if (query_vec and d_vec) else round(float(hit.score), 4)
+                item["sparse_score"] = round(float(hit.score), 4)
+                item["dense_cosine"] = d_cos
+                item["similarity_score"] = d_cos
+                item["retrieval_method"] = "sparse_bm25_idf"
+                out.append(item)
+            return out
+
+        if is_hybrid and mode in ("hybrid_rrf", "hybrid_rerank") and query_vec is not None and has_sparse:
+            fetch_k = max(limit * 3, 10) if mode == "hybrid_rerank" else max(limit, 10)
+            response = self.client.query_points(
+                collection_name=self.COLLECTION_JDS,
+                prefetch=[
+                    models.Prefetch(
+                        query=query_vec,
+                        using="dense",
+                        filter=search_filter,
+                        limit=fetch_k,
+                    ),
+                    models.Prefetch(
+                        query=SparseVector(indices=sp_indices, values=sp_values),
+                        using="sparse",
+                        filter=search_filter,
+                        limit=fetch_k,
+                    ),
+                ],
+                query=models.FusionQuery(fusion=models.Fusion.RRF),
+                limit=fetch_k,
+                with_vectors=["dense"],
+            )
+            candidates = []
+            for hit in response.points:
+                item = dict(hit.payload)
+                d_vec = hit.vector.get("dense") if isinstance(hit.vector, dict) else None
+                d_cos = round(self._cosine_sim(query_vec, d_vec), 4) if d_vec else 0.0
+                item["rrf_score"] = round(float(hit.score), 4)
+                item["dense_cosine"] = d_cos
+                # Giữ điểm Cosine thật của BGE-M3 làm similarity_score để công thức R_market nhất quán 100%
+                item["similarity_score"] = d_cos
+                item["retrieval_method"] = "bge_m3_cosine"
+                item["retrieval_pipeline"] = "hybrid_dense_sparse_rrf"
+                candidates.append(item)
+
+            if mode == "hybrid_rerank" and len(candidates) > 1:
+                reranked, used_rr = onnx_reranker.rerank(
+                    query=query_text,
+                    candidates=candidates,
+                    text_builder=lambda c: f"{c.get('title', '')}. Vai trò: {c.get('role', '')}. Kỹ năng: {', '.join(c.get('skills', []))}. {c.get('snippet', '')}",
+                    top_k=limit,
+                )
+                if used_rr:
+                    for it in reranked:
+                        it["retrieval_method"] = "bge_m3_cosine"
+                        it["retrieval_pipeline"] = "hybrid_dense_sparse_rrf_reranked"
+                    return reranked
+            return candidates[:limit]
+
+        # Chế độ Dense thuần (tương thích cả collection Hybrid mới lẫn Flat cũ)
+        if query_vec is not None:
+            kwargs = {
+                "collection_name": self.COLLECTION_JDS,
+                "query": query_vec,
+                "query_filter": search_filter,
+                "limit": limit,
+            }
+            if is_hybrid:
+                kwargs["using"] = "dense"
+            response = self.client.query_points(**kwargs)
+            output = []
+            for hit in response.points:
+                item = dict(hit.payload)
+                item["dense_cosine"] = round(float(hit.score), 4)
+                item["similarity_score"] = round(float(hit.score), 4)
+                item["retrieval_method"] = "bge_m3_cosine"
+                item["retrieval_pipeline"] = "dense_bge_m3"
+                output.append(item)
+            return output
+
+        return []
+
+    def search_relevant_jds(
+        self,
+        query_text: str,
+        role_filter: Optional[str] = None,
+        limit: int = 5,
+        mode: str = "hybrid_rerank",
+        role_profile: Optional[Dict[str, Any]] = None,
+        enable_crag: bool = True,
+    ) -> List[Dict[str, Any]]:
+        """
+        Tìm kiếm các JD thị trường phù hợp nhất với ý tưởng sinh viên:
+        - Mặc định dùng Full Hybrid (Dense BGE-M3 + Sparse Tech-Aware IDF + Qdrant Native RRF) + Cross-Encoder Reranker.
+        - Tích hợp CRAG Gate 3 mức (HIGH / AMBIGUOUS -> Query Expansion vòng 2 / LOW -> Cảnh báo).
+        - Nếu Ollama bận / không khả dụng -> Fallback minh bạch sang SQL Keyword matching.
+        """
         query_vec = self.embed_text(query_text)
 
-        if query_vec is not None:
+        if query_vec is not None or mode == "sparse":
             search_filter = None
             if role_filter:
                 search_filter = models.Filter(
@@ -302,22 +461,44 @@ class QdrantVectorService:
                 )
 
             try:
-                response = self.client.query_points(
-                    collection_name=self.COLLECTION_JDS,
-                    query=query_vec,
-                    query_filter=search_filter,
+                self.ensure_collections()
+                hits = self._query_jds_single_pass(
+                    query_text=query_text,
+                    query_vec=query_vec,
+                    search_filter=search_filter,
                     limit=limit,
+                    mode=mode,
                 )
 
-                output = []
-                for hit in response.points:
-                    item = dict(hit.payload)
-                    item["similarity_score"] = round(hit.score, 4)
-                    item["retrieval_method"] = "bge_m3_cosine"
-                    output.append(item)
-                return output
+                # Cổng CRAG 3 mức (chỉ kích hoạt mở rộng truy vấn khi AMBIGUOUS và có role_profile)
+                if enable_crag and mode in ("hybrid_rrf", "hybrid_rerank"):
+                    crag = evaluate_crag_confidence(hits)
+                    if crag["tier"] == "AMBIGUOUS" and (role_profile or role_filter):
+                        expanded_q = build_role_expanded_query(query_text, role_filter, role_profile)
+                        exp_vec = self.embed_text(expanded_q)
+                        if exp_vec is not None:
+                            hits_r2 = self._query_jds_single_pass(
+                                query_text=expanded_q,
+                                query_vec=exp_vec,
+                                search_filter=search_filter,
+                                limit=limit,
+                                mode=mode,
+                            )
+                            crag_r2 = evaluate_crag_confidence(hits_r2)
+                            if crag_r2["top_score"] > crag["top_score"]:
+                                hits = hits_r2
+                                crag = crag_r2
+                                crag["expanded_round2"] = True
+                    for h in hits:
+                        h["crag_tier"] = crag["tier"]
+                        h["crag_expanded_round2"] = bool(crag.get("expanded_round2", False))
+                        if crag.get("warning"):
+                            h["crag_warning"] = crag["warning"]
+
+                if hits:
+                    return hits
             except Exception as e:
-                print(f"[Qdrant] CẢNH BÁO: Truy vấn vector thất bại ({e}). Chuyển sang SQL Keyword fallback.")
+                print(f"[Qdrant] CẢNH BÁO: Truy vấn Hybrid/Vector thất bại ({e}). Chuyển sang SQL Keyword fallback.")
 
         # Fallback có kiểm soát: SQL Keyword search trực tiếp từ PostgreSQL
         return self._fallback_sql_search_jds(query_text, role_filter, limit)
@@ -386,28 +567,49 @@ class QdrantVectorService:
         - Nếu độ tương đồng < min_score: Trả về danh sách rỗng (Không gượng ép dự án lệch đề tài).
         - Đồ án cũ chỉ đóng vai trò tham khảo phương án triển khai, không quyết định xu hướng.
         """
-        self.ensure_collections()
         query_vec = self.embed_text(query_text)
 
         output = []
         if query_vec is not None:
             try:
-                response = self.client.query_points(
-                    collection_name=self.COLLECTION_PROJECTS,
-                    query=query_vec,
-                    limit=limit,
-                )
+                self.ensure_collections()
+                is_hybrid = self._is_hybrid_collection(self.COLLECTION_PROJECTS)
+                sp_indices, sp_values = sparse_encoder.encode(query_text)
 
-                for hit in response.points:
-                    if hit.score >= min_score:
+                if is_hybrid and sp_indices:
+                    fetch_k = max(limit * 4, 15)
+                    response = self.client.query_points(
+                        collection_name=self.COLLECTION_PROJECTS,
+                        prefetch=[
+                            models.Prefetch(query=query_vec, using="dense", limit=fetch_k),
+                            models.Prefetch(query=SparseVector(indices=sp_indices, values=sp_values), using="sparse", limit=fetch_k),
+                        ],
+                        query=models.FusionQuery(fusion=models.Fusion.RRF),
+                        limit=fetch_k,
+                        with_vectors=["dense"],
+                    )
+                    scored_hits = []
+                    for hit in response.points:
+                        d_vec = hit.vector.get("dense") if isinstance(hit.vector, dict) else None
+                        d_cos = self._cosine_sim(query_vec, d_vec) if d_vec else 0.0
+                        scored_hits.append((hit, d_cos))
+                else:
+                    kwargs = {"collection_name": self.COLLECTION_PROJECTS, "query": query_vec, "limit": limit}
+                    if is_hybrid:
+                        kwargs["using"] = "dense"
+                    response = self.client.query_points(**kwargs)
+                    scored_hits = [(hit, float(hit.score)) for hit in response.points]
+
+                for hit, d_cos in scored_hits:
+                    if d_cos >= min_score:
                         item = dict(hit.payload)
                         # Làm sạch triệt để float NaN/Inf từ payload Qdrant
                         for k, v in list(item.items()):
                             if isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
                                 item[k] = None
-                            elif pd.isna(v):
+                            elif not isinstance(v, (list, dict, tuple, set)) and pd.isna(v):
                                 item[k] = None
-                        item["similarity_score"] = round(hit.score, 4)
+                        item["similarity_score"] = round(d_cos, 4)
                         item["retrieval_method"] = "bge_m3_cosine"
                         raw_author = item.get("author")
                         author = raw_author if pd.notnull(raw_author) and str(raw_author).strip() and str(raw_author).lower() != "nan" else "vietnam-student"
@@ -420,6 +622,8 @@ class QdrantVectorService:
                         if not item.get("repo_url"):
                             item["repo_url"] = f"https://github.com/{author}/{repo_name}"
                         output.append(item)
+                        if len(output) >= limit:
+                            break
                 if output:
                     return output
             except Exception as e:

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GEM Platform — AI Skill-Gap Intelligence &amp; Project Advisor (AISC 2026)</title>
-  <meta name="description" content="Hệ thống AI phân tích độ vênh kỹ năng (Skill Gap), đo điểm thực chiến và định hướng đồ án CNTT bám sát thị trường tuyển dụng TopCV (AISC 2026 - UIT).">
-  <meta property="og:title" content="GEM Platform — AI Skill-Gap Intelligence &amp; Project Advisor">
-  <meta property="og:description" content="Hệ thống AI phân tích độ vênh kỹ năng và định hướng đồ án CNTT bám sát thị trường tuyển dụng TopCV (AISC 2026 - UIT).">
+  <title>GEM Platform — Định Hướng &amp; Khớp Nối Năng Lực Đồ Án CNTT (AISC 2026)</title>
+  <meta name="description" content="Hệ thống phân tích độ vênh kỹ năng (Skill Gap), đo điểm thực chiến và định hướng đồ án CNTT bám sát thị trường tuyển dụng TopCV (AISC 2026 - UIT).">
+  <meta property="og:title" content="GEM Platform — Định Hướng &amp; Khớp Nối Năng Lực Đồ Án CNTT">
+  <meta property="og:description" content="Hệ thống phân tích độ vênh kỹ năng và định hướng đồ án CNTT bám sát thị trường tuyển dụng TopCV (AISC 2026 - UIT).">
   <meta property="og:image" content="/static/assets/gem_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="icon" type="image/png" href="/static/assets/favicon.png">
-  <link rel="stylesheet" href="/static/styles.css?v=5.9">
+  <link rel="stylesheet" href="/static/styles.css?v=7.0">
 </head>
 
 <body>
@@ -26,37 +26,35 @@
   <header class="app-header">
     <div class="brand">
       <div class="brand-logo-wrapper">
-        <img src="/static/assets/gem_logo.png" alt="GEM Logo" class="brand-logo-img">
+        <img src="/static/assets/gem_logo_light.png" alt="GEM Logo" class="brand-logo-img" id="brand-logo-img">
       </div>
       <div class="brand-info">
         <div class="brand-title-row">
           <span class="brand-title">GEM Platform</span>
           <span class="brand-badge">AISC 2026</span>
         </div>
-        <div class="brand-tagline">AI Skill-Gap Intelligence & Project Advisor</div>
+        <div class="brand-tagline">Skill-Gap Intelligence &amp; Capstone Advisor</div>
       </div>
     </div>
 
     <!-- MAIN NAVIGATION TABS (Segmented Control) -->
     <nav class="nav-tabs" role="tablist" aria-label="GEM Navigation Tabs">
-      <button class="nav-tab-btn active" id="tab-btn-copilot" onclick="switchTab('copilot')" role="tab" aria-selected="true">
-        <svg class="nav-tab-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <circle cx="12" cy="12" r="6"></circle>
-          <circle cx="12" cy="12" r="2"></circle>
+      <button type="button" class="nav-tab-btn active" id="tab-btn-copilot" data-tab="copilot" role="tab" aria-selected="true" aria-controls="tab-pane-copilot">
+        <svg class="nav-tab-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
-        <span>Cố vấn Định hướng Đồ án</span>
+        <span>Cố vấn Đồ án</span>
       </button>
-      <button class="nav-tab-btn" id="tab-btn-market" onclick="switchTab('market')" role="tab" aria-selected="false">
-        <svg class="nav-tab-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="nav-tab-btn" id="tab-btn-market" data-tab="market" role="tab" aria-selected="false" aria-controls="tab-pane-market">
+        <svg class="nav-tab-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="20" x2="18" y2="10"></line>
           <line x1="12" y1="20" x2="12" y2="4"></line>
           <line x1="6" y1="20" x2="6" y2="14"></line>
         </svg>
         <span>Thị Trường Tuyển Dụng</span>
       </button>
-      <button class="nav-tab-btn" id="tab-btn-about" onclick="switchTab('about')" role="tab" aria-selected="false">
-        <svg class="nav-tab-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="nav-tab-btn" id="tab-btn-about" data-tab="about" role="tab" aria-selected="false" aria-controls="tab-pane-about">
+        <svg class="nav-tab-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -67,24 +65,19 @@
 
     <!-- HEADER RIGHT CONTROLS -->
     <div class="header-actions">
-      <!-- Action Buttons CTA Group -->
       <div class="header-actions-cta">
-        <!-- Printable Assessment Report Button -->
-        <button class="header-btn header-btn-pdf btn-print-report" id="btn-print-report" onclick="printAssessmentReport()" title="In / Xuất Báo Cáo Thẩm Định Năng Lực ra PDF (AISC 2026)">
-          <svg class="header-btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="header-btn header-btn-pdf btn-print-report" id="btn-print-report" title="In / Xuất Báo Cáo Thẩm Định Năng Lực ra PDF (AISC 2026)">
+          <svg class="header-btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
             <line x1="16" y1="13" x2="8" y2="13"></line>
             <line x1="16" y1="17" x2="8" y2="17"></line>
-            <polyline points="10 9 9 9 8 9"></polyline>
           </svg>
-          <span>Báo Cáo PDF</span>
+          <span>Xuất PDF</span>
         </button>
 
-        <!-- Starter Kit Export Button -->
-        <button class="header-btn header-btn-starter btn-starter-kit" id="starter-kit-btn" onclick="openExportModal()" title="Xuất Gói Khởi Động Đồ Án (Dockerfile, docker-compose, README)">
-          <svg class="header-btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line>
+        <button type="button" class="header-btn header-btn-starter btn-starter-kit" id="starter-kit-btn" title="Xuất Gói Khởi Động Đồ Án (Dockerfile, docker-compose, README)">
+          <svg class="header-btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
             <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
             <line x1="12" y1="22.08" x2="12" y2="12"></line>
@@ -93,14 +86,11 @@
         </button>
       </div>
 
-      <!-- Vertical Divider -->
       <div class="header-divider" aria-hidden="true"></div>
 
-      <!-- System Utilities Group -->
       <div class="header-actions-system">
-        <!-- Theme Switcher (Dark / Light Mode) -->
-        <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối" aria-label="Toggle Dark and Light theme">
-          <svg class="theme-icon-light header-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Toggle Dark and Light theme">
+          <svg class="theme-icon-light header-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -111,15 +101,14 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="theme-icon-dark header-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon-dark header-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- System Health Indicator -->
-        <div class="status-pill" id="system-status-pill" title="Hệ thống Backend FastAPI và Vector DB Qdrant hoạt động bình thường">
+        <div class="status-pill" id="system-status-pill" title="Trạng thái kết nối Backend FastAPI và Vector DB Qdrant">
           <span class="status-dot"></span>
-          <span class="status-text" id="system-status-text">FastAPI & Qdrant Live</span>
+          <span class="status-text" id="system-status-text">Đang kiểm tra...</span>
         </div>
       </div>
     </div>
@@ -133,75 +122,81 @@
     <!-- ==========================================
          TAB 1: AI IDEATION & CAREER ADVISOR
          ========================================== -->
-    <div class="tab-pane active" id="tab-pane-copilot" role="tabpanel">
+    <div class="tab-pane active" id="tab-pane-copilot" role="tabpanel" aria-labelledby="tab-btn-copilot" aria-hidden="false">
       <div class="copilot-workspace">
 
         <!-- LEFT COLUMN: CHAT STREAM & INPUT -->
         <section class="chat-panel">
           <div class="panel-header">
             <div class="panel-title-group">
-              <span class="panel-title">💬 Trò chuyện Cố vấn Ý tưởng Đồ án</span>
-              <span class="panel-subtitle">Dual Engine: Google Gemini Flash & Local Qwen 2.5</span>
+              <span class="panel-title">
+                <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Cố vấn Ý tưởng &amp; Định hướng Đồ án
+              </span>
+              <span class="panel-subtitle">Dual Engine: Google Gemini Flash &amp; Local Qwen 2.5</span>
             </div>
             <div class="panel-header-actions">
-              <button class="header-action-btn" onclick="exportChatTranscript()" title="Tải xuống toàn bộ lịch sử tư vấn dạng Markdown">
-                <span>💾</span> Lưu Chat
+              <button type="button" class="header-action-btn" id="btn-export-chat" title="Tải xuống toàn bộ lịch sử tư vấn dạng Markdown">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Lưu Chat</span>
               </button>
-              <button class="reset-chat-btn" onclick="resetChatSession()" title="Tạo phiên làm việc mới">
-                <span>🔄</span> Phiên mới
+              <button type="button" class="reset-chat-btn" id="btn-reset-chat" title="Tạo phiên làm việc mới">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>Phiên mới</span>
               </button>
             </div>
           </div>
 
           <div class="chat-messages" id="chat-messages">
-            <!-- Messages rendered dynamically via JS -->
+            <!-- Messages rendered dynamically via js/chat.js -->
           </div>
 
           <!-- Quick Suggestion Chips -->
           <div class="suggestion-chips-container">
-            <div class="chips-label">💡 Gợi ý tình huống khởi tạo nhanh:</div>
+            <div class="chips-label">Gợi ý tình huống khởi tạo nhanh</div>
             <div class="suggestion-chips">
-              <button class="chip-btn" onclick="sendQuickPrompt('tôi muốn làm một đồ án OLAP về bank transaction fraud ấy')">
-                🏦 OLAP Bank Transaction Fraud
+              <button type="button" class="chip-btn" data-prompt="tôi muốn làm một đồ án OLAP về bank transaction fraud ấy">
+                OLAP Bank Transaction Fraud
               </button>
-              <button class="chip-btn" onclick="sendQuickPrompt('Tôi muốn làm website thương mại điện tử cho cửa hàng nhỏ. Tôi chưa biết nên chọn công nghệ nào.')">
-                🛒 Web E-Commerce Bán lẻ
+              <button type="button" class="chip-btn" data-prompt="Tôi muốn làm website thương mại điện tử cho cửa hàng nhỏ. Tôi chưa biết nên chọn công nghệ nào.">
+                Web E-Commerce Bán lẻ
               </button>
-              <button class="chip-btn" onclick="sendQuickPrompt('Nếu tôi muốn hướng tới AI Engineer thì cần bổ sung những gì?')">
-                🧠 Muốn hướng tới AI Engineer?
+              <button type="button" class="chip-btn" data-prompt="Nếu tôi muốn hướng tới AI Engineer thì cần bổ sung những gì?">
+                Hướng tới AI Engineer
               </button>
-              <button class="chip-btn" onclick="sendQuickPrompt('Tôi chỉ có ba tháng và muốn ưu tiên Python, scikit-learn. Có thể làm một phiên bản vừa sức không?')">
-                ⏱️ Giới hạn 3 tháng & Python
+              <button type="button" class="chip-btn" data-prompt="Tôi chỉ có ba tháng và muốn ưu tiên Python, scikit-learn. Có thể làm một phiên bản vừa sức không?">
+                Giới hạn 3 tháng &amp; Python
               </button>
-              <button class="chip-btn" onclick="sendQuickPrompt('Tôi muốn làm hệ thống quản lý bệnh viện và đặt lịch khám bệnh.')">
-                🏥 Quản lý Bệnh viện & Đặt khám
+              <button type="button" class="chip-btn" data-prompt="Tôi muốn làm hệ thống quản lý bệnh viện và đặt lịch khám bệnh.">
+                Quản lý Bệnh viện &amp; Đặt khám
               </button>
             </div>
           </div>
 
           <!-- Input Area -->
-          <form class="chat-input-area" id="chat-form" onsubmit="handleChatSubmit(event)">
-            <!-- Hidden file input for syllabus / outline upload -->
-            <input type="file" id="syllabus-file-input" accept=".txt,.md,.json" style="display: none;" onchange="handleFileUpload(event)">
+          <form class="chat-input-area" id="chat-form">
+            <input type="file" id="syllabus-file-input" accept=".txt,.md,.json" style="display: none;">
 
             <div class="input-wrapper">
-              <button type="button" class="input-tool-btn" id="file-upload-btn" onclick="triggerFileInput()" title="Đính kèm tóm tắt / đề cương đề tài (.txt, .md)">
-                <span>📎</span>
+              <button type="button" class="input-tool-btn" id="file-upload-btn" title="Đính kèm tóm tắt / đề cương đề tài (.txt, .md, .json)">
+                <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
               </button>
-              <button type="button" class="input-tool-btn" id="voice-input-btn" onclick="toggleVoiceRecognition()" title="Nhập ý tưởng bằng giọng nói (Voice-to-Text)">
-                <span id="voice-icon">🎙️</span>
+              <button type="button" class="input-tool-btn" id="voice-input-btn" title="Nhập ý tưởng bằng giọng nói (Voice-to-Text)">
+                <span id="voice-icon">
+                  <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </span>
               </button>
               <input type="text" class="chat-input" id="chat-input"
-                placeholder="Nhập ý tưởng đồ án, bài toán cần giải quyết hoặc vị trí nghề nghiệp hướng tới..." autocomplete="off" />
+                placeholder="Mô tả ý tưởng đồ án, công nghệ dự kiến hoặc vị trí nghề nghiệp mục tiêu..." autocomplete="off" />
               <button type="submit" class="send-btn" id="send-btn" title="Gửi tin nhắn (Ctrl + Enter)">
                 <span>Gửi</span>
-                <span class="send-icon">➔</span>
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
             </div>
             <div class="input-hint-row">
               <span class="input-hint-item"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> gửi</span>
               <span class="input-hint-item"><kbd>/</kbd> gõ nhanh</span>
-              <span class="voice-status" id="voice-status-text" style="display: none;">🔴 Đang lắng nghe giọng nói... Hãy nói ý tưởng của bạn</span>
+              <span class="voice-status" id="voice-status-text" style="display: none;">Đang lắng nghe giọng nói... Hãy nói ý tưởng của bạn</span>
             </div>
           </form>
         </section>
@@ -210,8 +205,11 @@
         <section class="blueprint-panel">
           <div class="panel-header">
             <div class="panel-title-group">
-              <span class="panel-title">📊 Báo cáo Định hướng & Thu hẹp Skill Gap</span>
-              <span class="panel-subtitle">Hệ quy chiếu 700 JDs TopCV thực tế · Chuẩn kiểm định AISC 2026</span>
+              <span class="panel-title">
+                <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                Báo cáo Định hướng &amp; Thu hẹp Skill Gap
+              </span>
+              <span class="panel-subtitle" id="blueprint-jd-subtitle">Hệ quy chiếu 1,732 JDs TopCV thực tế · Chuẩn kiểm định AISC 2026</span>
             </div>
             <div class="panel-header-badges">
               <span class="brand-badge role-badge" id="blueprint-target-role">Chờ phân tích</span>
@@ -222,86 +220,23 @@
           <!-- QUICK PARAMETER TUNER TOOLBAR -->
           <div class="blueprint-tuner-bar" id="blueprint-tuner-bar" style="display: none;">
             <div class="tuner-item">
-              <label for="tuner-role-select" class="tuner-label">🎯 Vị trí mục tiêu:</label>
-              <select id="tuner-role-select" class="tuner-select" onchange="handleTunerRoleChange(this.value)">
-                <!-- Populated via JS -->
+              <label for="tuner-role-select" class="tuner-label">Vị trí mục tiêu:</label>
+              <select id="tuner-role-select" class="tuner-select">
+                <!-- Populated dynamically via js/market.js -->
               </select>
             </div>
             <div class="tuner-item">
-              <span class="tuner-label">⏱️ Quỹ thời gian:</span>
+              <span class="tuner-label">Quỹ thời gian:</span>
               <div class="tuner-time-pills" id="tuner-time-pills">
-                <button type="button" class="time-pill" data-months="1" onclick="handleTunerTimeChange(1)">1 Tháng</button>
-                <button type="button" class="time-pill active" data-months="3" onclick="handleTunerTimeChange(3)">3 Tháng</button>
-                <button type="button" class="time-pill" data-months="6" onclick="handleTunerTimeChange(6)">6 Tháng</button>
+                <button type="button" class="time-pill" data-months="1">1 Tháng</button>
+                <button type="button" class="time-pill active" data-months="3">3 Tháng</button>
+                <button type="button" class="time-pill" data-months="6">6 Tháng</button>
               </div>
             </div>
           </div>
 
           <div class="blueprint-content" id="blueprint-content">
-            <!-- Rendered dynamically -->
-            <div class="empty-blueprint-state">
-              <div class="empty-icon-wrapper">
-                <span class="empty-icon">💡</span>
-              </div>
-              <h3 class="empty-title">Chưa có ý tưởng nào được phân tích</h3>
-              <p class="empty-desc">
-                Hãy nhập mô tả bài toán đồ án của bạn ở khung bên trái hoặc bấm vào một trong các <b>nút gợi ý nhanh</b>.
-              </p>
-
-              <!-- 1-CLICK DEMO SHOWCASE -->
-              <div class="demo-showcase-box">
-                <div class="demo-showcase-label">✨ Trải nghiệm nhanh các Đề tài Mẫu đo ni đóng giày (1-Click):</div>
-                <div class="demo-showcase-buttons">
-                  <button type="button" class="demo-btn demo-btn-olap" onclick="loadDemoProject('olap')">
-                    <span class="demo-btn-icon">🏦</span>
-                    <div class="demo-btn-text">
-                      <b>OLAP Big Data & Fraud Detection</b>
-                      <span>Data Engineer · ClickHouse & dbt · 3 Tháng</span>
-                    </div>
-                    <span class="demo-arrow">➔</span>
-                  </button>
-                  <button type="button" class="demo-btn demo-btn-ecom" onclick="loadDemoProject('ecom')">
-                    <span class="demo-btn-icon">🛒</span>
-                    <div class="demo-btn-text">
-                      <b>Web E-Commerce Đa Kênh Tích Hợp</b>
-                      <span>Backend Developer · PostgreSQL & Redis · 3 Tháng</span>
-                    </div>
-                    <span class="demo-arrow">➔</span>
-                  </button>
-                  <button type="button" class="demo-btn demo-btn-ai" onclick="loadDemoProject('ai')">
-                    <span class="demo-btn-icon">🧠</span>
-                    <div class="demo-btn-text">
-                      <b>Hệ Thống Y Tế & Chẩn Đoán AI</b>
-                      <span>AI / Machine Learning Engineer · FastAPI & Model Serving</span>
-                    </div>
-                    <span class="demo-arrow">➔</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="empty-features-grid">
-                <div class="empty-feature-item">
-                  <span class="feature-icon">🎯</span>
-                  <b>Đo Điểm Thực Chiến</b>
-                  <span>Lượng hóa độ vênh năng lực theo công thức chuẩn</span>
-                </div>
-                <div class="empty-feature-item">
-                  <span class="feature-icon">⚡</span>
-                  <b>Mô phỏng Kỹ năng Động</b>
-                  <span>Bật/tắt công nghệ để xem điểm nhảy theo thời gian thực</span>
-                </div>
-                <div class="empty-feature-item">
-                  <span class="feature-icon">💼</span>
-                  <b>Khớp Tin Tuyển Dụng</b>
-                  <span>Tìm tin tuyển dụng TopCV thật sát nhất với đồ án</span>
-                </div>
-                <div class="empty-feature-item">
-                  <span class="feature-icon">📦</span>
-                  <b>Gói Khởi Động</b>
-                  <span>Xuất sẵn Dockerfile, docker-compose & README mẫu</span>
-                </div>
-              </div>
-            </div>
+            <!-- Initial state hydrated by js/blueprint.js -->
           </div>
         </section>
 
@@ -311,74 +246,179 @@
     <!-- ==========================================
          TAB 2: MARKET INTELLIGENCE EXPLORER
          ========================================== -->
-    <div class="tab-pane" id="tab-pane-market" role="tabpanel">
+    <div class="tab-pane" id="tab-pane-market" role="tabpanel" aria-labelledby="tab-btn-market" aria-hidden="true">
       <div class="market-workspace">
 
         <!-- Stats Overview Row -->
         <div class="stats-overview">
           <div class="stat-card">
-            <div class="stat-icon-bg">📋</div>
+            <div class="stat-icon-bg">
+              <svg class="ui-icon ui-icon-xl" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
             <div class="stat-info">
               <div class="stat-label">Tổng Tin Tuyển Dụng Sạch</div>
-              <div class="stat-value" id="market-total-jds">700</div>
+              <div class="stat-value" id="market-total-jds">1,732</div>
               <div class="stat-desc">Dữ liệu thực nghiệm TopCV Việt Nam</div>
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon-bg">✅</div>
+            <div class="stat-icon-bg">
+              <svg class="ui-icon ui-icon-xl" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
             <div class="stat-info">
               <div class="stat-label">Kỹ Năng Đã Kiểm Định</div>
-              <div class="stat-value" id="market-accepted-skills">11,930+</div>
-              <div class="stat-desc">100% qua Verifier 5 lớp (ACCEPT 95.1%)</div>
+              <div class="stat-value" id="market-accepted-skills">31,982</div>
+              <div class="stat-desc">100% qua Verifier 5 lớp (ACCEPT)</div>
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon-bg">🏢</div>
+            <div class="stat-icon-bg">
+              <svg class="ui-icon ui-icon-xl" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
             <div class="stat-info">
               <div class="stat-label">Lĩnh Vực Nghề Nghiệp IT</div>
-              <div class="stat-value">12 / 34</div>
-              <div class="stat-desc">12 Phân tầng lớn $\rightarrow$ 34 Vị trí Chuyên môn</div>
+              <div class="stat-value" id="market-taxonomy-count">13 / 40</div>
+              <div class="stat-desc" id="market-taxonomy-desc">13 Phân tầng lớn → 40 Vị trí Chuyên môn</div>
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon-bg">🧠</div>
+            <div class="stat-icon-bg">
+              <svg class="ui-icon ui-icon-xl" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
             <div class="stat-info">
-              <div class="stat-label">Mô Hình Nhúng Vector</div>
+              <div class="stat-label">Không Gian Vector Ngữ Nghĩa</div>
               <div class="stat-value">BGE-M3</div>
-              <div class="stat-desc">1024 chiều Cosine Similarity (Qdrant)</div>
+              <div class="stat-desc">1,024 chiều Cosine Similarity (Qdrant)</div>
             </div>
           </div>
         </div>
 
-        <!-- Split Grid: Roles List + Detailed Profile -->
-        <div class="market-split-grid">
+        <!-- Sub-tabs Switcher: Multi-Dimensional Analytics vs Role Explorer -->
+        <div class="market-subtabs-bar">
+          <div class="market-subtabs" role="tablist" aria-label="Market View Mode">
+            <button type="button" class="market-subtab-btn active" data-market-subtab="analytics" role="tab" aria-selected="true">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Tổng Quan Đa Chiều (5 Biểu Đồ)</span>
+            </button>
+            <button type="button" class="market-subtab-btn" data-market-subtab="roles" role="tab" aria-selected="false">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>Khám Phá &amp; So Sánh Vị Trí</span>
+            </button>
+          </div>
+          <span class="market-subtab-hint">Dữ liệu thực nghiệm trực tiếp từ PostgreSQL (1,732 JDs TopCV + 527 Đồ án GitHub)</span>
+        </div>
 
-          <!-- Roles Sidebar with Quick Search Filter -->
-          <div class="roles-sidebar-wrapper">
-            <div class="roles-search-box">
-              <input type="text" id="role-search-input" class="role-search-input"
-                placeholder="🔍 Tìm nhanh 34 vị trí việc làm..." oninput="filterMarketRoles(this.value)" />
-              <button type="button" class="btn-compare-trigger" onclick="openRoleCompareModal()" title="So sánh đối chiếu kỹ năng giữa 2 vị trí việc làm">
-                <span>⚖️</span> So Sánh
-              </button>
-            </div>
-            <!-- Domain Category Filter Pills -->
-            <div class="domain-filter-pills" id="domain-filter-pills">
-              <!-- Populated dynamically via JS -->
-            </div>
-            <div class="roles-sidebar" id="roles-sidebar">
-              <!-- Populated via JS -->
-            </div>
+        <!-- SUBVIEW 1: MULTI-DIMENSIONAL ANALYTICS DASHBOARD -->
+        <div class="market-subview active" id="market-view-analytics">
+          <!-- 4 Executive Highlights -->
+          <div class="analytics-highlights-row" id="analytics-highlights-row">
+            <!-- Populated dynamically via js/charts.js -->
           </div>
 
-          <!-- Role Details Panel -->
-          <div class="role-details-panel" id="role-details-panel">
-            <div class="empty-blueprint-state">
-              <span class="empty-icon">📊</span>
-              <p>Đang tải dữ liệu hồ sơ vị trí tuyển dụng...</p>
+          <!-- 5 Interactive Charts Grid -->
+          <div class="analytics-grid">
+            <!-- Chart 3 (Full Width Hero): Supply vs Demand Gap -->
+            <div class="chart-card wide">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3 class="chart-title">Độ Lệch Cung – Cầu Đào Tạo: Thị Trường TopCV vs. 527 Đồ Án Sinh Viên GitHub</h3>
+                  <p class="chart-subtitle">So sánh % tin tuyển dụng yêu cầu (Cầu) với % đồ án sinh viên thực sự triển khai (Cung) — Góc nhìn Nhà trường &amp; Sinh viên</p>
+                </div>
+                <span class="chart-badge purple">Supply vs. Demand Gap</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-supply-demand"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 1: Domain Distribution -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3 class="chart-title">Cơ Cấu Thị Trường Theo 13 Lĩnh Vực CNTT</h3>
+                  <p class="chart-subtitle">Tỷ trọng phân bổ 1,732 tin tuyển dụng sạch theo nhóm ngành chuyên môn</p>
+                </div>
+                <span class="chart-badge">13 Domains</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-domain-donut"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 2: Median Salary by Domain -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3 class="chart-title">Mức Lương Trung Vị Theo Lĩnh Vực (Triệu VNĐ)</h3>
+                  <p class="chart-subtitle">Thống kê trên các tin công khai lương (di chuột để xem khoảng phân vị P25 – P75)</p>
+                </div>
+                <span class="chart-badge emerald">Dữ liệu lương thực</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-salary-domain"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 4: Skill Momentum (Rising vs Cooling) -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3 class="chart-title">Xu Hướng Động Lượng Kỹ Năng (Tăng Tốc vs. Hạ Nhiệt)</h3>
+                  <p class="chart-subtitle">Biến động tỷ trọng % Distinct-JD giữa 2 tháng thu thập gần nhất (Δ MoM)</p>
+                </div>
+                <span class="chart-badge emerald" id="chart-momentum-window">MoM Momentum</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-skill-momentum"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 5: Top Skills by Median Salary -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3 class="chart-title">Giá Trị Kinh Tế Kỹ Năng (Top Lương Trung Vị Cao Nhất)</h3>
+                  <p class="chart-subtitle">Top 12 công nghệ có mức lương trung vị cao nhất (chỉ tính mẫu ≥ 15 JD)</p>
+                </div>
+                <span class="chart-badge amber">Skill Salary Premium</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-salary-skill"></canvas>
+              </div>
             </div>
           </div>
+        </div>
 
+        <!-- SUBVIEW 2: SPLIT GRID — ROLES LIST + DETAILED PROFILE -->
+        <div class="market-subview" id="market-view-roles">
+          <div class="market-split-grid">
+
+            <!-- Roles Sidebar with Quick Search Filter -->
+            <div class="roles-sidebar-wrapper">
+              <div class="roles-search-box">
+                <input type="text" id="role-search-input" class="role-search-input"
+                  placeholder="Tìm nhanh vị trí việc làm..." />
+                <button type="button" class="btn-compare-trigger" id="btn-open-compare" title="So sánh đối chiếu kỹ năng giữa 2 vị trí việc làm">
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                  <span>So Sánh</span>
+                </button>
+              </div>
+              <div class="domain-filter-pills" id="domain-filter-pills">
+                <!-- Populated dynamically via js/market.js -->
+              </div>
+              <div class="roles-sidebar" id="roles-sidebar">
+                <!-- Populated dynamically via js/market.js -->
+              </div>
+            </div>
+
+            <!-- Role Details Panel -->
+            <div class="role-details-panel" id="role-details-panel">
+              <div class="empty-blueprint-state">
+                <p>Đang tải dữ liệu hồ sơ vị trí tuyển dụng...</p>
+              </div>
+            </div>
+
+          </div>
         </div>
 
       </div>
@@ -387,25 +427,23 @@
     <!-- ==========================================
          TAB 3: ABOUT & ARCHITECTURE DEFENSE
          ========================================== -->
-    <div class="tab-pane" id="tab-pane-about" role="tabpanel">
+    <div class="tab-pane" id="tab-pane-about" role="tabpanel" aria-labelledby="tab-btn-about" aria-hidden="true">
       <div class="about-container">
 
         <!-- SECTION: HERO PRESENTATION -->
         <div class="layer-card hero-about-card">
-          <div class="about-badge">AISC 2026 · AI Solution Challenge · UIT</div>
-          <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
-            <img src="/static/assets/gem_logo.png" alt="GEM Platform" class="about-hero-logo">
+          <div class="about-badge">AISC 2026 · Advanced Information Systems Contest · UIT</div>
+          <div class="about-hero-logo-wrap">
+            <img src="/static/assets/gem_logo_light.png" alt="GEM Platform" class="about-hero-logo" id="about-hero-logo">
           </div>
-          <h1 class="about-title">
-            GEM Platform
-          </h1>
+          <h1 class="about-title">GEM Platform</h1>
           <p class="about-lead">
             Nền tảng AI Định hướng và Khớp nối Năng lực Đồ án CNTT với Xu hướng Tuyển dụng thực tế.
           </p>
           <div class="about-tags-row">
-            <span class="about-tag">Track: Data-Driven Business & AI</span>
-            <span class="about-tag">Trường ĐH Công nghệ Thông tin (UIT - ĐHQG-HCM)</span>
-            <span class="about-tag">Team LUSTRA</span>
+            <span class="about-tag">Track: Data-Driven Business</span>
+            <span class="about-tag">Khoa Hệ thống Thông tin · ĐH CNTT (UIT - ĐHQG-HCM)</span>
+            <span class="about-tag">Đội LUSTRA</span>
           </div>
         </div>
 
@@ -413,20 +451,24 @@
         <div class="about-grid-2col">
           <div class="layer-card">
             <div class="about-card-header">
-              <span class="about-card-icon">🎯</span>
+              <span class="about-card-icon">
+                <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </span>
               <h3 class="about-card-title">Triết lý Can thiệp Shift-Left</h3>
             </div>
             <p class="about-text">
-              Thay vì là một công cụ thụ động đợi sinh viên làm xong đồ án rồi mới chấm điểm/đo khoảng cách kỹ năng (khi đó đã quá muộn để sửa đổi), GEM <b>can thiệp ngay từ ngày đầu tiên khi sinh viên mới nhen nhóm ý tưởng</b>, giúp chọn đúng công nghệ, bám sát nhu cầu thị trường và tối ưu hóa thời gian thực hiện.
+              Thay vì đợi sinh viên làm xong đồ án rồi mới phát hiện thiếu kỹ năng khi đi xin việc, GEM <b>can thiệp ngay từ giai đoạn hình thành ý tưởng (Sprint 0)</b>, giúp chọn đúng công nghệ, bám sát nhu cầu thị trường và tối ưu hóa quỹ thời gian thực hiện.
             </p>
             <div class="about-subbox">
-              <b>Tránh bẫy Tech Stack Dumping:</b> GEM không đổ đống công nghệ (Kafka, Kubernetes, Microservices...) vào một đề tài nhỏ, mà phân định 3 trạng thái: 🟢 <i>Đã bao phủ</i>, 🟡 <i>Cần bổ sung</i> và ⚪ <i>Tạm hoãn</i> để tránh over-engineering.
+              <b>Tránh bẫy Tech Stack Dumping:</b> GEM không nhồi nhét công nghệ nặng vào đề tài nhỏ, mà phân định rõ 3 trạng thái: <i>Đã bao phủ</i>, <i>Cần bổ sung có trọng tâm</i> và <i>Tạm hoãn</i> để tránh over-engineering.
             </div>
           </div>
 
           <div class="layer-card">
             <div class="about-card-header">
-              <span class="about-card-icon">📐</span>
+              <span class="about-card-icon">
+                <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </span>
               <h3 class="about-card-title">Công thức Định lượng Điểm Thực Chiến</h3>
             </div>
             <p class="about-text">
@@ -447,7 +489,9 @@
         <!-- SECTION: 3-LAYER ARCHITECTURE -->
         <div class="layer-card">
           <div class="about-card-header">
-            <span class="about-card-icon">🏗️</span>
+            <span class="about-card-icon">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
             <h3 class="about-card-title">Khung Đề Xuất Công Nghệ 3 Lớp</h3>
           </div>
           <div class="layers-explain-grid">
@@ -469,8 +513,10 @@
         <!-- SECTION: DEVELOPMENT TEAM -->
         <div class="layer-card">
           <div class="about-card-header">
-            <span class="about-card-icon">👥</span>
-            <h3 class="about-card-title">Đội Ngũ Tác Giả (Team LUSTRA - UIT)</h3>
+            <span class="about-card-icon">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <h3 class="about-card-title">Đội Ngũ Tác Giả (Đội LUSTRA - UIT)</h3>
           </div>
           <div class="team-grid">
             <div class="team-card">
@@ -478,7 +524,7 @@
               <div class="team-info">
                 <div class="team-name">Lê Vĩnh Thái</div>
                 <div class="team-mssv">MSSV: 23521417</div>
-                <div class="team-role">Team Lead · AI Pipeline Architect</div>
+                <div class="team-role">Nhóm trưởng · Khoa Hệ thống Thông tin</div>
               </div>
             </div>
             <div class="team-card">
@@ -486,7 +532,7 @@
               <div class="team-info">
                 <div class="team-name">Nguyễn Văn Mạnh Huy</div>
                 <div class="team-mssv">MSSV: 23520641</div>
-                <div class="team-role">AI Engineer · Benchmark & Normalization</div>
+                <div class="team-role">Thành viên · Khoa Hệ thống Thông tin</div>
               </div>
             </div>
             <div class="team-card">
@@ -494,7 +540,7 @@
               <div class="team-info">
                 <div class="team-name">Trần Nhụy Tam Tử Phục</div>
                 <div class="team-mssv">MSSV: 24521400</div>
-                <div class="team-role">Backend Developer · API & Ingestion</div>
+                <div class="team-role">Thành viên · Khoa Hệ thống Thông tin</div>
               </div>
             </div>
             <div class="team-card">
@@ -502,7 +548,7 @@
               <div class="team-info">
                 <div class="team-name">Phạm Nhật Khoa</div>
                 <div class="team-mssv">MSSV: 23520753</div>
-                <div class="team-role">Frontend Developer · UI/UX & Visualization</div>
+                <div class="team-role">Thành viên · Khoa Hệ thống Thông tin</div>
               </div>
             </div>
           </div>
@@ -516,26 +562,26 @@
   <!-- ==========================================
        MODAL: EXPORT STARTER KIT & DELIVERABLES
        ========================================== -->
-  <div class="modal-backdrop" id="export-modal" onclick="closeExportModal(event)">
-    <div class="modal-dialog" onclick="event.stopPropagation()">
+  <div class="modal-backdrop" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title-group">
-          <span class="modal-title">📦 Gói Khởi Động Đồ Án (Project Starter Kit)</span>
-          <span class="modal-subtitle">Tự động kết xuất dựa trên Kiến trúc 3 Lớp & Kỹ năng đã chọn</span>
+          <span class="modal-title" id="export-modal-title">Gói Khởi Động Đồ Án (Project Starter Kit)</span>
+          <span class="modal-subtitle">Tự động kết xuất dựa trên Kiến trúc 3 Lớp &amp; Kỹ năng đã chọn</span>
         </div>
-        <button class="modal-close-btn" onclick="closeExportModal()" title="Đóng">✕</button>
+        <button type="button" class="modal-close-btn" data-close-modal="export" title="Đóng" aria-label="Đóng hộp thoại">✕</button>
       </div>
 
       <div class="modal-body">
         <div class="modal-tabs">
-          <button class="modal-tab-btn active" id="modal-tab-readme" onclick="switchModalTab('readme')">
-            📄 README.md Mẫu
+          <button type="button" class="modal-tab-btn active" id="modal-tab-readme" data-export-tab="readme">
+            README.md Mẫu
           </button>
-          <button class="modal-tab-btn" id="modal-tab-docker" onclick="switchModalTab('docker')">
-            🐳 docker-compose.yml
+          <button type="button" class="modal-tab-btn" id="modal-tab-docker" data-export-tab="docker">
+            docker-compose.yml
           </button>
-          <button class="modal-tab-btn" id="modal-tab-report" onclick="switchModalTab('report')">
-            📑 Tóm Tắt Nộp GVHD
+          <button type="button" class="modal-tab-btn" id="modal-tab-report" data-export-tab="report">
+            Tóm Tắt Nộp GVHD
           </button>
         </div>
 
@@ -543,12 +589,10 @@
           <div class="code-toolbar">
             <span class="code-filename" id="export-filename">README.md</span>
             <div class="code-actions">
-              <button class="btn-copy-code" onclick="copyExportCode()" id="copy-code-btn">
-                <span>📋</span>
+              <button type="button" class="btn-copy-code" id="copy-code-btn">
                 <span id="copy-btn-text">Sao chép</span>
               </button>
-              <button class="btn-download-file" onclick="downloadExportFile()">
-                <span>💾</span>
+              <button type="button" class="btn-download-file" id="btn-download-export">
                 <span>Tải File</span>
               </button>
             </div>
@@ -559,9 +603,9 @@
 
       <div class="modal-footer">
         <div class="modal-tip">
-          💡 <b>Mẹo:</b> Đưa các file này vào thư mục gốc của Git Repository để hoàn thành tiêu chí "Bằng chứng bàn giao kỹ thuật" (Verifiable Evidence Artifacts).
+          <b>Gợi ý:</b> Đưa các file này vào thư mục gốc của Git Repository để hoàn thành tiêu chí "Bằng chứng bàn giao kỹ thuật" (Verifiable Evidence Artifacts).
         </div>
-        <button class="btn-modal-close" onclick="closeExportModal()">Đóng</button>
+        <button type="button" class="btn-modal-close" data-close-modal="export">Đóng</button>
       </div>
     </div>
   </div>
@@ -569,25 +613,25 @@
   <!-- ==========================================
        MODAL: COMPARE 2 ROLES
        ========================================== -->
-  <div class="modal-backdrop" id="compare-modal" onclick="closeRoleCompareModal(event)">
-    <div class="modal-dialog modal-dialog-lg" onclick="event.stopPropagation()">
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="modal-dialog modal-dialog-lg">
       <div class="modal-header">
         <div class="modal-title-group">
-          <span class="modal-title">⚖️ Đối Chiếu Kỹ Năng 2 Vị Trí Tuyển Dụng</span>
-          <span class="modal-subtitle">So sánh giao thoa (Common Core) và khác biệt (Differentiators) trên 700 JDs TopCV</span>
+          <span class="modal-title" id="compare-modal-title">Đối Chiếu Kỹ Năng 2 Vị Trí Tuyển Dụng</span>
+          <span class="modal-subtitle" id="compare-jd-subtitle">So sánh giao thoa (Common Core) và khác biệt (Differentiators) trên 1,732 JDs TopCV</span>
         </div>
-        <button class="modal-close-btn" onclick="closeRoleCompareModal()" title="Đóng">✕</button>
+        <button type="button" class="modal-close-btn" data-close-modal="compare" title="Đóng" aria-label="Đóng hộp thoại">✕</button>
       </div>
       <div class="modal-body">
         <div class="compare-selectors-row">
           <div class="compare-col-select">
             <label class="compare-label" for="compare-role-a">Vị trí A:</label>
-            <select id="compare-role-a" class="tuner-select" onchange="runRoleComparison()"></select>
+            <select id="compare-role-a" class="tuner-select"></select>
           </div>
           <div class="compare-vs-badge">VS</div>
           <div class="compare-col-select">
             <label class="compare-label" for="compare-role-b">Vị trí B:</label>
-            <select id="compare-role-b" class="tuner-select" onchange="runRoleComparison()"></select>
+            <select id="compare-role-b" class="tuner-select"></select>
           </div>
         </div>
         <div id="compare-results-container" class="compare-results-container">
@@ -597,8 +641,8 @@
         </div>
       </div>
       <div class="modal-footer">
-        <div class="modal-tip">💡 <b>Mẹo:</b> Dùng bảng đối chiếu này để chọn lựa đề tài bao phủ cả 2 vị trí nếu bạn muốn theo đuổi hướng Fullstack/DevOps hoặc Data/AI.</div>
-        <button class="btn-modal-close" onclick="closeRoleCompareModal()">Đóng</button>
+        <div class="modal-tip"><b>Gợi ý:</b> Dùng bảng đối chiếu này để chọn đề tài bao phủ tốt cả 2 vị trí nếu bạn theo hướng Fullstack/DevOps hoặc Data/AI.</div>
+        <button type="button" class="btn-modal-close" data-close-modal="compare">Đóng</button>
       </div>
     </div>
   </div>
@@ -609,8 +653,10 @@
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- APPLICATION SCRIPTS -->
-  <script src="/static/app.js?v=5.9"></script>
+  <!-- CHART.JS (BUNDLED LOCALLY FOR 100% OFFLINE DEMO RELIABILITY) -->
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <!-- APPLICATION ENTRYPOINT (NATIVE ES MODULES) -->
+  <script type="module" src="/static/js/main.js?v=7.0"></script>
 </body>
 
 </html>

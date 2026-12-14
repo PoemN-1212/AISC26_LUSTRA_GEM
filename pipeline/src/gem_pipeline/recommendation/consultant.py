@@ -86,20 +86,36 @@ class IdeationConsultant:
         # 1. Truy xuất dữ liệu thị trường thực tế cho target_role từ PostgreSQL
         role_profile = self.profiler.get_role_skill_profile(target_role, top_k=25)
 
-        # 2, 3, 4. Thực thi song song: tìm JD, tìm đồ án tham khảo và đánh giá skill gap
+        # 2, 3, 4. Thực thi song song: tìm JD (ưu tiên đúng target_role), tìm đồ án tham khảo và đánh giá skill gap
+        jd_query = f"{idea_text} — Vị trí mục tiêu: {target_role}"
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
-            f_jds = executor.submit(self.vector_service.search_relevant_jds, idea_text, limit=3)
-            f_projs = executor.submit(self.vector_service.search_similar_projects, idea_text, limit=2, min_score=0.52)
+            f_jds = executor.submit(
+                self.vector_service.search_relevant_jds,
+                jd_query,
+                role_filter=target_role if target_role and "(General)" not in target_role else None,
+                limit=3,
+                role_profile=role_profile,
+            )
+            f_projs = executor.submit(self.vector_service.search_similar_projects, idea_text, limit=2, min_score=0.48)
             f_gap = executor.submit(
                 self.skill_gap_engine.evaluate_skill_gap,
                 idea_text=idea_text,
                 analysis=analysis,
                 target_role=target_role,
                 role_profile=role_profile,
+                time_months=time_months,
             )
             relevant_jds = f_jds.result()
             similar_projects = f_projs.result()
             skill_gap_report = f_gap.result()
+
+        # 4b. Nối điểm Cosine thật từ relevant_jds + tối ưu 0/1 Knapsack theo time_months vào công thức R_market
+        skill_gap_report = self.skill_gap_engine.recompute_deterministic_metrics(
+            report=skill_gap_report,
+            role_profile=role_profile,
+            relevant_jds=relevant_jds,
+            time_months=time_months,
+        )
 
         # 5. Lắp ghép thành Blueprint 3 Lớp & Lộ trình Sprint
         return self.blueprint_gen.build_blueprint(
@@ -335,7 +351,9 @@ class IdeationConsultant:
         skill_type = "PLUS"
 
         for s in profile.get("core_skills", []):
-            s_name = s.get("skill") or s.get("name", "")
+            s_name = (s.get("canonical_name") or s.get("skill") or s.get("name") or "").strip()
+            if not s_name:
+                continue
             if tech_lower in s_name.lower() or s_name.lower() in tech_lower:
                 found_skill = dict(s)
                 found_skill["display_name"] = s_name
@@ -344,7 +362,9 @@ class IdeationConsultant:
 
         if not found_skill:
             for s in profile.get("boost_skills", []):
-                s_name = s.get("skill") or s.get("name", "")
+                s_name = (s.get("canonical_name") or s.get("skill") or s.get("name") or "").strip()
+                if not s_name:
+                    continue
                 if tech_lower in s_name.lower() or s_name.lower() in tech_lower:
                     found_skill = dict(s)
                     found_skill["display_name"] = s_name

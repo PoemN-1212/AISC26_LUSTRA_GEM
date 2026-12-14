@@ -1,0 +1,4092 @@
+{
+  "preds_baseline": {
+    "JD_1": [
+      {
+        "evidence": "Tốt nghiệp đại học chuyên ngành Công nghệ Thông tin / Khoa học Máy tính hoặc các ngành tương đương",
+        "skill": "Công nghệ Thông tin / Khoa học Máy tính",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Tốt nghiệp đại học chuyên ngành Công nghệ Thông tin / Khoa học Máy tính hoặc các ngành tương đương",
+        "skill": "Công nghệ Thông tin / Khoa học Máy tính",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có từ 3 - 5 năm kinh nghiệm thực tế với Java/Spring Framework hoặc JavaScript/TypeScript",
+        "skill": "Java/Spring Framework",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có từ 3 - 5 năm kinh nghiệm thực tế với Java/Spring Framework hoặc JavaScript/TypeScript",
+        "skill": "JavaScript/TypeScript",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Thành thạo nền tảng phát triển Web cơ bản bao gồm HTML/ CSS/JS",
+        "skill": "HTML/ CSS/JS",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có kinh nghiệm tạo tài liệu thiết kế",
+        "skill": "Tạo tài liệu thiết kế",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có khả năng phân tích yêu cầu, tạo tài liệu hệ thống",
+        "skill": "Phân tích yêu cầu, tạo tài liệu hệ thống",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có kiến thức hoặc kinh nghiệm làm việc trong lĩnh vực Bán lẻ, Hệ thống POS hoặc ngành hàng tái sử dụng",
+        "skill": "Bán lẻ, Hệ thống POS hoặc ngành hàng tái sử dụng",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Đã từng làm việc tại Nhật Bản hoặc có kinh nghiệm làm việc trong môi trường doanh nghiệp Nhật Bản",
+        "skill": "Làm việc tại Nhật Bản hoặc trong môi trường doanh nghiệp Nhật Bản",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ],
+    "JD_2": [
+      {
+        "evidence": "Tham gia nghiên cứu, phát triển và tích hợp các tính năng AI/ML vào hệ thống phần mềm.",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Xây dựng các chức năng ứng dụng AI như hỏi đáp tài liệu, tìm kiếm thông minh, tóm tắt nội dung, phân loại hoặc trích xuất thông tin.",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Chạy thử nghiệm và thử nghiệm machine learning",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Lựa chọn và triển khai các thuật toán ML phù hợp",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Phối hợp với team backend/frontend để tích hợp API AI vào sản phẩm.",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Kiểm thử, đánh giá và tối ưu chất lượng kết quả AI.",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Đóng góp vào cơ sở hạ tầng giám sát, quản lý các phiên bản và đánh giá các mô hình ML",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kinh nghiệm làm việc với ML, data pipelines hoặc model serving",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng đọc hiểu tài liệu kỹ thuật và chủ động nghiên cứu công nghệ mới.",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có tư duy logic, khả năng phân tích vấn đề và tinh thần học hỏi tốt.",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tốt nghiệp Đại học/ Cao đẳng hoặc chương trình tương đương chuyên ngành Công nghệ thông tin",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có kinh nghiệm với Python, C#, .NET, Javascript là một lợi thế",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Quan tâm đến các hệ thống ML và sẵn sàng học hỏi các lĩnh vực mới như model evaluation, drift và retraining",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng sử dụng ML frameworks: PyTorch, Scikit-learn, Hugging Face",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có tinh thần trách nhiệm cao với các nhiệm vụ được giao",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kiến thức cơ bản về Machine Learning, Deep Learning hoặc NLP",
+        "skill": "Python, C#, .NET, Javascript",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ],
+    "JD_3": [
+      {
+        "evidence": "Support Internal IT System Operations: Participate in administering and operating the company’s IT systems: Microsoft 365, Azure, Domain, DNS, and Hosting, LAN, WAN, and Wireless networks, Firewall, Servers and VMware virtualization environment, Monitor the operating status of IT systems and coordinate to resolve arising incidents.",
+        "skill": "Microsoft 365, Azure, Domain, DNS, Hosting, LAN, WAN, Wireless networks, Firewall, Servers, VMware, CI/CD, OOP, DevOps",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Support Internal IT System Operations: Monitor the operating status of IT systems and coordinate to resolve arising incidents.",
+        "skill": "Monitor, Incident resolution",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "IT Helpdesk: Receive and handle support requests from users. Install and configure computers, software, and office equipment. Troubleshoot issues related to computers, printers, networks, Microsoft 365, and work-related software.",
+        "skill": "Install, Configure, Troubleshoot, Microsoft 365, Networking, IT support, Windows OS",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "IT Asset Management: Support the management of IT devices: laptops, desktops, phones, network equipment, and licensed software. Perform allocation, recovery, inventory, and status updates of IT assets.",
+        "skill": "Allocation, Recovery, Inventory, Status updates, IT asset management",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Information Security & ISO Support: Participate in maintaining information security activities. Support updating ISO documents, procedures, and forms. Support organizing information security awareness training programs for employees.",
+        "skill": "Information security, ISO, Training, Awareness",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Training & Office Operations Support: Guide new employees on the company’s IT regulations and tools. Coordinate to resolve issues related to facilities, electricity, network, cameras, and office equipment when needed.",
+        "skill": "Training, IT support, Facility management, Network management, Equipment support",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Education: University degree in Information Technology, Information Systems, Computer Networking, Information Security, or related fields. Candidates graduating with Good, Very Good, or Excellent classification are preferred.",
+        "skill": "Education",
+        "type": "MENTIONED",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Professional Knowledge: Basic knowledge of Windows OS, Microsoft 365, TCP/IP networking, Active Directory, and enterprise IT infrastructure. Knowledge of or coursework in Azure, VMware, and Firewall is an advantage.",
+        "skill": "Windows OS, Microsoft 365, TCP/IP, Active Directory, Azure, VMware, Firewall",
+        "type": "MENTIONED",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Skills: Good logical thinking. Fast learning ability. Proactive in researching and solving problems. Good communication with users. Service-oriented mindset and a strong sense of responsibility.",
+        "skill": "Logical thinking, Learning ability, Problem solving, Communication, Service orientation, Responsibility",
+        "type": "MENTIONED",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Special Preferences: Fresh graduates or soon-to-graduate students able to work full-time. Prior experience managing computer labs or school networks, participating in IT infrastructure projects, or joining technical competitions, scientific research, or technology activities. Certifications or coursework in Azure Fundamentals, Microsoft 365 Fundamentals, CCNA, or MCSA (or equivalent).",
+        "skill": "Fresh graduates, IT infrastructure projects, Technical competitions, Scientific research, Certifications",
+        "type": "MENTIONED",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Development Orientation: The candidate will be trained and directly involved in: Microsoft 365 and Azure administration, Enterprise IT infrastructure administration, Information security, System operations following ISO standards, IT asset management and internal IT services.",
+        "skill": "Microsoft 365, Azure, Enterprise IT infrastructure, Information security, ISO, IT asset management, System operations",
+        "type": "MENTIONED",
+        "context": "mentioned"
+      }
+    ],
+    "JD_4": [
+      {
+        "evidence": "Lắp đặt, cấu hình, vận hành và bảo trì hệ thống LAN, Wi-Fi, Router, Firewall, Server (Windows Server/Linux); phân quyền tài khoản và lưu trữ dữ liệu; tài khoản (Microsoft 365, Google Workspace, Active Directory, HRM/ERP)",
+        "skill": "Quản trị mạng, máy chủ, tài khoản và ứng dụng doanh nghiệp",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Xử lý sự cố phần cứng, phần mềm, thiết bị văn phòng, mạng, máy in, camera cho nhân sự nội bộ. Cài đặt, tối ưu hệ điều hành (Windows/macOS); Cài đặt, phân quyền, sao lưu dữ liệu và phối hợp nhà cung cấp xử lý sự cố phần mềm kế toán/ERP (MISA, Bravo, Fast...)",
+        "skill": "Hỗ trợ kỹ thuật (Helpdesk L1/L2)",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Quản lý Hosting/VPS, tên miền, SSL, website công ty. Viết kịch bản (PowerShell, Python, Bash) tự động hóa tác vụ định kỳ (onboarding, sao lưu, vá lỗi) và thiết lập cảnh báo hệ thống (Telegram/Slack)",
+        "skill": "Quản trị Web & Tự động hóa (Automation)",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Kiểm kê, theo dõi vòng đời thiết bị CNTT; quản lý bản quyền phần mềm (License)...",
+        "skill": "Quản trị tài sản & Tài liệu hóa",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Lập kế hoạch, biên tập, tối ưu SEO cơ bản và đăng tải nội dung định kỳ trên Website và hệ thống mạng xã hội (Facebook Fanpage, TikTok, Instagram)",
+        "skill": "Sản xuất & Phát triển nội dung số (Social & Website)",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Phối hợp liên phòng ban triển khai Campaign (Sales) theo ngân sách",
+        "skill": "Hỗ trợ vận hành quảng cáo số (Digital Ads)",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Thiết kế ấn phẩm (bài đăng mạng xã hội, banner website và mẫu quảng cáo ...)& Soạn thảo tài liệu trình chiếu",
+        "skill": "Thiết kế ấn phẩm & Soạn thảo tài liệu trình chiếu",
+        "type": "ABILITY",
+        "context": "required"
+      }
+    ],
+    "JD_5": [
+      {
+        "evidence": "Nghiên cứu và phân tích yêu cầu sản phẩm. Hiểu rõ các yêu cầu chức năng của các sản phẩm.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Lập kế hoạch Test, phân tích tài liệu, viết Test Case. Theo dõi, tổng hợp, đánh giá, báo cáo kết quả Test cho các bên liên quan.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Hiểu biết về các Quy trình Test, các kỹ thuật Testing, về phương pháp kiểm thử phần mềm.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tạo test case, thực hiện test Test app, web.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Nắm được quy trình kiểm thử phần mềm",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Cẩn thận, tỉ mỉ. Có tư duy logic tốt, nắm bắt nghiệp vụ nhanh, tinh thần trách nhiệm cao. Có thái độ tích cực trong công việc, có khả năng làm việc độc lập và khả năng làm theo nhóm.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Kinh nghiệm tối thiểu từ 2 năm trở lên, có kinh nghiệm CSDL, truy vấn sql, ưu tiên có khả năng test API.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "required"
+      }
+    ],
+    "JD_6": [
+      {
+        "evidence": "Phát triển, bảo trì REST API/Backend Service bằng Java, Spring Boot.",
+        "skill": "Java",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Phát triển, bảo trì REST API/Backend Service bằng Java, Spring Boot.",
+        "skill": "Spring Boot",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thiết kế và tối ưu Database (MySQL/PostgreSQL/Oracle).",
+        "skill": "MySQL",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thiết kế và tối ưu Database (MySQL/PostgreSQL/Oracle).",
+        "skill": "PostgreSQL",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thiết kế và tối ưu Database (MySQL/PostgreSQL/Oracle).",
+        "skill": "Oracle",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tích hợp Redis, Kafka/RabbitMQ và các dịch vụ bên ngoài.",
+        "skill": "Redis",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tích hợp Redis, Kafka/RabbitMQ và các dịch vụ bên ngoài.",
+        "skill": "Kafka",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tích hợp Redis, Kafka/RabbitMQ và các dịch vụ bên ngoài.",
+        "skill": "RabbitMQ",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Áp dụng tư duy Microservices, xử lý bất đồng bộ và tối ưu hiệu năng.",
+        "skill": "Microservices",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Áp dụng tư duy Microservices, xử lý bất đồng bộ và tối ưu hiệu năng.",
+        "skill": "Kafka",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Áp dụng tư duy Microservices, xử lý bất đồng bộ và tối ưu hiệu năng.",
+        "skill": "RabbitMQ",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Viết Unit Test, Integration Test; Code Review và xử lý lỗi Production.",
+        "skill": "JUnit",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Viết Unit Test, Integration Test; Code Review và xử lý lỗi Production.",
+        "skill": "Mockito",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Viết Unit Test, Integration Test; Code Review và xử lý lỗi Production.",
+        "skill": "Testcontainers",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Phối hợp các team phát triển, triển khai sản phẩm và tích hợp AI/LLM API.",
+        "skill": "AI/LLM API",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      }
+    ],
+    "JD_7": [
+      {
+        "evidence": "chịu trách nhiệm toàn bộ vòng đời triển khai dự án Cogover cho khách hàng từ khảo sát hiện trạng đến bàn giao go-live.",
+        "skill": "Solution Consultant",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Phỏng vấn các phòng ban của khách hàng để thu thập quy trình hiện tại và nỗi đau.",
+        "skill": "Phỏng vấn khách hàng",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Lập bảng phân tích hệ thống hiện tại và hạn chế.",
+        "skill": "Phân tích hệ thống",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Xác định thứ tự ưu tiên số hóa và tiêu chí thành công của khách hàng.",
+        "skill": "Xác định tiêu chí thành công",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Soạn tài liệu Đề xuất Giải pháp (Proposal) theo template chuẩn của Cogover.",
+        "skill": "Soạn thảo tài liệu",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Thiết kế Object (tương đương thiết kế database schema): xác định entity, quan hệ Lookup (Normal/Dependency), chọn kiểu trường phù hợp từ 20+ loại field của Cogover.",
+        "skill": "Thiết kế cơ sở dữ liệu",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Thiết kế quy trình BPMN: xác định loại flow (Triggered/Manual/Scheduled/Sequence), vẽ sơ đồ các node và điều kiện rẽ nhánh.",
+        "skill": "Thiết kế quy trình BPMN",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Thiết kế ma trận phân quyền: vai trò, quyền CRUD từng Object, quy tắc bảo mật dữ liệu.",
+        "skill": "Thiết kế quyền và bảo mật dữ liệu",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Tạo Object, cấu hình Field, kéo thả Layout Builder cho form tạo mới và form xem/sửa.",
+        "skill": "Tạo và cấu hình form",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Thiết lập UI Rules (ẩn/hiện trường theo điều kiện), Transition Rules (chuyển trạng thái), Duplicate Rules (phát hiện trùng).",
+        "skill": "Thiết lập quy tắc UI và chuyển trạng thái",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Bật Field Change History cho các trường trạng thái quan trọng (Lead status, Opportunity stage, Order status, Ticket status...).",
+        "skill": "Bật lịch sử thay đổi trường",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Cấu hình BPMN workflow: Triggered Flow (tự động khi bản ghi thay đổi), Manual Flow (form đề nghị), Scheduled Flow (chạy theo lịch).",
+        "skill": "Cấu hình workflow BPMN",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Thiết lập Quy tắc phân bổ (Assignment Rules), Mẫu văn bản, Thông báo tự động, Tích hợp Email.",
+        "skill": "Cấu hình quy tắc phân bổ và tích hợp",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Kết nối Omnichannel (Facebook, Zalo, TikTok, Shopee), cấu hình Service (tổng đài, IVR, ACD) nếu dự án yêu cầu.",
+        "skill": "Kết nối và cấu hình dịch vụ",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Cấu hình Inventory nếu có: đa kho, chiến lược xuất kho (FIFO/LIFO/FEFO), lô/serial, tuyến cung ứng.",
+        "skill": "Cấu hình kho và quản lý hàng tồn",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Hiệu chỉnh cấu hình dựa trên phản hồi thực tế của người dùng cuối.",
+        "skill": "Hiệu chỉnh cấu hình dựa trên phản hồi",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Hỗ trợ song hành trong 2–4 tuần đầu go-live, sau đó bàn giao cho Customer Success Specialist.",
+        "skill": "Hỗ trợ sau bàn giao",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Xây dựng và cập nhật playbook triển khai: template Object theo ngành, template BPMN phổ biến, checklist cấu hình.",
+        "skill": "Xây dựng và cập nhật playbook",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Phản hồi về sản phẩm: báo cáo các tính năng còn thiếu hoặc cần cải thiện cho đội Product.",
+        "skill": "Phản hồi về sản phẩm",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Tham gia pre-sales khi cần: demo sản phẩm, hỗ trợ ước lượng manday cho dự án mới.",
+        "skill": "Tham gia pre-sales",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Cung cấp nền tảng quản trị doanh nghiệp hợp nhất – Cogover, ứng dụng công nghệ No-code/Low-code và AI.",
+        "skill": "Ứng dụng công nghệ No-code/Low-code và AI",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Cung cấp 3 bộ sản phẩm chính: Quản trị khách hàng, Quản trị nội bộ, Số hóa giao tiếp.",
+        "skill": "Sản phẩm Cogover",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Cung cấp hơn 3,000 doanh nghiệp sử dụng, 70 triệu người dùng cuối, và nhiều khách hàng lớn như Viettel, Mobifone, VNDIRECT, Techcombank, TPBank,...",
+        "skill": "Khách hàng và thị trường",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      }
+    ],
+    "JD_8": [
+      {
+        "evidence": "Duy trì và phát triển các dịch vụ / hệ thống.",
+        "skill": "Duy trì và phát triển dịch vụ backend / hệ thống",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tối ưu hóa cấu trúc chỉ mục và truy vấn của database trên dữ liệu lớn.",
+        "skill": "Tối ưu hóa cấu trúc chỉ mục và truy vấn của database",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tối ưu hóa cơ sở dữ liệu SQL / NoSQL.",
+        "skill": "Tối ưu hóa cơ sở dữ liệu SQL / NoSQL",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Triển khai các công cụ giám sát (monitoring) và duy trì hiệu suất hệ thống.",
+        "skill": "Triển khai công cụ giám sát (monitoring)",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Quản lý và dẫn dắt team Backend; phân công, theo dõi và đảm bảo tiến độ cũng như chất lượng công việc của team.",
+        "skill": "Quản lý và dẫn dắt team Backend",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thực hiện code review, technical review và đảm bảo các tiêu chuẩn về coding convention, architecture, security và performance.",
+        "skill": "Thực hiện code review, technical review",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thành thạo Golang.",
+        "skill": "Golang",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Thành thạo tối ưu hóa SQL, NoSQL, Linux và Docker là lợi thế.",
+        "skill": "Thành thạo tối ưu hóa SQL, NoSQL, Linux và Docker",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Kinh nghiệm phát triển ứng dụng blockchain và Web3 là một lợi thế lớn.",
+        "skill": "Phát triển ứng dụng blockchain và Web3",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Sử dụng các nền tảng cloud computing như AWS, Google Cloud, Digital Ocean.",
+        "skill": "Sử dụng nền tảng cloud computing như AWS, Google Cloud, Digital Ocean",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Thành thạo sử dụng các công cụ monitoring.",
+        "skill": "Thành thạo sử dụng công cụ monitoring",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có khả năng đọc, viết tiếng Anh tốt.",
+        "skill": "Có khả năng đọc, viết tiếng Anh tốt",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có khả năng tự học hỏi, nghiên cứu công nghệ mới.",
+        "skill": "Có khả năng tự học hỏi, nghiên cứu công nghệ mới",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Kỹ năng giải quyết vấn đề và khả năng làm việc nhóm.",
+        "skill": "Kỹ năng giải quyết vấn đề và khả năng làm việc nhóm",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      }
+    ],
+    "JD_9": [
+      {
+        "evidence": "Vận hành, bảo trì hạ tầng Hybrid (kết hợp On-Premises ảo hóa VMware và các nền tảng Cloud Provider).",
+        "skill": "Vận hành hạ tầng Hybrid",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thiết kế, triển khai và tối ưu hóa các cụm Kubernetes (K8s) và Docker;",
+        "skill": "Thiết kế và triển khai Kubernetes",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Phát triển và quản lý hạ tầng dạng mã (Infrastructure as Code) sử dụng Terraform, Helm Charts;",
+        "skill": "Terraform",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thiết lập, vận hành và tối ưu hóa toàn bộ đường ống CI/CD/GitOps (GitLab CI, ArgoCD, Jenkins, Ansible);",
+        "skill": "CI/CD",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Vận hành hệ thống MySQL/MariaDB (Replication, Backup & Disaster Recovery, Tuning hiệu năng CSDL).",
+        "skill": "MySQL",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Triển khai, vận hành và xây dựng hệ thống cảnh báo chủ động tập trung sử dụng Prometheus, Grafana, và ECK (Elasticsearch, Logstash, Kibana on K8s).",
+        "skill": "Prometheus",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Làm việc chặt chẽ với các đội ngũ Development, QA và đối tác kỹ thuật để hỗ trợ giải quyết sự cố, tối ưu hóa quy trình release và đáp ứng mục tiêu sản phẩm.",
+        "skill": "Hỗ trợ giải quyết sự cố",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kinh nghiệm quản trị Linux Server, hạ tầng on-premise, ảo hóa VMware;",
+        "skill": "Linux Server",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có kinh nghiệm triển khai và vận hành Docker, Kubernetes, sử dụng Helm Charts;",
+        "skill": "Docker",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Thiết kế, triển khai, vận hành và tối ưu CI/CD pipelines với GitLab CI, Jenkins, ArgoCD, Ansible,..",
+        "skill": "CI/CD pipelines",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Kinh nghiệm quản lý hạ tầng theo mô hình Infrastructure as Code (Terraform);",
+        "skill": "Terraform",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có kinh nghiệm triển khai và vận hành hệ thống giám sát, cảnh báo và logging: Prometheus, Grafana, ELK;",
+        "skill": "Prometheus",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có kinh nghiệm triển khai các Web Server, Proxy, Load Balancer: Nginx, HAProxy, PHP-FPM trên Linux;",
+        "skill": "Nginx",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có kinh nghiệm làm việc với MySQL (replication, backup/restore), Oracle DB, Redis;",
+        "skill": "MySQL",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Có khả năng viết Bash Script, Python Script để tự động hóa;",
+        "skill": "Bash Script",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Kỹ năng giao tiếp tốt, làm việc độc lập và theo nhóm, xử lý sự cố hiệu quả;",
+        "skill": "Kỹ năng giao tiếp và xử lý sự cố",
+        "type": "ABILITY",
+        "context": "required"
+      }
+    ],
+    "JD_10": [
+      {
+        "evidence": "Thực hiện nhiều loại kiểm thử trên Web, Mobile và các nền tảng khác, bao gồm: Functional Testing (kiểm thử chức năng), Regression Testing (kiểm thử hồi quy), Integration Testing (kiểm thử tích hợp), Exploratory Testing",
+        "skill": "Exploratory Testing",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Sử dụng các công cụ quản lý lỗi như Jira, Redmine, Backlog... để ghi nhận và quản lý lỗi một cách chính xác, chi tiết",
+        "skill": "Sử dụng công cụ quản lý lỗi",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Sử dụng DevTools, Console Log, Network hoặc Server Log để phân tích nguyên nhân và xử lý sự cố",
+        "skill": "Sử dụng DevTools, Console Log, Network và Server Log",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng viết và bảo trì script kiểm thử tự động bằng Selenium, Playwright, CodeceptJS, Cypress...",
+        "skill": "Kiểm thử tự động",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kinh nghiệm thực hiện Exploratory Testing",
+        "skill": "Exploratory Testing",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kinh nghiệm quản lý Traceability/Trace Matrix, đảm bảo liên kết giữa yêu cầu → thiết kế → test case → kết quả kiểm thử → lỗi",
+        "skill": "Quản lý Traceability/Trace Matrix",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng ghi nhận, theo dõi và phân loại lỗi theo Priority và Severity",
+        "skill": "Ghi nhận và theo dõi lỗi",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng sử dụng một hoặc nhiều công cụ như Jira, Redmine, Testrail, Excel, Backlog...",
+        "skill": "Sử dụng công cụ quản lý công việc và kiểm thử",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kiến thức về ít nhất một ngôn ngữ lập trình như Java, JavaScript, Python...",
+        "skill": "Kiến thức về ngôn ngữ lập trình",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kiến thức tốt về SQL và kinh nghiệm làm việc với database như MySQL, PostgreSQL, SQL Server...",
+        "skill": "Kiến thức về SQL và quản trị cơ sở dữ liệu",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ],
+    "JD_11": [
+      {
+        "evidence": "Đảm bảo hệ thống IT chạy ổn định thông qua việc kiểm tra, kiểm soát hàng ngày. Quản lý và bảo trì các thiết bị, phần mềm và dịch vụ công nghệ thông tin trong phạm vi cơ sở theo quy định và quy trình của phòng ICT. Hỗ trợ kịp thời, hiệu quả việc sử dụng trang thiết bị và dịch vụ IT của giáo viên, công nhân viên. Thực hiện báo cáo định kỳ đúng thời hạn và theo quy định của Phòng ICT.",
+        "skill": "Hỗ trợ kỹ thuật",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Thiết lập hệ thống mạng hoặc giám sát nhà cung cấp đảm bảo hệ thống mạng hoạt động tốt. Hướng dẫn sử dụng. Khắc phục ngay các sự cố về mạng internet, mạng nội bộ. Phối hợp triển khai chính sách bảo mật CNTT từ VPTT đến cơ sở. Xử lý các vấn đề về Wifi ở cấp cơ sở như dây nối, khởi động thiết bị,...",
+        "skill": "Kiểm soát và quản lý mạng",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Cài đặt, hướng dẫn sử dụng các phần mềm liên quan (tuyển sinh, kế toán, nhân sự, sổ điểm,...). Kiểm tra, quét virus theo lịch định kỳ, backup hệ thống. Thực hiện các công việc liên quan đến thi ICT của học sinh. Cài đặt phần mềm học tập, giảng dạy, hoạt động cho học sinh, nhân viên và giáo viên tại cơ sở theo danh mục phần mềm từ IT VPTT.",
+        "skill": "Cài đặt và quản lý phần mềm",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tiến hành kiểm tra hàng ngày theo danh sách các mục cần kiểm tra: File Server, wifi, các thiết bị mạng, máy in, camera ...vv, và phối hợp cùng trưởng nhóm IT cơ sở và IT VPTT xử lý sự cố phát sinh. Báo cáo định kỳ tình trạng, số lượng máy móc tại cơ sở cho trưởng nhóm IT Cơ Sở.",
+        "skill": "Kiểm tra và quản lý hệ thống",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Cấu hình mạng (router, switch); MS 365. Sử dụng thành thạo các máy móc thiết bị liên quan đến mạng và thiết bị dùng trong giảng dạy. Sửa chữa phần cứng: Chẩn đoán và thay thế được các linh kiện máy tính bị hư.",
+        "skill": "Kỹ thuật mạng và thiết bị",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      }
+    ],
+    "JD_12": [
+      {
+        "evidence": "Thực hiện kiểm thử phần mềm (Web/Mobile/API) theo yêu cầu dự án.",
+        "skill": "Kiểm thử phần mềm",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Phân tích yêu cầu, tài liệu đặc tả để xây dựng Test Plan, Test Case, Checklist.",
+        "skill": "Phân tích yêu cầu",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Thực hiện Functional Testing, Regression Testing, Integration Testing, Smoke Testing.",
+        "skill": "Kiểm thử chức năng",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Kiểm thử API bằng Postman hoặc các công cụ tương tự.",
+        "skill": "Kiểm thử API",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Thực hiện truy vấn SQL để kiểm tra và đối soát dữ liệu.",
+        "skill": "Kiểm tra dữ liệu bằng SQL",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Quản lý, theo dõi, cập nhật trạng thái lỗi trên hệ thống quản lý bug.",
+        "skill": "Quản lý lỗi",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Phối hợp với BA, Developer và các bên liên quan để xác định, theo dõi và xác nhận lỗi và đảm bảo chất lượng sản phẩm trước khi phát hành.",
+        "skill": "Phối hợp với các bên liên quan",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Báo cáo kết quả kiểm thử và tiến độ công việc.",
+        "skill": "Báo cáo công việc",
+        "type": "ABILITY",
+        "context": "required"
+      },
+      {
+        "evidence": "Nắm vững quy trình Software Testing Life Cycle (STLC) và Software Development Life Cycle (SDLC).",
+        "skill": "Quy trình STLC và SDLC",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kiến thức tốt về các kỹ thuật thiết kế Test Case (Boundary Value Analysis, Equivalence Partitioning, Decision Table, State Transition...).",
+        "skill": "Kỹ thuật thiết kế Test Case",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thành thạo viết Test Case, Checklist, Bug Report.",
+        "skill": "Viết Test Case, Checklist, Bug Report",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng sử dụng SQL để truy vấn và kiểm tra dữ liệu (JOIN, GROUP BY, ORDER BY, Subquery là một lợi thế).",
+        "skill": "Sử dụng SQL",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kinh nghiệm làm việc với RESTful API, sử dụng Postman hoặc Swagger, hiểu Request/Response, Authentication (Bearer Token/JWT), HTTP Status Code.",
+        "skill": "Kinh nghiệm với RESTful API",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng phân tích BRD/SRS/User Story để xây dựng kịch bản kiểm thử.",
+        "skill": "Phân tích BRD/SRS/User Story",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có khả năng review yêu cầu và phát hiện thiếu sót trước khi phát triển.",
+        "skill": "Review yêu cầu và phát hiện thiếu sót",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Có kinh nghiệm làm việc theo mô hình Agile/Scrum.",
+        "skill": "Kinh nghiệm làm việc theo mô hình Agile/Scrum",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      }
+    ],
+    "JD_13": [
+      {
+        "evidence": "- Sử dụng hoàn toàn bằng ứng dụng của Công ty để gia công bản vẽ mặt bằng nhà 2D thông qua nguồn 3D của khách hàng cung cấp, hoàn thành chỉ tiêu Công ty đề ra theo từng giai đoạn.",
+        "skill": "Công cụ kiểm thử",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Nhân viên sẽ được chuyên viên của công ty đào tạo kỹ năng trước khi vào làm việc chính thức.",
+        "skill": "Kỹ năng đào tạo",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Sử dụng hoàn toàn bằng ứng dụng của Công ty để gia công bản vẽ mặt bằng nhà 2D thông qua nguồn 3D của khách hàng cung cấp, hoàn thành chỉ tiêu Công ty đề ra theo từng giai đoạn.",
+        "skill": "Ứng dụng công ty",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Nhân viên sẽ được chuyên viên của công ty đào tạo kỹ năng trước khi vào làm việc chính thức.",
+        "skill": "Kỹ năng đào tạo",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "- Sử dụng hoàn toàn bằng ứng dụng của Công ty để gia công bản vẽ mặt bằng nhà 2D thông qua nguồn 3D của khách hàng cung cấp, hoàn thành chỉ tiêu Công ty đề ra theo từng giai đoạn.",
+        "skill": "Ứng dụng công ty",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      }
+    ],
+    "JD_14": [
+      {
+        "evidence": "Không yêu cầu kinh nghiệm – được đào tạo từ đầu.",
+        "skill": "Tin học văn phòng cơ bản",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tin học văn phòng cơ bản.",
+        "skill": "Tin học văn phòng cơ bản",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Cẩn thận tỉ mỉ, nhanh nhẹn.",
+        "skill": "Cẩn thận tỉ mỉ, nhanh nhẹn",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Được đào tạo bài bản trước khi bắt đầu công việc.",
+        "skill": "Đào tạo bài bản",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thử việc 2 tháng: nhận 100% lương, trừ 10% thuế TNCN theo quy định.",
+        "skill": "Thử việc",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Thưởng thành tích 2 tháng/lần, lương tháng 13.",
+        "skill": "Thưởng thành tích",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "12 phép năm + 3 phép hè/năm.",
+        "skill": "Phép năm và phép hè",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Tham gia đầy đủ BHXH, BHYT, BHTN, khám sức khỏe định kỳ.",
+        "skill": "BHXH, BHYT, BHTN, khám sức khỏe định kỳ",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Công đoàn hỗ trợ Lễ, Tết.",
+        "skill": "Công đoàn hỗ trợ Lễ, Tết",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Tiệc công ty định kỳ 2 tháng/lần, team building hằng năm.",
+        "skill": "Tiệc công ty, team building",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Trang phục đi làm thoải mái, tự do.",
+        "skill": "Trang phục đi làm",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Xét tăng lương quý 1 hằng năm.",
+        "skill": "Xét tăng lương",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Đồ ăn vặt miễn phí tại quầy.",
+        "skill": "Đồ ăn vặt miễn phí",
+        "type": "ABILITY",
+        "context": "mentioned"
+      }
+    ],
+    "JD_15": [],
+    "JD_16": [
+      {
+        "evidence": "Xử lý hợp đồng, hoá đơn, quản lý hồ sơ khách hàng và đối tác. Soạn thảo, cập nhật và chỉnh sửa cũng như quản lý các văn bản kinh doanh. Tư vấn dịch vụ doanh nghiệp, thuyết phục khách hàng mua dịch vụ, ký kết hợp đồng, hoàn tất thủ tục đăng ký và nhận thanh toán. Duy trì mối quan hệ thân thiết với khách hàng, nhắc nhở khách hàng gia hạn dịch vụ đúng thời điểm nhằm bảo đảm quyền lợi. Nắm rõ thông tin và phân loại khách hàng để kịp thời đề xuất xây dựng các chính sách chăm sóc phù hợp.",
+        "skill": "hợp đồng, hoá đơn, quản lý hồ sơ khách hàng và đối tác, soạn thảo, cập nhật và chỉnh sửa văn bản kinh doanh, tư vấn dịch vụ doanh nghiệp, ký kết hợp đồng, hoàn tất thủ tục đăng ký và nhận thanh toán, duy trì mối quan hệ khách hàng, phân loại khách hàng, xây dựng chính sách chăm sóc",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Hỗ trợ trưởng phòng kinh doanh lập kế hoạch kinh doanh và đảm bảo kế hoạch được thực thi một cách đúng tiến độ, hiệu quả cao. Tiếp nhận và xử lý các thông tin liên quan tới hoạt động kinh doanh. Thực hiện giám sát, đôn đốc bộ phận bán hàng đạt chỉ tiêu doanh số. Đốc thúc việc thu hồi công nợ, tiến độ thanh toán của khách hàng để lập báo cáo số liệu kinh doanh. Tham vấn cho TP KD kế hoạch, chương trình kinh doanh. Báo cáo doanh thu định kỳ cho cấp trên, cập nhật chi tiết báo cáo kết quả kinh doanh của các nhân viên sales.",
+        "skill": "hỗ trợ trưởng phòng kinh doanh lập kế hoạch kinh doanh, tiếp nhận và xử lý thông tin kinh doanh, thực hiện giám sát, đôn đốc, thu hồi công nợ, lập báo cáo số liệu kinh doanh, tham vấn kế hoạch, báo cáo doanh thu",
+        "type": "ABILITY",
+        "context": "mentioned"
+      }
+    ],
+    "JD_17": [
+      {
+        "evidence": "Tổng hợp, quản lý và cập nhật dữ liệu kinh doanh; đảm bảo thông tin chính xác, đầy đủ và kịp thời.",
+        "skill": "Tương tác dữ liệu kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Theo dõi và phân tích các chỉ số kinh doanh, doanh thu, khách hàng, thị trường và hiệu quả bán hàng.",
+        "skill": "Phân tích chỉ số kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thực hiện báo cáo kinh doanh định kỳ, xây dựng bảng biểu và dashboard phục vụ công tác quản lý.",
+        "skill": "Thực hiện báo cáo kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Quản lý dữ liệu khách hàng, hợp đồng, báo giá, chương trình khuyến mại,...",
+        "skill": "Quản lý dữ liệu khách hàng",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Theo dõi kết quả thực hiện kế hoạch kinh doanh, phân tích biến động và đề xuất các nội dung cần cải thiện.",
+        "skill": "Phân tích và đề xuất cải thiện kế hoạch kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Phối hợp với các bộ phận liên quan trong việc thu thập, đối soát và chuẩn hóa dữ liệu kinh doanh.",
+        "skill": "Phối hợp thu thập dữ liệu kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thực hiện các báo cáo, phân tích dữ liệu và công việc hỗ trợ kinh doanh theo yêu cầu của cấp quản lý.",
+        "skill": "Thực hiện công việc hỗ trợ kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Thành thạo kỹ năng phân tích dữ liệu, phân tích tài chính để đánh giá hiệu quả kinh doanh và đề xuất chiến lược.",
+        "skill": "Phân tích dữ liệu kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Sử dụng thành thạo Microsoft Excel (cấp độ nâng cao) để lập bảng biểu, phân tích và xây dựng báo cáo.",
+        "skill": "Sử dụng Microsoft Excel",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Kỹ năng lập kế hoạch và xây dựng báo cáo chuyên nghiệp, chi tiết.",
+        "skill": "Lập kế hoạch và xây dựng báo cáo",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Kỹ năng giao tiếp, đàm phán và thuyết phục tốt với đối tác và khách hàng.",
+        "skill": "Giao tiếp và đàm phán",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tư duy logic, nhạy bén với số liệu, khả năng làm việc độc lập và chịu áp lực cao.",
+        "skill": "Tư duy và làm việc độc lập",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tinh thần trách nhiệm, chủ động trong công việc và khả năng làm việc nhóm hiệu quả.",
+        "skill": "Tinh thần trách nhiệm và làm việc nhóm",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ],
+    "JD_18": [
+      {
+        "evidence": "Background in designing, developing, and operating operational systems. Experience with debt collection/recovery systems in the financial services sector is highly preferred.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Application development experience, preferably in financial services, banking, or fintech applications.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Liaise development team and stakeholders to arrange the backlog and prioritize the implementation of projects/change requests from business units.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Plan the development and monitor the progress of developing features according to priority order in the backlog.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Create and manage tickets (Feature, User story, Issue/Bug) to track implementation progress and ensure projects go-live on schedule.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Clarify change requirements and unify implementation scope from relevant business units.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Work closely with relevant parties: development, operations, design teams... to build sample designs and deploy solutions.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Analyze change requests and create tickets for the development team (Feature, User story, Issue/Bug).",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Organize grooming meetings to present change requirements to the development team and relevant parties.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Discuss and confirm the estimated implementation timeline of related projects.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Support the development team to clarify requirements that arise while developing features that were not previously clarified in the request form.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Support SIT and UAT testing process.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Support the collection and checking of documents related to the software development process such as: BRD/CR, UAT Sign off, Production Deployment Form.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Manage creating, updating, storing, and connecting related to the Business Analysis documents (Business Requirement Specification, Technical Requirement Specification, etc.) and works on the internal storage system.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Complete related Business Analysis reports.",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ],
+    "GH_1": [
+      {
+        "evidence": "JWT + Refresh Token Rotation",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Fixed Window Session",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "RBAC: `USER` / `ADMIN`",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Content-Based Filtering",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FastAPI",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Cosine Similarity",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "PENDING → APPROVED → PUBLISHED → REJECTED",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Validation nghiệp vụ: ❌ Không cho phép `LAND` có số phòng ngủ",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Tách AI Recommendation thành microservice (FastAPI)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Validation nghiệp vụ bằng Custom Annotation",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ],
+    "GH_2": [
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường.",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      }
+    ],
+    "GH_3": [
+      {
+        "evidence": "ROS2 Humble trên cả Pi (`ros-humble-ros-base`) và PC/WSL2 base station (`ros-humble-desktop`)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "SLAM Toolbox, Nav2, `ydlidar_ros2_driver`, `rf2o_laser_odometry` (LIDAR-only odometry fallback)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Motor control: `gpiozero` (backend `lgpio`)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "ROS2 Humble trên cả Pi (`ros-humble-ros-base`) và PC/WSL2 base station (`ros-humble-desktop`)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "SLAM Toolbox, Nav2, `ydlidar_ros2_driver`, `rf2o_laser_odometry` (LIDAR-only odometry fallback)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Motor control: `gpiozero` (backend `lgpio`)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "YDLidar X4 Pro",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Raspberry Pi 4 (4GB)",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Ubuntu Server 22.04.5 LTS 64-bit",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Wi-Fi \"project\"",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "192.168.0.x",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "192.168.0.2",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "192.168.0.20",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "user \"project1\"",
+        "skill": "TECHNOLOGY",
+        "type": "TECHNOLOGY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "foxy → đổi thành `humble`",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "rplidar_ros → đổi thành `ydlidar_ros2_driver`",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ],
+    "GH_4": [
+      {
+        "evidence": "Phát hiện và phân đoạn văn bản do AI tạo ra (AI-Generated Text Detection & Segmentation) trong các luận văn, đồ án tốt nghiệp ngành Công nghệ Thông tin (CNTT) tiếng Việt.",
+        "skill": "AI-Generated Text Detection & Segmentation",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Phân loại nhãn đa cấp độ mức câu và xác định ranh giới hỗn hợp:",
+        "skill": "Label Multi-Level Sentence Classification and Boundary Identification",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "- `H` (Human-written): Câu do người viết nguyên bản trong luận văn.",
+        "skill": "Human-written Sentence Classification",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "- `P` (AI-Polished): Câu do người viết được AI trau chuốt, tinh chỉnh (3 mức: Light, Medium, Heavy).",
+        "skill": "AI-Polished Sentence Classification",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "- `G` (AI-Generated): Đoạn văn do mô hình ngôn ngữ lớn (LLM) sinh độc lập dựa trên khung xương ngữ nghĩa (*Semantic Skeleton*).",
+        "skill": "AI-Generated Sentence Classification",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Phương pháp đề xuất: `GIPS-DoRA` (*Generator-Invariant Provenance Subspace Guided Weight-Decomposed Low-Rank Adaptation*).",
+        "skill": "GIPS-DoRA Methodology",
+        "type": "ABILITY",
+        "context": "mentioned"
+      },
+      {
+        "evidence": "Đã hoàn thiện toàn bộ tầng dữ liệu chuẩn hóa gồm `Release v2.16 (21,024 passages / 162,555 câu curated)`, `pipeline sinh dữ liệu đối ứng AI Counterfactuals`, và tài liệu đặc tả kiến trúc toán học tại [`docs/overall_architect.md`](docs/overall_architect.md).",
+        "skill": "Data Standardization and AI Counterfactual Construction",
+        "type": "ABILITY",
+        "context": "mentioned"
+      }
+    ],
+    "GH_5": [
+      {
+        "evidence": "JDK 17 (theo Gradle toolchain của repo)",
+        "skill": "JDK 17",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Python 3.11 (đã kiểm tra)",
+        "skill": "Python 3.11",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Node.js 20.19+ thuộc nhánh 20, hoặc từ 22.12 trở lên",
+        "skill": "Node.js",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "MySQL Server (Port 3306)",
+        "skill": "MySQL",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "MQTT Broker (VD: Eclipse Mosquitto - Port 1883)",
+        "skill": "MQTT",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "InsightFace (RetinaFace + ArcFace) để trích xuất đặc trưng khuôn mặt",
+        "skill": "InsightFace",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "MiniFASNet (Silent-Face-Anti-Spoofing) để kiểm tra Liveness Detection",
+        "skill": "MiniFASNet",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "C/C++ Arduino để code nạp cho vi điều khiển",
+        "skill": "C/C++",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "ESP32 để điều khiển thiết bị",
+        "skill": "ESP32",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "React + Vite + TailwindCSS để tạo trang Web quản trị",
+        "skill": "React",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "Java Spring Boot để tạo backend",
+        "skill": "Java Spring Boot",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      },
+      {
+        "evidence": "FastAPI để tạo backend AI",
+        "skill": "FastAPI",
+        "type": "TECHNOLOGY",
+        "context": "required"
+      }
+    ],
+    "GH_6": [],
+    "GH_7": [
+      {
+        "evidence": "Machine learning code is only 5–10% of the system. The rest is plumbing, infrastructure, and operational discipline.",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FinalProject/README.md",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FinalProject/PROPOSAL.md",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FinalProject/ARCHITECTURE.md",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FinalProject/docs/presentation/slides.pdf",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FinalProject/docs/07-testing-cicd.md",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FinalProject/docs/05-monitoring-alerting.md",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "FinalProject/docs/qa/test-report.md",
+        "skill": "TECHNOLOGY",
+        "type": "ABILITY",
+        "context": "preferred"
+      },
+      {
+        "evidence": "Credit Default Risk Scoring Platform",
+        "skill": "ABILITY",
+        "type": "ABILITY",
+        "context": "preferred"
+      }
+    ]
+  },
+  "preds_verifier": {
+    "JD_1": [
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Công nghệ Thông tin",
+        "evidence": "Tốt nghiệp đại học chuyên ngành Công nghệ Thông tin / Khoa học Máy tính hoặc các ngành tương đương",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 357,
+        "end_char": 455,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Khoa học Máy tính",
+        "evidence": "Tốt nghiệp đại học chuyên ngành Công nghệ Thông tin / Khoa học Máy tính hoặc các ngành tương đương",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 357,
+        "end_char": 455,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Công nghệ Thông tin",
+        "evidence": "Tốt nghiệp đại học chuyên ngành Công nghệ Thông tin / Khoa học Máy tính hoặc các ngành tương đương",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 357,
+        "end_char": 455,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Khoa học Máy tính",
+        "evidence": "Tốt nghiệp đại học chuyên ngành Công nghệ Thông tin / Khoa học Máy tính hoặc các ngành tương đương",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 357,
+        "end_char": 455,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Java",
+        "evidence": "Có từ 3 - 5 năm kinh nghiệm thực tế với Java/Spring Framework hoặc JavaScript/TypeScript",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 456,
+        "end_char": 544,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Spring Framework",
+        "evidence": "Có từ 3 - 5 năm kinh nghiệm thực tế với Java/Spring Framework hoặc JavaScript/TypeScript",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 456,
+        "end_char": 544,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "JavaScript",
+        "evidence": "Có từ 3 - 5 năm kinh nghiệm thực tế với Java/Spring Framework hoặc JavaScript/TypeScript",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 456,
+        "end_char": 544,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "TypeScript",
+        "evidence": "Có từ 3 - 5 năm kinh nghiệm thực tế với Java/Spring Framework hoặc JavaScript/TypeScript",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 456,
+        "end_char": 544,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "HTML",
+        "evidence": "nền tảng phát triển Web cơ bản bao gồm HTML/ CSS/JS",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 545,
+        "end_char": 607,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "CSS",
+        "evidence": "nền tảng phát triển Web cơ bản bao gồm HTML/ CSS/JS",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 545,
+        "end_char": 607,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "JS",
+        "evidence": "nền tảng phát triển Web cơ bản bao gồm HTML/ CSS/JS",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 545,
+        "end_char": 607,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tạo tài liệu thiết kế",
+        "evidence": "tạo tài liệu thiết kế",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 608,
+        "end_char": 644,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phân tích yêu cầu, tạo tài liệu hệ thống",
+        "evidence": "phân tích yêu cầu, tạo tài liệu hệ thống",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 645,
+        "end_char": 697,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Bán lẻ, Hệ thống POS hoặc ngành hàng tái sử dụng",
+        "evidence": "Có kiến thức hoặc kinh nghiệm làm việc trong lĩnh vực Bán lẻ, Hệ thống POS hoặc ngành hàng tái sử dụng",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 707,
+        "end_char": 809,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Làm việc tại Nhật Bản hoặc trong môi trường doanh nghiệp Nhật Bản",
+        "evidence": "Đã từng làm việc tại Nhật Bản hoặc có kinh nghiệm làm việc trong môi trường doanh nghiệp Nhật Bản",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 810,
+        "end_char": 907,
+        "issues": [],
+        "rejection_reason": null
+      }
+    ],
+    "JD_2": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Python, C#, .NET, Javascript",
+        "evidence": "Tham gia nghiên cứu, phát triển và tích hợp các tính năng AI/ML vào hệ thống phần mềm",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 16,
+        "end_char": 102,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Xây dựng các chức năng ứng dụng AI như hỏi đáp tài liệu, tìm kiếm thông minh, tóm tắt nội dung, phân loại hoặc trích xuất thông tin",
+          "DUPLICATE_MERGED_FROM_Chạy thử nghiệm và thử nghiệm machine learning",
+          "DUPLICATE_MERGED_FROM_Lựa chọn và triển khai các thuật toán ML phù hợp",
+          "DUPLICATE_MERGED_FROM_Phối hợp với team backend/frontend để tích hợp API AI vào sản phẩm",
+          "DUPLICATE_MERGED_FROM_Kiểm thử, đánh giá và tối ưu chất lượng kết quả AI",
+          "DUPLICATE_MERGED_FROM_Đóng góp vào cơ sở hạ tầng giám sát, quản lý các phiên bản và đánh giá các mô hình ML",
+          "DUPLICATE_MERGED_FROM_làm việc với ML, data pipelines hoặc model serving",
+          "DUPLICATE_MERGED_FROM_đọc hiểu tài liệu kỹ thuật và chủ động nghiên cứu công nghệ mới",
+          "DUPLICATE_MERGED_FROM_Có tư duy logic, khả năng phân tích vấn đề và tinh thần học hỏi tốt",
+          "DUPLICATE_MERGED_FROM_Tốt nghiệp Đại học/ Cao đẳng hoặc chương trình tương đương chuyên ngành Công nghệ thông tin",
+          "DUPLICATE_MERGED_FROM_Python, C#, .NET, Javascript là một lợi thế",
+          "DUPLICATE_MERGED_FROM_Quan tâm đến các hệ thống ML và sẵn sàng học hỏi các lĩnh vực mới như model evaluation, drift và retraining",
+          "DUPLICATE_MERGED_FROM_sử dụng ML frameworks: PyTorch, Scikit-learn, Hugging Face",
+          "DUPLICATE_MERGED_FROM_trách nhiệm cao với các nhiệm vụ được giao",
+          "DUPLICATE_MERGED_FROM_Có kiến thức cơ bản về Machine Learning, Deep Learning hoặc NLP"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_3": [],
+    "JD_4": [
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Quản trị mạng, máy chủ, tài khoản và ứng dụng doanh nghiệp",
+        "evidence": "Lắp đặt, cấu hình, vận hành và bảo trì hệ thống LAN, Wi-Fi, Router, Firewall, Server (Windows Server/Linux); phân quyền tài khoản và lưu trữ dữ liệu; tài khoản (Microsoft 365, Google Workspace, Active Directory, HRM/ERP)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 76,
+        "end_char": 296,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Hỗ trợ kỹ thuật (Helpdesk L1",
+        "evidence": "Xử lý sự cố phần cứng, phần mềm, thiết bị văn phòng, mạng, máy in, camera cho nhân sự nội bộ. Cài đặt, tối ưu hệ điều hành (Windows/macOS); Cài đặt, phân quyền, sao lưu dữ liệu và phối hợp nhà cung cấp xử lý sự cố phần mềm kế toán/ERP (MISA, Bravo, Fast...)",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 363,
+        "end_char": 620,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "L2)",
+        "evidence": "Xử lý sự cố phần cứng, phần mềm, thiết bị văn phòng, mạng, máy in, camera cho nhân sự nội bộ. Cài đặt, tối ưu hệ điều hành (Windows/macOS); Cài đặt, phân quyền, sao lưu dữ liệu và phối hợp nhà cung cấp xử lý sự cố phần mềm kế toán/ERP (MISA, Bravo, Fast...)",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 363,
+        "end_char": 620,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Quản trị Web & Tự động hóa (Automation)",
+        "evidence": "Quản lý Hosting/VPS, tên miền, SSL, website công ty. Viết kịch bản (PowerShell, Python, Bash) tự động hóa tác vụ định kỳ (onboarding, sao lưu, vá lỗi) và thiết lập cảnh báo hệ thống (Telegram/Slack)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 663,
+        "end_char": 861,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Quản trị tài sản & Tài liệu hóa",
+        "evidence": "Kiểm kê, theo dõi vòng đời thiết bị CNTT; quản lý bản quyền phần mềm (License)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 896,
+        "end_char": 977,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Sản xuất & Phát triển nội dung số (Social & Website)",
+        "evidence": "Lập kế hoạch, biên tập, tối ưu SEO cơ bản và đăng tải nội dung định kỳ trên Website và hệ thống mạng xã hội (Facebook Fanpage, TikTok, Instagram)",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 1032,
+        "end_char": 1177,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Hỗ trợ vận hành quảng cáo số (Digital Ads)",
+        "evidence": "Phối hợp liên phòng ban triển khai Campaign (Sales) theo ngân sách",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 1222,
+        "end_char": 1288,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Thiết kế ấn phẩm & Soạn thảo tài liệu trình chiếu",
+        "evidence": "Thiết kế ấn phẩm (bài đăng mạng xã hội, banner website và mẫu quảng cáo ...)& Soạn thảo tài liệu trình chiếu",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 1289,
+        "end_char": 1397,
+        "issues": [],
+        "rejection_reason": null
+      }
+    ],
+    "JD_5": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "ABILITY",
+        "evidence": "Nghiên cứu và phân tích yêu cầu sản phẩm. Hiểu rõ các yêu cầu chức năng của các sản phẩm",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 16,
+        "end_char": 105,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_các Quy trình Test, các kỹ thuật Testing, về phương pháp kiểm thử phần mềm",
+          "DUPLICATE_MERGED_FROM_Tạo test case, thực hiện test Test app, web",
+          "DUPLICATE_MERGED_FROM_Nắm được quy trình kiểm thử phần mềm",
+          "DUPLICATE_MERGED_FROM_Cẩn thận, tỉ mỉ. Có tư duy logic tốt, nắm bắt nghiệp vụ nhanh, tinh thần trách nhiệm cao. Có thái độ tích cực trong công việc, có khả năng làm việc độc lập và khả năng làm theo nhóm",
+          "DUPLICATE_MERGED_FROM_Kinh nghiệm tối thiểu từ 2 năm trở lên, có kinh nghiệm CSDL, truy vấn sql, ưu tiên có khả năng test API"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_6": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Java",
+        "evidence": "Phát triển, bảo trì REST API/Backend Service bằng Java, Spring Boot",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 84,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Spring Boot",
+        "evidence": "Phát triển, bảo trì REST API/Backend Service bằng Java, Spring Boot",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 84,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "MySQL",
+        "evidence": "Thiết kế và tối ưu Database (MySQL/PostgreSQL/Oracle)",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 85,
+        "end_char": 139,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "PostgreSQL",
+        "evidence": "Thiết kế và tối ưu Database (MySQL/PostgreSQL/Oracle)",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 85,
+        "end_char": 139,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Oracle",
+        "evidence": "Thiết kế và tối ưu Database (MySQL/PostgreSQL/Oracle)",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 85,
+        "end_char": 139,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Redis",
+        "evidence": "Tích hợp Redis, Kafka/RabbitMQ và các dịch vụ bên ngoài",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 140,
+        "end_char": 196,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kafka",
+        "evidence": "Tích hợp Redis, Kafka/RabbitMQ và các dịch vụ bên ngoài",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 140,
+        "end_char": 196,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Áp dụng tư duy Microservices, xử lý bất đồng bộ và tối ưu hiệu năng"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "RabbitMQ",
+        "evidence": "Tích hợp Redis, Kafka/RabbitMQ và các dịch vụ bên ngoài",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 140,
+        "end_char": 196,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Áp dụng tư duy Microservices, xử lý bất đồng bộ và tối ưu hiệu năng"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Microservices",
+        "evidence": "Áp dụng tư duy Microservices, xử lý bất đồng bộ và tối ưu hiệu năng",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 197,
+        "end_char": 265,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "JUnit",
+        "evidence": "Viết Unit Test, Integration Test; Code Review và xử lý lỗi Production",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 266,
+        "end_char": 336,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Mockito",
+        "evidence": "Viết Unit Test, Integration Test; Code Review và xử lý lỗi Production",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 266,
+        "end_char": 336,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Testcontainers",
+        "evidence": "Viết Unit Test, Integration Test; Code Review và xử lý lỗi Production",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 266,
+        "end_char": 336,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "AI",
+        "evidence": "Phối hợp các team phát triển, triển khai sản phẩm và tích hợp AI/LLM API",
+        "type": "TECHNOLOGY",
+        "context": "mentioned",
+        "start_char": 337,
+        "end_char": 410,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "LLM API",
+        "evidence": "Phối hợp các team phát triển, triển khai sản phẩm và tích hợp AI/LLM API",
+        "type": "TECHNOLOGY",
+        "context": "mentioned",
+        "start_char": 337,
+        "end_char": 410,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_7": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Solution Consultant",
+        "evidence": "chịu trách nhiệm toàn bộ vòng đời triển khai dự án Cogover cho khách hàng từ khảo sát hiện trạng đến bàn giao go-live",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 134,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phân tích hệ thống",
+        "evidence": "Lập bảng phân tích hệ thống hiện tại và hạn chế",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 511,
+        "end_char": 561,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Xác định tiêu chí thành công",
+        "evidence": "Xác định thứ tự ưu tiên số hóa và tiêu chí thành công của khách hàng",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 562,
+        "end_char": 633,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Soạn thảo tài liệu",
+        "evidence": "Soạn tài liệu Đề xuất Giải pháp (Proposal) theo template chuẩn của Cogover",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 634,
+        "end_char": 711,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thiết kế cơ sở dữ liệu",
+        "evidence": "Thiết kế Object (tương đương thiết kế database schema): xác định entity, quan hệ Lookup (Normal/Dependency), chọn kiểu trường phù hợp từ 20+ loại field của Cogover",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 765,
+        "end_char": 931,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thiết kế quy trình BPMN",
+        "evidence": "Thiết kế quy trình BPMN: xác định loại flow (Triggered/Manual/Scheduled/Sequence), vẽ sơ đồ các node và điều kiện rẽ nhánh",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 932,
+        "end_char": 1057,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thiết kế quyền và bảo mật dữ liệu",
+        "evidence": "Thiết kế ma trận phân quyền: vai trò, quyền CRUD từng Object, quy tắc bảo mật dữ liệu",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1058,
+        "end_char": 1146,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tạo và cấu hình form",
+        "evidence": "Tạo Object, cấu hình Field, kéo thả Layout Builder cho form tạo mới và form xem/sửa",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1262,
+        "end_char": 1348,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thiết lập quy tắc UI và chuyển trạng thái",
+        "evidence": "Thiết lập UI Rules (ẩn/hiện trường theo điều kiện), Transition Rules (chuyển trạng thái), Duplicate Rules (phát hiện trùng)",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1349,
+        "end_char": 1475,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Bật lịch sử thay đổi trường",
+        "evidence": "Bật Field Change History cho các trường trạng thái quan trọng (Lead status, Opportunity stage, Order status, Ticket status...)",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1476,
+        "end_char": 1605,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Cấu hình workflow BPMN",
+        "evidence": "Cấu hình BPMN workflow: Triggered Flow (tự động khi bản ghi thay đổi), Manual Flow (form đề nghị), Scheduled Flow (chạy theo lịch)",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1606,
+        "end_char": 1739,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Cấu hình quy tắc phân bổ và tích hợp",
+        "evidence": "Thiết lập Quy tắc phân bổ (Assignment Rules), Mẫu văn bản, Thông báo tự động, Tích hợp Email",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1740,
+        "end_char": 1835,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kết nối và cấu hình dịch vụ",
+        "evidence": "Kết nối Omnichannel (Facebook, Zalo, TikTok, Shopee), cấu hình Service (tổng đài, IVR, ACD) nếu dự án yêu cầu",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1836,
+        "end_char": 1948,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Cấu hình kho và quản lý hàng tồn",
+        "evidence": "Cấu hình Inventory nếu có: đa kho, chiến lược xuất kho (FIFO/LIFO/FEFO), lô/serial, tuyến cung ứng",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1949,
+        "end_char": 2050,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Hiệu chỉnh cấu hình dựa trên phản hồi",
+        "evidence": "Hiệu chỉnh cấu hình dựa trên phản hồi thực tế của người dùng cuối",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 2270,
+        "end_char": 2338,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Hỗ trợ sau bàn giao",
+        "evidence": "Hỗ trợ song hành trong 2–4 tuần đầu go-live, sau đó bàn giao cho Customer Success Specialist",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 2339,
+        "end_char": 2434,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Xây dựng và cập nhật playbook",
+        "evidence": "Xây dựng và cập nhật playbook triển khai: template Object theo ngành, template BPMN phổ biến, checklist cấu hình",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 2469,
+        "end_char": 2584,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phản hồi về sản phẩm",
+        "evidence": "Phản hồi về sản phẩm: báo cáo các tính năng còn thiếu hoặc cần cải thiện cho đội Product",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 2585,
+        "end_char": 2676,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tham gia pre-sales",
+        "evidence": "Tham gia pre-sales khi cần: demo sản phẩm, hỗ trợ ước lượng manday cho dự án mới",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 2677,
+        "end_char": 2760,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Ứng dụng công nghệ No-code",
+        "evidence": "Cung cấp nền tảng quản trị doanh nghiệp hợp nhất – Cogover, ứng dụng công nghệ No-code/Low-code và AI",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 2946,
+        "end_char": 3050,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Low-code và AI",
+        "evidence": "Cung cấp nền tảng quản trị doanh nghiệp hợp nhất – Cogover, ứng dụng công nghệ No-code/Low-code và AI",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 2973,
+        "end_char": 3077,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_8": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Duy trì và phát triển dịch vụ backend",
+        "evidence": "Duy trì và phát triển các dịch vụ / hệ thống",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 61,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "hệ thống",
+        "evidence": "Duy trì và phát triển các dịch vụ / hệ thống",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 61,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tối ưu hóa cấu trúc chỉ mục và truy vấn của database",
+        "evidence": "Tối ưu hóa cấu trúc chỉ mục và truy vấn của database trên dữ liệu lớn",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 62,
+        "end_char": 132,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tối ưu hóa cơ sở dữ liệu SQL",
+        "evidence": "Tối ưu hóa cơ sở dữ liệu SQL / NoSQL",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 133,
+        "end_char": 170,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "NoSQL",
+        "evidence": "Tối ưu hóa cơ sở dữ liệu SQL / NoSQL",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 133,
+        "end_char": 170,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Triển khai công cụ giám sát (monitoring)",
+        "evidence": "Triển khai các công cụ giám sát (monitoring) và duy trì hiệu suất hệ thống",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 171,
+        "end_char": 246,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Quản lý và dẫn dắt team Backend",
+        "evidence": "Quản lý và dẫn dắt team Backend; phân công, theo dõi và đảm bảo tiến độ cũng như chất lượng công việc của team",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 247,
+        "end_char": 358,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thực hiện code review, technical review",
+        "evidence": "Thực hiện code review, technical review và đảm bảo các tiêu chuẩn về coding convention, architecture, security và performance",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 359,
+        "end_char": 485,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Golang",
+        "evidence": "Golang",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 582,
+        "end_char": 600,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phát triển ứng dụng blockchain và Web3",
+        "evidence": "Kinh nghiệm phát triển ứng dụng blockchain và Web3 là một lợi thế lớn",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 642,
+        "end_char": 712,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "sử dụng công cụ monitoring",
+        "evidence": "sử dụng các công cụ monitoring",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 789,
+        "end_char": 831,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "đọc, viết tiếng Anh tốt",
+        "evidence": "đọc, viết tiếng Anh tốt",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 832,
+        "end_char": 868,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "tự học hỏi, nghiên cứu công nghệ mới",
+        "evidence": "tự học hỏi, nghiên cứu công nghệ mới",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 869,
+        "end_char": 918,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kỹ năng giải quyết vấn đề và khả năng làm việc nhóm",
+        "evidence": "Kỹ năng giải quyết vấn đề và khả năng làm việc nhóm",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 919,
+        "end_char": 971,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_9": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Vận hành hạ tầng Hybrid",
+        "evidence": "Vận hành, bảo trì hạ tầng Hybrid (kết hợp On-Premises ảo hóa VMware và các nền tảng Cloud Provider)",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 116,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thiết kế và triển khai Kubernetes",
+        "evidence": "Thiết kế, triển khai và tối ưu hóa các cụm Kubernetes (K8s) và Docker",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 117,
+        "end_char": 187,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Terraform",
+        "evidence": "Phát triển và quản lý hạ tầng dạng mã (Infrastructure as Code) sử dụng Terraform, Helm Charts",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 364,
+        "end_char": 458,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Kinh nghiệm quản lý hạ tầng theo mô hình Infrastructure as Code (Terraform)"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "CI/CD",
+        "evidence": "Thiết lập, vận hành và tối ưu hóa toàn bộ đường ống CI/CD/GitOps (GitLab CI, ArgoCD, Jenkins, Ansible)",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 503,
+        "end_char": 606,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "MySQL",
+        "evidence": "Vận hành hệ thống MySQL/MariaDB (Replication, Backup & Disaster Recovery, Tuning hiệu năng CSDL)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 752,
+        "end_char": 849,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_làm việc với MySQL (replication, backup/restore), Oracle DB, Redis"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Prometheus",
+        "evidence": "Triển khai, vận hành và xây dựng hệ thống cảnh báo chủ động tập trung sử dụng Prometheus, Grafana, và ECK (Elasticsearch, Logstash, Kibana on K8s)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 850,
+        "end_char": 997,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_triển khai và vận hành hệ thống giám sát, cảnh báo và logging: Prometheus, Grafana, ELK"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Hỗ trợ giải quyết sự cố",
+        "evidence": "Làm việc chặt chẽ với các đội ngũ Development, QA và đối tác kỹ thuật để hỗ trợ giải quyết sự cố, tối ưu hóa quy trình release và đáp ứng mục tiêu sản phẩm",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1119,
+        "end_char": 1275,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Linux Server",
+        "evidence": "quản trị Linux Server, hạ tầng on-premise, ảo hóa VMware",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 1399,
+        "end_char": 1471,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Docker",
+        "evidence": "triển khai và vận hành Docker, Kubernetes, sử dụng Helm Charts",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 180,
+        "end_char": 258,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "CI",
+        "evidence": "Thiết kế, triển khai, vận hành và tối ưu CI/CD pipelines với GitLab CI, Jenkins, ArgoCD, Ansible",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 1525,
+        "end_char": 1624,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "CD pipelines",
+        "evidence": "Thiết kế, triển khai, vận hành và tối ưu CI/CD pipelines với GitLab CI, Jenkins, ArgoCD, Ansible",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 1525,
+        "end_char": 1624,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Nginx",
+        "evidence": "triển khai các Web Server, Proxy, Load Balancer: Nginx, HAProxy, PHP-FPM trên Linux",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 730,
+        "end_char": 829,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Bash Script",
+        "evidence": "viết Bash Script, Python Script để tự động hóa",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 2002,
+        "end_char": 2061,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_10": [
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Exploratory Testing",
+        "evidence": "Thực hiện nhiều loại kiểm thử trên Web, Mobile và các nền tảng khác, bao gồm: Functional Testing (kiểm thử chức năng), Regression Testing (kiểm thử hồi quy), Integration Testing (kiểm thử tích hợp), Exploratory Testing",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 428,
+        "end_char": 646,
+        "issues": [
+          "DUPLICATE_MERGED_FROM_thực hiện Exploratory Testing"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Sử dụng công cụ quản lý lỗi",
+        "evidence": "Sử dụng các công cụ quản lý lỗi như Jira, Redmine, Backlog... để ghi nhận và quản lý lỗi một cách chính xác, chi tiết",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 546,
+        "end_char": 663,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Sử dụng DevTools, Console Log, Network và Server Log",
+        "evidence": "Sử dụng DevTools, Console Log, Network hoặc Server Log để phân tích nguyên nhân và xử lý sự cố",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 665,
+        "end_char": 759,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kiểm thử tự động",
+        "evidence": "viết và bảo trì script kiểm thử tự động bằng Selenium, Playwright, CodeceptJS, Cypress",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 920,
+        "end_char": 1021,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Quản lý Traceability",
+        "evidence": "quản lý Traceability/Trace Matrix, đảm bảo liên kết giữa yêu cầu → thiết kế → test case → kết quả kiểm thử → lỗi",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1520,
+        "end_char": 1647,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Trace Matrix",
+        "evidence": "quản lý Traceability/Trace Matrix, đảm bảo liên kết giữa yêu cầu → thiết kế → test case → kết quả kiểm thử → lỗi",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1520,
+        "end_char": 1647,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Ghi nhận và theo dõi lỗi",
+        "evidence": "ghi nhận, theo dõi và phân loại lỗi theo Priority và Severity",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1649,
+        "end_char": 1722,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kiến thức về ngôn ngữ lập trình",
+        "evidence": "Có kiến thức về ít nhất một ngôn ngữ lập trình như Java, JavaScript, Python",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 2249,
+        "end_char": 2327,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kiến thức về SQL và quản trị cơ sở dữ liệu",
+        "evidence": "Có kiến thức tốt về SQL và kinh nghiệm làm việc với database như MySQL, PostgreSQL, SQL Server",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 2328,
+        "end_char": 2425,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_11": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Hỗ trợ kỹ thuật",
+        "evidence": "Đảm bảo hệ thống IT chạy ổn định thông qua việc kiểm tra, kiểm soát hàng ngày. Quản lý và bảo trì các thiết bị, phần mềm và dịch vụ công nghệ thông tin trong phạm vi cơ sở theo quy định và quy trình của phòng ICT. Hỗ trợ kịp thời, hiệu quả việc sử dụng trang thiết bị và dịch vụ IT của giáo viên, công nhân viên. Thực hiện báo cáo định kỳ đúng thời hạn và theo quy định của Phòng ICT",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 137,
+        "end_char": 521,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_12": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kiểm thử phần mềm",
+        "evidence": "Thực hiện kiểm thử phần mềm (Web/Mobile/API) theo yêu cầu dự án",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 16,
+        "end_char": 80,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phân tích yêu cầu",
+        "evidence": "Phân tích yêu cầu, tài liệu đặc tả để xây dựng Test Plan, Test Case, Checklist",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 81,
+        "end_char": 160,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kiểm thử chức năng",
+        "evidence": "Thực hiện Functional Testing, Regression Testing, Integration Testing, Smoke Testing",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 161,
+        "end_char": 246,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kiểm thử API",
+        "evidence": "Kiểm thử API bằng Postman hoặc các công cụ tương tự",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 247,
+        "end_char": 299,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kiểm tra dữ liệu bằng SQL",
+        "evidence": "Thực hiện truy vấn SQL để kiểm tra và đối soát dữ liệu",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 300,
+        "end_char": 355,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Quản lý lỗi",
+        "evidence": "Quản lý, theo dõi, cập nhật trạng thái lỗi trên hệ thống quản lý bug",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 356,
+        "end_char": 425,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phối hợp với các bên liên quan",
+        "evidence": "Phối hợp với BA, Developer và các bên liên quan để xác định, theo dõi và xác nhận lỗi và đảm bảo chất lượng sản phẩm trước khi phát hành",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 426,
+        "end_char": 563,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Báo cáo công việc",
+        "evidence": "Báo cáo kết quả kiểm thử và tiến độ công việc",
+        "type": "ABILITY",
+        "context": "required",
+        "start_char": 564,
+        "end_char": 610,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Quy trình STLC và SDLC",
+        "evidence": "quy trình Software Testing Life Cycle (STLC) và Software Development Life Cycle (SDLC)",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 796,
+        "end_char": 892,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kỹ thuật thiết kế Test Case",
+        "evidence": "Có kiến thức tốt về các kỹ thuật thiết kế Test Case (Boundary Value Analysis, Equivalence Partitioning, Decision Table, State Transition...)",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 893,
+        "end_char": 1034,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Viết Test Case, Checklist, Bug Report",
+        "evidence": "viết Test Case, Checklist, Bug Report",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1035,
+        "end_char": 1084,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Sử dụng SQL",
+        "evidence": "sử dụng SQL để truy vấn và kiểm tra dữ liệu (JOIN, GROUP BY, ORDER BY, Subquery là một lợi thế)",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1085,
+        "end_char": 1193,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kinh nghiệm với RESTful API",
+        "evidence": "làm việc với RESTful API, sử dụng Postman hoặc Swagger, hiểu Request/Response, Authentication (Bearer Token/JWT), HTTP Status Code",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1194,
+        "end_char": 1340,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phân tích BRD",
+        "evidence": "phân tích BRD/SRS/User Story để xây dựng kịch bản kiểm thử",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1341,
+        "end_char": 1412,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "SRS",
+        "evidence": "phân tích BRD/SRS/User Story để xây dựng kịch bản kiểm thử",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1341,
+        "end_char": 1412,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "User Story",
+        "evidence": "phân tích BRD/SRS/User Story để xây dựng kịch bản kiểm thử",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1341,
+        "end_char": 1412,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Review yêu cầu và phát hiện thiếu sót",
+        "evidence": "review yêu cầu và phát hiện thiếu sót trước khi phát triển",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1413,
+        "end_char": 1484,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kinh nghiệm làm việc theo mô hình Agile",
+        "evidence": "làm việc theo mô hình Agile/Scrum",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1899,
+        "end_char": 1948,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Scrum",
+        "evidence": "làm việc theo mô hình Agile/Scrum",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 1899,
+        "end_char": 1948,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_13": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Công cụ kiểm thử",
+        "evidence": "Sử dụng hoàn toàn bằng ứng dụng của Công ty để gia công bản vẽ mặt bằng nhà 2D thông qua nguồn 3D của khách hàng cung cấp, hoàn thành chỉ tiêu Công ty đề ra theo từng giai đoạn",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 61,
+        "end_char": 240,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Kỹ năng đào tạo",
+        "evidence": "Nhân viên sẽ được chuyên viên của công ty đào tạo kỹ năng trước khi vào làm việc chính thức",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 241,
+        "end_char": 335,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Nhân viên sẽ được chuyên viên của công ty đào tạo kỹ năng trước khi vào làm việc chính thức"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_14": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tin học văn phòng cơ bản",
+        "evidence": "Không yêu cầu kinh nghiệm – được đào tạo từ đầu",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 209,
+        "end_char": 257,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Tin học văn phòng cơ bản"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Cẩn thận tỉ mỉ, nhanh nhẹn",
+        "evidence": "Cẩn thận tỉ mỉ, nhanh nhẹn",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 339,
+        "end_char": 366,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Đào tạo bài bản",
+        "evidence": "Được đào tạo bài bản trước khi bắt đầu công việc",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 109,
+        "end_char": 158,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thử việc",
+        "evidence": "Thử việc 2 tháng: nhận 100% lương, trừ 10% thuế TNCN theo quy định",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 449,
+        "end_char": 516,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thưởng thành tích",
+        "evidence": "Thưởng thành tích 2 tháng/lần, lương tháng 13",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 517,
+        "end_char": 563,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phép năm và phép hè",
+        "evidence": "12 phép năm + 3 phép hè/năm",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 564,
+        "end_char": 592,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "BHXH, BHYT, BHTN, khám sức khỏe định kỳ",
+        "evidence": "Tham gia đầy đủ BHXH, BHYT, BHTN, khám sức khỏe định kỳ",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 593,
+        "end_char": 649,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Công đoàn hỗ trợ Lễ, Tết",
+        "evidence": "Công đoàn hỗ trợ Lễ, Tết",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 650,
+        "end_char": 675,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tiệc công ty, team building",
+        "evidence": "Tiệc công ty định kỳ 2 tháng/lần, team building hằng năm",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 676,
+        "end_char": 733,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Trang phục đi làm",
+        "evidence": "Trang phục đi làm thoải mái, tự do",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 734,
+        "end_char": 769,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Xét tăng lương",
+        "evidence": "Xét tăng lương quý 1 hằng năm",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 770,
+        "end_char": 800,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Đồ ăn vặt miễn phí",
+        "evidence": "Đồ ăn vặt miễn phí tại quầy",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 801,
+        "end_char": 829,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_15": [],
+    "JD_16": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "hợp đồng, hoá đơn, quản lý hồ sơ khách hàng và đối tác, soạn thảo, cập nhật và chỉnh sửa văn bản kinh doanh, tư vấn dịch vụ doanh nghiệp, ký kết hợp đồng, hoàn tất thủ tục đăng ký và nhận thanh toán, duy trì mối quan hệ khách hàng, phân loại khách hàng, xây dựng chính sách chăm sóc",
+        "evidence": "Xử lý hợp đồng, hoá đơn, quản lý hồ sơ khách hàng và đối tác. Soạn thảo, cập nhật và chỉnh sửa cũng như quản lý các văn bản kinh doanh. Tư vấn dịch vụ doanh nghiệp, thuyết phục khách hàng mua dịch vụ, ký kết hợp đồng, hoàn tất thủ tục đăng ký và nhận thanh toán. Duy trì mối quan hệ thân thiết với khách hàng, nhắc nhở khách hàng gia hạn dịch vụ đúng thời điểm nhằm bảo đảm quyền lợi. Nắm rõ thông tin và phân loại khách hàng để kịp thời đề xuất xây dựng các chính sách chăm sóc phù hợp",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 66,
+        "end_char": 553,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "hỗ trợ trưởng phòng kinh doanh lập kế hoạch kinh doanh, tiếp nhận và xử lý thông tin kinh doanh, thực hiện giám sát, đôn đốc, thu hồi công nợ, lập báo cáo số liệu kinh doanh, tham vấn kế hoạch, báo cáo doanh thu",
+        "evidence": "Hỗ trợ trưởng phòng kinh doanh lập kế hoạch kinh doanh và đảm bảo kế hoạch được thực thi một cách đúng tiến độ, hiệu quả cao. Tiếp nhận và xử lý các thông tin liên quan tới hoạt động kinh doanh. Thực hiện giám sát, đôn đốc bộ phận bán hàng đạt chỉ tiêu doanh số. Đốc thúc việc thu hồi công nợ, tiến độ thanh toán của khách hàng để lập báo cáo số liệu kinh doanh. Tham vấn cho TP KD kế hoạch, chương trình kinh doanh. Báo cáo doanh thu định kỳ cho cấp trên, cập nhật chi tiết báo cáo kết quả kinh doanh của các nhân viên sales",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 604,
+        "end_char": 1130,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_17": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Tương tác dữ liệu kinh doanh",
+        "evidence": "Tổng hợp, quản lý và cập nhật dữ liệu kinh doanh; đảm bảo thông tin chính xác, đầy đủ và kịp thời",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 114,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phân tích chỉ số kinh doanh",
+        "evidence": "Theo dõi và phân tích các chỉ số kinh doanh, doanh thu, khách hàng, thị trường và hiệu quả bán hàng",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 115,
+        "end_char": 215,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thực hiện báo cáo kinh doanh",
+        "evidence": "Thực hiện báo cáo kinh doanh định kỳ, xây dựng bảng biểu và dashboard phục vụ công tác quản lý",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 216,
+        "end_char": 311,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Quản lý dữ liệu khách hàng",
+        "evidence": "Quản lý dữ liệu khách hàng, hợp đồng, báo giá, chương trình khuyến mại",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 312,
+        "end_char": 386,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phân tích và đề xuất cải thiện kế hoạch kinh doanh",
+        "evidence": "Theo dõi kết quả thực hiện kế hoạch kinh doanh, phân tích biến động và đề xuất các nội dung cần cải thiện",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 387,
+        "end_char": 493,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phối hợp thu thập dữ liệu kinh doanh",
+        "evidence": "Phối hợp với các bộ phận liên quan trong việc thu thập, đối soát và chuẩn hóa dữ liệu kinh doanh",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 494,
+        "end_char": 591,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Thực hiện công việc hỗ trợ kinh doanh",
+        "evidence": "Thực hiện các báo cáo, phân tích dữ liệu và công việc hỗ trợ kinh doanh theo yêu cầu của cấp quản lý",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 592,
+        "end_char": 693,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Phân tích dữ liệu kinh doanh",
+        "evidence": "kỹ năng phân tích dữ liệu, phân tích tài chính để đánh giá hiệu quả kinh doanh và đề xuất chiến lược",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1076,
+        "end_char": 1188,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Sử dụng Microsoft Excel",
+        "evidence": "Sử dụng thành thạo Microsoft Excel (cấp độ nâng cao) để lập bảng biểu, phân tích và xây dựng báo cáo",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1189,
+        "end_char": 1290,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Lập kế hoạch và xây dựng báo cáo",
+        "evidence": "Kỹ năng lập kế hoạch và xây dựng báo cáo chuyên nghiệp, chi tiết",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1291,
+        "end_char": 1356,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Giao tiếp và đàm phán",
+        "evidence": "Kỹ năng giao tiếp, đàm phán và thuyết phục tốt với đối tác và khách hàng",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1357,
+        "end_char": 1430,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "JD_18": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "TECHNOLOGY",
+        "evidence": "Background in designing, developing, and operating operational systems. Experience with debt collection/recovery systems in the financial services sector is highly preferred",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 16,
+        "end_char": 190,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Application development experience, preferably in financial services, banking, or fintech applications"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "ABILITY",
+        "evidence": "Liaise development team and stakeholders to arrange the backlog and prioritize the implementation of projects/change requests from business units",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 295,
+        "end_char": 441,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Plan the development and monitor the progress of developing features according to priority order in the backlog",
+          "DUPLICATE_MERGED_FROM_Create and manage tickets (Feature, User story, Issue/Bug) to track implementation progress and ensure projects go-live on schedule",
+          "DUPLICATE_MERGED_FROM_Clarify change requirements and unify implementation scope from relevant business units",
+          "DUPLICATE_MERGED_FROM_Work closely with relevant parties: development, operations, design teams... to build sample designs and deploy solutions",
+          "DUPLICATE_MERGED_FROM_Analyze change requests and create tickets for the development team (Feature, User story, Issue/Bug)",
+          "DUPLICATE_MERGED_FROM_Organize grooming meetings to present change requirements to the development team and relevant parties",
+          "DUPLICATE_MERGED_FROM_Discuss and confirm the estimated implementation timeline of related projects",
+          "DUPLICATE_MERGED_FROM_Support the development team to clarify requirements that arise while developing features that were not previously clarified in the request form",
+          "DUPLICATE_MERGED_FROM_Support SIT and UAT testing process",
+          "DUPLICATE_MERGED_FROM_Support the collection and checking of documents related to the software development process such as: BRD/CR, UAT Sign off, Production Deployment Form",
+          "DUPLICATE_MERGED_FROM_Manage creating, updating, storing, and connecting related to the Business Analysis documents (Business Requirement Specification, Technical Requirement Specification, etc.) and works on the internal storage system",
+          "DUPLICATE_MERGED_FROM_Complete related Business Analysis reports"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "GH_1": [
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "TECHNOLOGY",
+        "evidence": "Fixed Window Session",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 823,
+        "end_char": 843,
+        "issues": [
+          "DUPLICATE_MERGED_FROM_RBAC: `USER` / `ADMIN`",
+          "DUPLICATE_MERGED_FROM_Content-Based Filtering",
+          "DUPLICATE_MERGED_FROM_FastAPI",
+          "DUPLICATE_MERGED_FROM_Cosine Similarity",
+          "DUPLICATE_MERGED_FROM_Tách AI Recommendation thành microservice (FastAPI)"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "ABILITY",
+        "evidence": "PENDING → APPROVED → PUBLISHED → REJECTED",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 933,
+        "end_char": 974,
+        "issues": [
+          "DUPLICATE_MERGED_FROM_Validation nghiệp vụ bằng Custom Annotation"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "GH_2": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "TECHNOLOGY",
+        "evidence": "Chạy được trên Colab Pro/Premium hoặc GPU trường",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 3192,
+        "end_char": 3241,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường",
+          "DUPLICATE_MERGED_FROM_Chạy được trên Colab Pro/Premium hoặc GPU trường"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "GH_3": [
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "TECHNOLOGY",
+        "evidence": "ROS2 Humble trên cả Pi (`ros-humble-ros-base`) và PC/WSL2 base station (`ros-humble-desktop`)",
+        "type": "TECHNOLOGY",
+        "context": "preferred",
+        "start_char": 442,
+        "end_char": 535,
+        "issues": [
+          "DUPLICATE_MERGED_FROM_SLAM Toolbox, Nav2, `ydlidar_ros2_driver`, `rf2o_laser_odometry` (LIDAR-only odometry fallback)",
+          "DUPLICATE_MERGED_FROM_Motor control: `gpiozero` (backend `lgpio`)",
+          "DUPLICATE_MERGED_FROM_ROS2 Humble trên cả Pi (`ros-humble-ros-base`) và PC/WSL2 base station (`ros-humble-desktop`)",
+          "DUPLICATE_MERGED_FROM_SLAM Toolbox, Nav2, `ydlidar_ros2_driver`, `rf2o_laser_odometry` (LIDAR-only odometry fallback)",
+          "DUPLICATE_MERGED_FROM_Motor control: `gpiozero` (backend `lgpio`)",
+          "DUPLICATE_MERGED_FROM_YDLidar X4 Pro",
+          "DUPLICATE_MERGED_FROM_Raspberry Pi 4 (4GB)",
+          "DUPLICATE_MERGED_FROM_Ubuntu Server 22.04.5 LTS 64-bit",
+          "DUPLICATE_MERGED_FROM_Wi-Fi \"project\"",
+          "DUPLICATE_MERGED_FROM_192.168.0.x",
+          "DUPLICATE_MERGED_FROM_192.168.0.2",
+          "DUPLICATE_MERGED_FROM_192.168.0.20"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "GH_4": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "AI-Generated Text Detection & Segmentation",
+        "evidence": "Phát hiện và phân đoạn văn bản do AI tạo ra (AI-Generated Text Detection & Segmentation) trong các luận văn, đồ án tốt nghiệp ngành Công nghệ Thông tin (CNTT) tiếng Việt",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 173,
+        "end_char": 343,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "Label Multi-Level Sentence Classification and Boundary Identification",
+        "evidence": "Phân loại nhãn đa cấp độ mức câu và xác định ranh giới hỗn hợp",
+        "type": "ABILITY",
+        "context": "mentioned",
+        "start_char": 369,
+        "end_char": 432,
+        "issues": [
+          "TRIMMED_FILLER_WORDS"
+        ],
+        "rejection_reason": null
+      }
+    ],
+    "GH_5": [
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "JDK 17",
+        "evidence": "JDK 17 (theo Gradle toolchain của repo)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 3026,
+        "end_char": 3065,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Python 3.11",
+        "evidence": "Python 3.11 (đã kiểm tra)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 3068,
+        "end_char": 3093,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Node.js",
+        "evidence": "Node.js 20.19+ thuộc nhánh 20, hoặc từ 22.12 trở lên",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 3096,
+        "end_char": 3148,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "MySQL",
+        "evidence": "MySQL Server (Port 3306)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 3151,
+        "end_char": 3175,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "MQTT",
+        "evidence": "MQTT Broker (VD: Eclipse Mosquitto - Port 1883)",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 3178,
+        "end_char": 3225,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "InsightFace",
+        "evidence": "InsightFace (RetinaFace + ArcFace) để trích xuất đặc trưng khuôn mặt",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1235,
+        "end_char": 1303,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "MiniFASNet",
+        "evidence": "MiniFASNet (Silent-Face-Anti-Spoofing) để kiểm tra Liveness Detection",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1375,
+        "end_char": 1444,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "C/C++",
+        "evidence": "C/C++ Arduino để code nạp cho vi điều khiển",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 1903,
+        "end_char": 1946,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "ESP32",
+        "evidence": "ESP32 để điều khiển thiết bị",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 448,
+        "end_char": 476,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "React",
+        "evidence": "React + Vite + TailwindCSS để tạo trang Web quản trị",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 267,
+        "end_char": 319,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "Java Spring Boot",
+        "evidence": "Java Spring Boot để tạo backend",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 841,
+        "end_char": 872,
+        "issues": [],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "FastAPI",
+        "evidence": "FastAPI để tạo backend AI",
+        "type": "TECHNOLOGY",
+        "context": "required",
+        "start_char": 1173,
+        "end_char": 1198,
+        "issues": [],
+        "rejection_reason": null
+      }
+    ],
+    "GH_6": [],
+    "GH_7": [
+      {
+        "is_valid": true,
+        "status": "MODIFIED",
+        "skill": "TECHNOLOGY",
+        "evidence": "Machine learning code is only 5–10% of the system. The rest is plumbing, infrastructure, and operational discipline",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 78,
+        "end_char": 194,
+        "issues": [
+          "TRIMMED_FILLER_WORDS",
+          "DUPLICATE_MERGED_FROM_FinalProject/README.md",
+          "DUPLICATE_MERGED_FROM_FinalProject/PROPOSAL.md",
+          "DUPLICATE_MERGED_FROM_FinalProject/ARCHITECTURE.md",
+          "DUPLICATE_MERGED_FROM_FinalProject/docs/presentation/slides.pdf",
+          "DUPLICATE_MERGED_FROM_FinalProject/docs/07-testing-cicd.md",
+          "DUPLICATE_MERGED_FROM_FinalProject/docs/05-monitoring-alerting.md",
+          "DUPLICATE_MERGED_FROM_FinalProject/docs/qa/test-report.md"
+        ],
+        "rejection_reason": null
+      },
+      {
+        "is_valid": true,
+        "status": "ACCEPTED",
+        "skill": "ABILITY",
+        "evidence": "Credit Default Risk Scoring Platform",
+        "type": "ABILITY",
+        "context": "preferred",
+        "start_char": 1743,
+        "end_char": 1779,
+        "issues": [],
+        "rejection_reason": null
+      }
+    ]
+  },
+  "hallucinations_baseline": {
+    "JD_1": 0,
+    "JD_2": 0,
+    "JD_3": 11,
+    "JD_4": 0,
+    "JD_5": 1,
+    "JD_6": 0,
+    "JD_7": 3,
+    "JD_8": 2,
+    "JD_9": 1,
+    "JD_10": 1,
+    "JD_11": 4,
+    "JD_12": 0,
+    "JD_13": 0,
+    "JD_14": 0,
+    "JD_15": 0,
+    "JD_16": 0,
+    "JD_17": 0,
+    "JD_18": 0,
+    "GH_1": 2,
+    "GH_2": 0,
+    "GH_3": 3,
+    "GH_4": 5,
+    "GH_5": 0,
+    "GH_6": 0,
+    "GH_7": 0
+  },
+  "hallucinations_verifier": {
+    "JD_1": 0,
+    "JD_2": 0,
+    "JD_3": 0,
+    "JD_4": 0,
+    "JD_5": 0,
+    "JD_6": 0,
+    "JD_7": 0,
+    "JD_8": 0,
+    "JD_9": 0,
+    "JD_10": 0,
+    "JD_11": 0,
+    "JD_12": 0,
+    "JD_13": 0,
+    "JD_14": 0,
+    "JD_15": 0,
+    "JD_16": 0,
+    "JD_17": 0,
+    "JD_18": 0,
+    "GH_1": 0,
+    "GH_2": 0,
+    "GH_3": 0,
+    "GH_4": 0,
+    "GH_5": 0,
+    "GH_6": 0,
+    "GH_7": 0
+  },
+  "violations_baseline": {
+    "JD_1": 0,
+    "JD_2": 0,
+    "JD_3": 0,
+    "JD_4": 0,
+    "JD_5": 0,
+    "JD_6": 0,
+    "JD_7": 0,
+    "JD_8": 0,
+    "JD_9": 0,
+    "JD_10": 0,
+    "JD_11": 0,
+    "JD_12": 0,
+    "JD_13": 2,
+    "JD_14": 0,
+    "JD_15": 0,
+    "JD_16": 0,
+    "JD_17": 2,
+    "JD_18": 0,
+    "GH_1": 0,
+    "GH_2": 0,
+    "GH_3": 0,
+    "GH_4": 0,
+    "GH_5": 0,
+    "GH_6": 0,
+    "GH_7": 0
+  },
+  "violations_verifier": {
+    "JD_1": 0,
+    "JD_2": 0,
+    "JD_3": 0,
+    "JD_4": 0,
+    "JD_5": 0,
+    "JD_6": 0,
+    "JD_7": 0,
+    "JD_8": 0,
+    "JD_9": 0,
+    "JD_10": 0,
+    "JD_11": 0,
+    "JD_12": 0,
+    "JD_13": 0,
+    "JD_14": 0,
+    "JD_15": 0,
+    "JD_16": 0,
+    "JD_17": 0,
+    "JD_18": 0,
+    "GH_1": 0,
+    "GH_2": 0,
+    "GH_3": 0,
+    "GH_4": 0,
+    "GH_5": 0,
+    "GH_6": 0,
+    "GH_7": 0
+  }
+}

@@ -242,7 +242,7 @@ Trong đó:
 | **O2** | Thiết kế giải pháp trích xuất tự động thực thể kỹ năng (`TECHNOLOGY` và `ABILITY`) kèm văn bản chứng cứ (`evidence`), ưu tiên ngữ cảnh tiếng Việt và song ngữ. |
 | **O3** | Phát triển bộ kiểm định tất định 5 lớp (**5-Layer Verifier**) loại bỏ hoàn toàn hiện tượng ảo giác (Hallucination) từ LLM trước khi đưa vào CSDL. |
 | **O4** | Chuẩn hóa các biến thể từ ngữ kỹ thuật về **Canonical Skills** thông qua kiến trúc chuẩn hóa 3 tầng. |
-| **O5** | Đo lường nhu cầu thị trường khách quan bằng công thức **Distinct-JD Demand** và phân tầng nghề nghiệp 2 cấp (12 Domains → 34 Roles). |
+| **O5** | Đo lường nhu cầu thị trường khách quan bằng công thức **Distinct-JD Demand** và phân tầng nghề nghiệp 2 cấp (13 Domains → 40 Roles). |
 | **O6** | Dựng hồ sơ năng lực đồ án có bằng chứng truy ngược được đến từng file mã nguồn Git. |
 | **O7** | Định lượng độ vênh kỹ năng (Skill Gap), tính toán Điểm Thực Chiến ($R_{\text{market}}$) và sinh lộ trình Sprint 4 giai đoạn. |
 | **O8** | Cung cấp ứng dụng Web App và hệ thống RESTful API hoàn chỉnh, phục vụ sinh viên định hướng đồ án và xuất báo cáo thẩm định PDF. |
@@ -270,7 +270,7 @@ Trong đó:
 
 ## 🏢 3. Hệ thống Phân tầng Nghề nghiệp Chuyên môn (2-Tier Career Taxonomy)
 
-GEM chuẩn hóa hệ thống nghề nghiệp theo cấu trúc phân tầng 2 cấp (**12 Lĩnh vực lớn → 34 Vị trí chuyên môn IT thực tế tại Việt Nam**), kết nối trực tiếp với cơ sở dữ liệu TopCV:
+GEM chuẩn hóa hệ thống nghề nghiệp theo cấu trúc phân tầng 2 cấp (**13 Lĩnh vực lớn → 40 Vị trí chuyên môn IT thực tế tại Việt Nam**), kết nối trực tiếp với cơ sở dữ liệu TopCV:
 
 | Lĩnh vực lớn (Domain) | Vị trí Chuyên môn Phổ biến (Specific Roles) | Top Kỹ năng Thị trường Thực tế (% Distinct-JD TopCV) |
 | :--- | :--- | :--- |
@@ -286,6 +286,7 @@ GEM chuẩn hóa hệ thống nghề nghiệp theo cấu trúc phân tầng 2 c�
 | **Game Development** | Game Developer | Unity, Unreal Engine, C#, C++, Vật lý game, Tối ưu đồ họa shader |
 | **IT Project Management** | IT Project Manager<br>Scrum Master<br>BrSE (Kỹ sư cầu nối) | Quản lý tiến độ dự án, Scrum, Tiếng Nhật/Anh chuyên ngành IT, Jira |
 | **IT Architecture** | Solution Architect<br>Software Architect | System Design, Microservices, Scalability, High Availability, Design Patterns |
+| **Sales IT & Consultant** | IT Sales / Account Manager<br>Presales / Solution Consultant | Tư vấn giải pháp phần mềm, B2B Enterprise Sales, RFP/Proposal, Demo sản phẩm, CRM |
 
 ---
 
@@ -299,7 +300,7 @@ Dự án GEM đã hoàn thành việc thu thập, làm sạch, trích xuất và
 | :--- | :---: | :--- |
 | **Tin tuyển dụng TopCV thô (Raw)** | **4,151 bản ghi** | `data/raw/topcv/topcv_jobs.jsonl` (13.17 MB) thu thập qua FlareSolverr bypass Cloudflare. |
 | **Đồ án sinh viên GitHub thô (Raw)** | **527 repositories** | `data/raw/github/github_projects.jsonl` (6.05 MB) thu thập qua GitHub REST API. |
-| **Tin tuyển dụng TopCV đã làm sạch** | **1,732 JDs chuẩn** | `data/processed/jobs/cleaned_jobs.jsonl` (5.50 MB) sau Unicode NFC, strip boilerplate & SHA-256 dedup. |
+| **Tin tuyển dụng TopCV đã làm sạch** | **1,732 JDs chuẩn** | `data/processed/jobs/cleaned_jobs.jsonl` (5.50 MB) sau Unicode NFC, strip boilerplate & MD5 content_hash + UNIQUE(url) dedup. |
 | **Đồ án sinh viên đã làm sạch** | **527 đồ án** | `data/processed/projects/cleaned_projects.jsonl` (3.22 MB) chuẩn hóa README và metadata. |
 | **Tổng số thực thể Kỹ năng trích xuất** | **35,586 thực thể** | `data/processed/skills/extracted_skills.jsonl` (14.19 MB) bóc tách bằng Qwen2.5-7B CUDA & Gemini. |
 | **Kỹ năng được Verifier chấp nhận (ACCEPT)** | **31,982 kỹ năng (89.87%)** | Vượt qua bộ kiểm định 5 lớp tất định (5-Layer Verifier). |
@@ -364,7 +365,7 @@ Hệ thống GEM được thiết kế thành một Data & AI Pipeline khép kí
 flowchart TB
     subgraph S1["GIAI ĐOẠN 1 · THU THẬP & TIỀN XỬ LÝ (INGESTION & CLEANING)"]
         direction LR
-        RAW_TOPCV["4.151 tin tuyển dụng TopCV<br/>FlareSolverr Headless Proxy"] --> CLEAN_JD["Làm sạch JD<br/>Unicode NFC · Strip Contact · SHA-256 Dedup"]
+        RAW_TOPCV["4.151 tin tuyển dụng TopCV<br/>FlareSolverr Headless Proxy"] --> CLEAN_JD["Làm sạch JD<br/>Unicode NFC · Strip Contact · MD5 + URL Dedup"]
         RAW_GH["527 đồ án GitHub<br/>GitHub REST API"] --> CLEAN_GH["Làm sạch & bóc tách<br/>README · Description · Metadata"]
     end
 
@@ -382,7 +383,7 @@ flowchart TB
 
     subgraph S3["GIAI ĐOẠN 3 · HỆ QUY CHIẾU THỊ TRƯỜNG (MARKET INTELLIGENCE)"]
         direction LR
-        PG_DB --> PROFILER["Role-Skill Profiler<br/>12 Domains → 34 Roles"]
+        PG_DB --> PROFILER["Role-Skill Profiler<br/>13 Domains → 40 Roles"]
         PROFILER --> DEMAND["Distinct-JD Demand Engine<br/>Core Skills (≥35%)<br/>Booster Skills (20-35%)"]
     end
 
@@ -418,7 +419,7 @@ flowchart TB
 - **Tiền xử lý & Làm sạch (Cleaning Engine):**
   - `Unicode NFC Normalization`: Chuẩn hóa phông chữ tiếng Việt có dấu, xóa lỗi bảng mã hỗn hợp (dựng sẵn vs tổ hợp).
   - `Strip Contact & Boilerplate`: Sử dụng Regular Expressions loại bỏ thông tin hành chính, số điện thoại, email, địa chỉ văn phòng, chế độ bảo hiểm (BHXH, du lịch, thưởng Tết) để tránh gây nhiễu cho mô hình NLP.
-  - `SHA-256 Deduplication`: Tính toán mã băm SHA-256 trên nội dung JD đã làm sạch để loại bỏ triệt để các tin tuyển dụng đăng lại (cross-posting) hoặc spam lặp lại.
+  - `MD5 Content Hash & URL Deduplication`: Kết hợp khóa duy nhất `UNIQUE(url)` ở tầng thu thập và tính mã băm `MD5` (`content_hash`) trên nội dung JD đã làm sạch để loại bỏ triệt để các tin tuyển dụng đăng lại (cross-posting) hoặc spam lặp lại.
 
 #### 🔹 Giai đoạn 2: NLP Skill Extraction, 5-Layer Verification & Normalization
 
@@ -472,7 +473,7 @@ Hệ thống cố vấn của GEM (`gem_pipeline.recommendation.consultant.Ideat
 1. **Stateful Session Memory (`session_id`):** Lưu trữ toàn bộ lịch sử hội thoại, trạng thái đề tài (`domain`, `core_features`), mục tiêu nghề nghiệp (`target_role`), quỹ thời gian (`time_months`) và công nghệ ưu tiên (`preferred_tech`).
 2. **Dynamic Role-Switch Detection:** Tự động phát hiện khi sinh viên chuyển hướng nghề nghiệp (ví dụ từ *Backend Developer* sang *AI Engineer* hoặc *DevOps*) bằng cơ chế biểu thức chính quy chống dương tính giả, tự động tái tính toán ma trận kỹ năng và lộ trình mà không làm mất thông tin đề tài ban đầu.
 3. **Adaptive Time Budgeting:** Tự động co giãn lộ trình theo quỹ thời gian thực tế của sinh viên (từ 1 tháng cấp tốc đến 6 tháng đồ án tốt nghiệp), cảnh báo rủi ro vỡ tiến độ nếu sinh viên ôm đồm quá nhiều công nghệ.
-4. **Resilient Circuit Breaker LLM Client (`gem_pipeline.llm.client.GEMAdvisorLLM`):** Khi gọi Google Gemini gặp lỗi Rate Limit (HTTP 429) hoặc mạng chập chờn, Circuit Breaker tự động tạm ngắt kết nối Gemini trong 60 giây và chuyển sang mô hình nội bộ Qwen2.5-7B (CUDA via Ollama) với độ trễ phản hồi tức thì, bảo đảm dịch vụ hoạt động liên tục 24/7.
+4. **Resilient Circuit Breaker LLM Client (`gem_pipeline.llm.client.GEMAdvisorLLM`):** Khi gọi Google Gemini gặp lỗi Rate Limit (HTTP 429) hoặc mạng chập chờn, Circuit Breaker tự động tạm ngắt kết nối Gemini trong **600 giây (10 phút)** và chuyển sang mô hình nội bộ Qwen2.5-7B (CUDA via Ollama) với độ trễ phản hồi tức thì, bảo đảm dịch vụ hoạt động liên tục 24/7.
 5. **Anti-Hallucination & Evidence Grounding Guardrails:**
    - Khi gợi ý repo mẫu từ GitHub: bắt buộc trích xuất repo thật từ Qdrant Vector Store, có URL `github.com` chuẩn xác, tuyệt đối không bịa link ảo.
    - Khi người dùng hỏi về công nghệ chưa có trong dữ liệu TopCV: hệ thống minh bạch thông báo chưa có dữ liệu khảo sát thay vì bịa ra số liệu phần trăm.
@@ -500,7 +501,7 @@ GEM đã xây dựng và vượt qua **100% bộ 21 Test Cases kiểm thử ch�
 | **TC13** | Market Telemetry (P0) | Hệ quy chiếu thị trường & xếp hạng kỹ năng theo dữ liệu JD thật. | Xác định tập mẫu JD Backend (88+ JD), phân định Core vs Booster skills, không đánh đồng tần suất với bắt buộc. | `scripts/test_user_tc13_tc14_tc15_tc16.py` |
 | **TC14** | Role Comparison (P1) | So sánh 2 vị trí nghề nghiệp dựa trên dữ liệu JD (Backend vs Data Engineer). | So sánh đối chiếu kỹ năng chung và khác biệt, chỉ ra trọng tâm đồ án phù hợp cho từng hướng. | `scripts/test_user_tc13_tc14_tc15_tc16.py` |
 | **TC15** | Zero Evidence (P0) | Xử lý trường hợp công nghệ chưa có bằng chứng trong tập dữ liệu thị trường. | Minh bạch thông báo chưa có dữ liệu khảo sát trong kho TopCV hiện tại, không hallucinate bịa số liệu. | `scripts/test_user_tc13_tc14_tc15_tc16.py` |
-| **TC16** | Data Quality (P1) | Tính minh bạch về chất lượng dữ liệu & cơ chế khử trùng lặp. | Giải thích phương pháp tính Distinct-JD Demand, cơ chế SHA-256 deduplication, loại trừ keyword stuffing. | `scripts/test_user_tc13_tc14_tc15_tc16.py` |
+| **TC16** | Data Quality (P1) | Tính minh bạch về chất lượng dữ liệu & cơ chế khử trùng lặp. | Giải thích phương pháp tính Distinct-JD Demand, cơ chế khử trùng lặp URL + MD5 `content_hash`, loại trừ keyword stuffing. | `scripts/test_user_tc13_tc14_tc15_tc16.py` |
 | **TC17** | Grounded Retrieval (P0) | Tìm đồ án tương tự để tham khảo từ kho GitHub GEM. | Trích xuất repository thật từ Qdrant (`github.com/...`), chỉ rõ điểm tham khảo, không bịa đặt link ảo. | `scripts/test_user_tc17_tc18.py` |
 | **TC18** | Fallback Retrieval (P0) | Không tìm thấy đồ án GitHub tương tự — tiếp tục tư vấn chuyên sâu. | Thông báo trung thực không có repo tương đồng cao, chuyển sang tư vấn kiến trúc từ nguyên lý cơ bản. | `scripts/test_user_tc17_tc18.py` |
 | **TC19** | Skill Gap Diagnosis (P0) | Đối chiếu đồ án với kỹ năng nghề nghiệp mục tiêu & chẩn đoán Gap. | Phân định 4 nhóm kỹ năng: Nhóm 1 (Đã thể hiện), Nhóm 2 (Chưa đủ bằng chứng), Nhóm 3 (Khoảng cách JD), Nhóm 4 (Ưu tiên). | `scripts/test_user_tc19_tc20_tc21.py` |
@@ -511,20 +512,20 @@ GEM đã xây dựng và vượt qua **100% bộ 21 Test Cases kiểm thử ch�
 
 ## 💻 7. Tính năng Nền tảng & Trải nghiệm Người dùng
 
-Giao diện người dùng GEM (`frontend/static/`) được phát triển theo triết lý **Vanilla Single Page Application (SPA)** cao cấp, mang lại tốc độ tải trang tức thì (< 100ms), không cần cài đặt hàng gigabyte thư viện `node_modules` cồng kềnh, tối ưu trải nghiệm người dùng với hệ thống Design System chuẩn mực:
+Giao diện người dùng GEM (`frontend/static/`) được phát triển theo kiến trúc **Vanilla Modular Single Page Application (ES6 Modules + Modular CSS)** không cần `node_modules` hay bước build trung gian, mang lại tốc độ tải trang tức thì (< 100ms) và cực kỳ dễ bảo trì:
 
 1. **Tab 1 — Cố vấn Định hướng Đồ án (Co-Pilot Workspace):**
-   - **Giao diện 2 cột tương tác đồng bộ:** Cột trái là Chatbot Cố vấn thông minh hỗ trợ Markdown chuyên nghiệp; Cột phải là Dashboard hiển thị Blueprint, Ma trận 3 trạng thái (🟢 Covered, 🟡 Actionable Gaps, ⚪ Deferred), Điểm Thực Chiến (Readiness Score Gauge) và Lộ trình 4 Sprint.
-   - **Thẻ Hành động Kỹ thuật & Bằng chứng bàn giao:** Cho phép sinh viên click xem chi tiết từng kỹ năng 🟡: lý do cần bổ sung, hành động trong source code và file cụ thể cần commit vào Git Repo.
+   - **Giao diện 2 cột tương tác đồng bộ:** Cột trái là Chatbot Cố vấn hỗ trợ Markdown (link, bảng, code block, công thức), nhập giọng nói **Voice-to-Text tiếng Việt**, đính kèm đề cương (`.txt/.md/.json`), đọc to TTS và xuất lịch sử chat `.md`; Cột phải là Live Blueprint Dashboard hiển thị **Readiness Score Gauge**, **Biểu đồ Radar 5 trục năng lực**, **Quick Parameter Tuner** (đổi Role / 1–3–6 tháng), **Ma trận 3 trạng thái** (🟢 Covered, 🟡 Actionable Gaps, ⚪ Deferred), **Simulator bật/tắt kỹ năng tính lại điểm theo thời gian thực**, Top JD TopCV khớp nhất và Lộ trình triển khai động.
+   - **Thẻ Hành động Kỹ thuật & Bằng chứng bàn giao:** Cho phép sinh viên xem rõ từng kỹ năng 🟡: lý do cần bổ sung, hành động trong source code và file cụ thể cần commit vào Git Repo.
 2. **Tab 2 — Thị trường Tuyển dụng (Market Intelligence Dashboard):**
-   - **Bộ lọc đa chiều:** Lựa chọn tương tác giữa **12 Domains** và **34 Roles** IT tại Việt Nam.
-   - **Trực quan hóa Dữ liệu Thực nghiệm:** Biểu đồ thanh % Distinct-JD Demand thể hiện rõ Core Skills (≥35%) và Booster Skills (20–35%), thống kê quy mô tin tuyển dụng và mức lương trung bình theo thị trường thực tế.
+   - **Bộ lọc đa chiều & KPI động:** Tự động đồng bộ số liệu thật từ DB (**1,732 JDs**, **31,982 kỹ năng ACCEPT**, **13 Domains → 40 Roles** IT tại Việt Nam).
+   - **Trực quan hóa & So sánh 2 Vị trí:** Biểu đồ thanh `% Distinct-JD Demand` (Core Skills vs Booster Skills), nút chuyển thẳng sang Tab 1 để tư vấn đề tài cho vị trí đang xem, và **Modal Đối chiếu 2 Vị trí** (Đặc trưng A · Giao thoa Common Core · Đặc trưng B).
 3. **Tab 3 — Thuyết minh Đề tài Tích hợp (Interactive Scientific Specs):**
-   - Toàn bộ cơ sở khoa học, công thức toán học, bảng số liệu thực nghiệm và sơ đồ kiến trúc được nhúng trực tiếp trên Web App, phục vụ công tác nghiệm thu và giải trình kỹ thuật trước Hội đồng Giám khảo.
+   - Toàn bộ cơ sở khoa học, công thức toán học, khung 3 lớp và thông tin đội ngũ Team LUSTRA được nhúng trực tiếp trên Web App.
 4. **Bộ Tiện ích Giá trị Gia tăng Độc quyền:**
-   - 📄 **Xuất Báo Cáo Thẩm Định Năng Lực ra PDF (`printAssessmentReport`):** Tự động sinh báo cáo thẩm định năng lực đồ án chuẩn format A4 in ấn, sẵn sàng kẹp vào phụ lục đồ án tốt nghiệp hoặc hồ sơ xin việc của sinh viên.
-   - 📦 **Xuất Gói Khởi Động Đồ Án (Starter Kit Modal):** Cho phép sinh viên tải về bộ khung dự án mẫu chuẩn công nghiệp gồm: `Dockerfile multi-stage`, `docker-compose.yml` (App + PostgreSQL + Redis), file cấu hình `.github/workflows/ci.yml`, tài liệu `README.md` cấu trúc chuẩn và bộ test mẫu.
-   - 🌓 **Chuyển đổi Giao diện Tối / Sáng (Dark / Light Mode Toggle):** Sử dụng biến CSS Variables linh hoạt, phông chữ chuyên lập trình **JetBrains Mono** và phông hiện đại **Plus Jakarta Sans**.
+   - 📄 **Xuất Báo Cáo Thẩm Định Năng Lực ra PDF (`printAssessmentReport`):** Tự động sinh báo cáo chuẩn A4 đồng bộ điểm số từ Simulator, có khung chữ ký Sinh viên & GVHD.
+   - 📦 **Xuất Gói Khởi Động Đồ Án (Starter Kit Modal):** Tự động sinh `README.md`, `docker-compose.yml` (tự nhận diện DB phù hợp như ClickHouse, MySQL, MongoDB hoặc PostgreSQL) và `Tom_tat_de_tai_GVHD.md`.
+   - 🌓 **Chuyển đổi Giao diện Tối / Sáng (Dark / Light Mode Toggle)** & **Đèn báo trạng thái Backend Live/Offline** tự động ping `/health` định kỳ.
 
 ---
 
@@ -584,28 +585,29 @@ AISC26_LUSTRA_GEM/
 │       ├── extraction/                     # LLM Extractor, Verifier 5 lớp, Prompts
 │       ├── golden_set/                     # Đánh giá độ chính xác Precision, Recall, F1 (evaluator.py)
 │       ├── normalization/                  # Normalizer 3 tầng & Aliases Mapping chuẩn
-│       ├── market/                         # demand.py & role_profiler.py (12 domains → 34 roles)
+│       ├── market/                         # demand.py, role_taxonomy.py & role_profiler.py (13 domains → 40 roles)
 │       ├── embedding/                      # BAAI/bge-m3 dense 1024d embedding service
-│       ├── vector_store/                   # qdrant_service.py (BGE-M3 + Qdrant Vector DB)
-│       ├── gap/                            # Động cơ phân tích độ vênh kỹ năng (skill_gap.py)
-│       ├── llm/                            # client.py (GEMAdvisorLLM: Circuit Breaker & Fallback)
-│       └── recommendation/                 # consultant.py (Closed-loop Ideation & Roadmap Engine)
-├── frontend/                               # Giao diện Người dùng Web App (Vanilla SPA)
-│   ├── static/                             # Ứng dụng Web App trực tiếp (Dark Mode chuẩn)
-│   │   ├── index.html                      # Layout 2 cột: Chat Cố vấn & Dashboard Skill Gap
-│   │   ├── styles.css                      # Hệ thống Design Tokens, Responsive & Print CSS
-│   │   ├── app.js                          # State management, Markdown rendering, Export logic
+│       ├── vector_store/                   # qdrant_service.py (BGE-M3 + Qdrant Vector DB + SQL Fallback)
+│       ├── llm/                            # client.py (GEMAdvisorLLM: Circuit Breaker 600s & Fallback)
+│       └── recommendation/                 # consultant.py, idea_analyzer.py, skill_gap.py, blueprint.py, chat_service.py, prompts.py
+├── frontend/                               # Giao diện Người dùng Web App (Vanilla Modular SPA v6.0)
+│   ├── static/                             # Ứng dụng Web App trực tiếp (ES6 Modules + Modular CSS)
+│   │   ├── index.html                      # Layout 3 Tab sạch (0 inline handlers, data-* delegation)
+│   │   ├── styles.css                      # Entrypoint @import 8 module CSS
+│   │   ├── css/                            # tokens, layout, chat, blueprint, market, about, modals, print
+│   │   ├── js/                             # state, utils, api, markdown, blueprint, chat, market, export, main
 │   │   └── assets/                         # Logo, Favicon, hình ảnh trực quan
 │   ├── package.json                        # Khai báo cấu hình dự án frontend
 │   └── tsconfig.json                       # Cấu hình TypeScript (cho phiên bản React mở rộng)
 ├── data/                                   # Kho lưu trữ dữ liệu phân tầng chuẩn mực
 │   ├── raw/                                # Dữ liệu thô từ TopCV (4.151 JDs) & GitHub (527 Repos)
-│   │   ├── topcv/topcv_jobs.jsonl          # 13.17 MB dữ liệu thô TopCV
-│   │   └── github/github_projects.jsonl    # 6.05 MB dữ liệu thô GitHub
+│   │   ├── topcv/topcv_jobs.jsonl          # 13.8 MB dữ liệu thô TopCV
+│   │   └── github/github_projects.jsonl    # 6.3 MB dữ liệu thô GitHub
 │   ├── processed/                          # Dữ liệu sạch đã qua tiền xử lý & kiểm định
-│   │   ├── jobs/cleaned_jobs.jsonl         # 1.732 JDs sạch đã khử trùng (5.50 MB)
-│   │   ├── projects/cleaned_projects.jsonl # 527 đồ án sinh viên sạch (3.22 MB)
-│   │   └── skills/extracted_skills.jsonl   # 35.586 kỹ năng đã qua kiểm định (14.19 MB)
+│   │   ├── jobs/cleaned_jobs.jsonl         # 1.732 JDs sạch đã khử trùng (5.8 MB)
+│   │   ├── projects/cleaned_projects.jsonl # 527 đồ án sinh viên sạch (3.4 MB)
+│   │   └── skills/extracted_skills.jsonl   # 35.586 kỹ năng đã qua kiểm định (14.9 MB)
+│   ├── qdrant_snapshots/                   # 2 Qdrant snapshots phục hồi 2,259 vectors trong vài giây
 │   └── gold/                               # Tập nhãn vàng kiểm chuẩn & kết quả benchmark
 │       ├── annotations/                    # GEM_Golden_Set_100JDs.xlsx & GEM_Golden_Set_280Docs.xlsx
 │       └── benchmark_e1_results.json       # Kết quả đối soát khoa học Baseline vs GEM Pipeline
@@ -645,7 +647,7 @@ AISC26_LUSTRA_GEM/
 | **Mô hình AI Đám mây** | **Google Gemini Flash-Lite** | Xử lý đàm thoại đa lượt thông minh, cố vấn tự nhiên với độ trễ thấp (< 1.5s). |
 | **Mô hình Nhúng Vector** | **BAAI/bge-m3 (1024 chiều)** | Mô hình nhúng đa ngôn ngữ chuẩn mực mã hóa ngữ nghĩa cho cả tiếng Việt và tiếng Anh. |
 | **Backend REST API** | **FastAPI, Pydantic, SQLAlchemy** | Cung cấp RESTful API hiệu năng cao, quản lý phiên hội thoại (`session_id`), tự động xử lý NaN/Inf. |
-| **Giao diện Web App** | **Vanilla SPA (HTML5, Modern CSS, JS)** | Giao diện Dark Mode cao cấp, hiển thị Báo cáo Skill Gap trực quan, không cần cài node_modules nặng nề. |
+| **Giao diện Web App** | **Vanilla Modular SPA (HTML5, 8 CSS + 9 ES6 JS Modules)** | Giao diện Dark/Light Mode tách module gọn nhẹ, Radar 5 trục, Live Simulator, Xuất PDF & Starter Kit, không cần `node_modules`. |
 | **Thu thập Dữ liệu & Proxy** | **FlareSolverr (Docker, Port 8191)** | Vượt rào cản Cloudflare Turnstile khi thu thập dữ liệu tuyển dụng TopCV định kỳ. |
 | **Điều phối Tự động** | **Apache Airflow 2.8 (Docker)** | Lên lịch chạy các DAGs cào dữ liệu và cập nhật chỉ số thị trường định kỳ. |
 

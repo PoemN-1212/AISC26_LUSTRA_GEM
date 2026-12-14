@@ -1,0 +1,106 @@
+{
+  "experiment_e4_pc_skp_comparison": [
+    {
+      "method": "1. Unconstrained Top-5 (Over-engineering)",
+      "cases": 180,
+      "budget_violation_pct": 68.9,
+      "prereq_violation_pct": 21.7,
+      "redundancy_rate_pct": 15.0,
+      "avg_used_hours": 54.4,
+      "avg_pc_skp_objective": 2.571,
+      "avg_ppmi_synergy": 6.944,
+      "feasible_global_opt_pct": 0.0,
+      "avg_solve_ms": 0.1
+    },
+    {
+      "method": "2. Budgeted Demand-Only Greedy",
+      "cases": 180,
+      "budget_violation_pct": 0.0,
+      "prereq_violation_pct": 11.7,
+      "redundancy_rate_pct": 10.0,
+      "avg_used_hours": 36.4,
+      "avg_pc_skp_objective": 1.855,
+      "avg_ppmi_synergy": 5.006,
+      "feasible_global_opt_pct": 26.1,
+      "avg_solve_ms": 0.1
+    },
+    {
+      "method": "3. RD-IDF Ratio Greedy Heuristic",
+      "cases": 180,
+      "budget_violation_pct": 0.0,
+      "prereq_violation_pct": 6.7,
+      "redundancy_rate_pct": 26.7,
+      "avg_used_hours": 35.6,
+      "avg_pc_skp_objective": 1.974,
+      "avg_ppmi_synergy": 5.682,
+      "feasible_global_opt_pct": 58.3,
+      "avg_solve_ms": 0.1
+    },
+    {
+      "method": "4. GEM v1: 0/1 Knapsack DP (Independent)",
+      "cases": 180,
+      "budget_violation_pct": 0.0,
+      "prereq_violation_pct": 5.0,
+      "redundancy_rate_pct": 31.7,
+      "avg_used_hours": 36.9,
+      "avg_pc_skp_objective": 1.995,
+      "avg_ppmi_synergy": 5.679,
+      "feasible_global_opt_pct": 68.9,
+      "avg_solve_ms": 0.1
+    },
+    {
+      "method": "5. GEM v2: Exact PC-SKP (Pre+Submod+PPMI)",
+      "cases": 180,
+      "budget_violation_pct": 0.0,
+      "prereq_violation_pct": 0.0,
+      "redundancy_rate_pct": 13.3,
+      "avg_used_hours": 36.6,
+      "avg_pc_skp_objective": 2.028,
+      "avg_ppmi_synergy": 5.802,
+      "feasible_global_opt_pct": 100.0,
+      "avg_solve_ms": 50.764
+    }
+  ],
+  "experiment_e5_counterfactual": {
+    "projects_audited": 50,
+    "pc_skp_budget_monotonicity_pct": 100.0,
+    "skill_injection_monotonicity_pct": 100.0,
+    "multi_run_determinism_pct": 100.0,
+    "score_variance_across_5_runs": 0.0
+  },
+  "experiment_e6_crag_gate": [
+    {
+      "case": "HIGH (Rõ ngành & stack)",
+      "query": "Hệ thống phân tích dữ liệu OLAP phát hiện gian lận ngân hàng dùng Python, SQL, Airflow, Spark",
+      "role": "Data Engineer",
+      "raw_top1_cosine": 0.4757,
+      "after_crag_top1_cosine": 0.7247,
+      "cosine_gain": 0.249,
+      "crag_tier": "HIGH",
+      "expanded_round2": true,
+      "has_warning": false
+    },
+    {
+      "case": "AMBIGUOUS (Quá ngắn/mơ hồ)",
+      "query": "Làm app quản lý tiệm cắt tóc",
+      "role": "Backend Developer",
+      "raw_top1_cosine": 0.4878,
+      "after_crag_top1_cosine": 0.7954,
+      "cosine_gain": 0.3076,
+      "crag_tier": "HIGH",
+      "expanded_round2": true,
+      "has_warning": false
+    },
+    {
+      "case": "LOW (Đề tài cực ngách ngoài TopCV)",
+      "query": "Điều khiển tàu ngầm tự hành dưới đáy đại dương bằng sóng thủy âm sonar lượng tử",
+      "role": null,
+      "raw_top1_cosine": 0.4099,
+      "after_crag_top1_cosine": 0.3012,
+      "cosine_gain": -0.1087,
+      "crag_tier": "LOW",
+      "expanded_round2": false,
+      "has_warning": true
+    }
+  ]
+}

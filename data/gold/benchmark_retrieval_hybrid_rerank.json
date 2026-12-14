@@ -1,0 +1,42 @@
+{
+  "num_queries": 30,
+  "collection_size": 1732,
+  "results": [
+    {
+      "mode": "1. Sparse Lexical Only (Tech-Aware BM25/IDF)",
+      "mode_key": "sparse",
+      "mrr_at_5": 0.6428,
+      "ndcg_at_5": 0.4632,
+      "role_precision_at_5": 0.4933,
+      "tech_hit_at_5": 0.74,
+      "avg_latency_ms": 11.6
+    },
+    {
+      "mode": "2. Dense Only (BGE-M3 1024d — GEM v1)",
+      "mode_key": "dense",
+      "mrr_at_5": 0.6939,
+      "ndcg_at_5": 0.6037,
+      "role_precision_at_5": 0.62,
+      "tech_hit_at_5": 0.9267,
+      "avg_latency_ms": 6.2
+    },
+    {
+      "mode": "3. Hybrid Dense + Sparse (Qdrant Native RRF)",
+      "mode_key": "hybrid_rrf",
+      "mrr_at_5": 0.6689,
+      "ndcg_at_5": 0.545,
+      "role_precision_at_5": 0.54,
+      "tech_hit_at_5": 0.84,
+      "avg_latency_ms": 13.9
+    },
+    {
+      "mode": "4. Full Hybrid RRF + Reranker (bge-reranker-v2-m3-int8 — GEM v2)",
+      "mode_key": "hybrid_rerank",
+      "mrr_at_5": 0.7417,
+      "ndcg_at_5": 0.6295,
+      "role_precision_at_5": 0.6133,
+      "tech_hit_at_5": 0.9867,
+      "avg_latency_ms": 7717.8
+    }
+  ]
+}

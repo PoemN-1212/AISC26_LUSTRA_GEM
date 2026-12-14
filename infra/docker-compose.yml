@@ -1,42 +1,128 @@
 name: docker
 
+# ==============================================================================
+# GEM Platform — Resource-Optimized Docker Compose (Windows / WSL2 Friendly)
+# ------------------------------------------------------------------------------
+# 1. Chế độ Web Demo (Mặc định — Chỉ chạy Postgres + Qdrant, siêu nhẹ ~400MB RAM):
+#      docker compose --env-file .env -f infra/docker-compose.yml up -d
+# 2. Chế độ Cào TopCV (Thêm FlareSolverr):
+#      docker compose --env-file .env -f infra/docker-compose.yml --profile crawler up -d
+# 3. Chế độ Full Pipeline (Thêm Airflow + FlareSolverr):
+#      docker compose --env-file .env -f infra/docker-compose.yml --profile pipeline up -d
+# ==============================================================================
+
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: "no"
+  profiles: ["pipeline"]
+  depends_on:
+    postgres:
+      condition: service_healthy
+  environment:
+    - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+    - AIRFLOW__CORE__LOAD_EXAMPLES=false
+    - AIRFLOW__CORE__PARALLELISM=2
+    - AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG=2
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://${POSTGRES_USER:-gem_admin}:${POSTGRES_PASSWORD:-gem_secret_password}@postgres:5432/${POSTGRES_DB:-gem_database}
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_SIZE=3
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_MAX_OVERFLOW=2
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_PRE_PING=true
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_RECYCLE=1800
+    - AIRFLOW__WEBSERVER__SECRET_KEY=thu_khoa_bao_mat_cua_gem
+    - AIRFLOW__WEBSERVER__WORKERS=1
+    - AIRFLOW__WEBSERVER__WORKER_REFRESH_INTERVAL=3600
+    - AIRFLOW__SCHEDULER__PARSING_PROCESSES=1
+    - AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL=120
+    - AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL=300
+    - CLOUD_DB_URL=${CLOUD_DB_URL:-}
+    - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    - POSTGRES_HOST=postgres
+    - POSTGRES_USER=${POSTGRES_USER:-gem_admin}
+    - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-gem_secret_password}
+    - POSTGRES_DB=${POSTGRES_DB:-gem_database}
+    - GEM_DATA_DIR=/opt/airflow/data
+    - FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    - PYTHONPATH=/opt/airflow/pipeline/src
+  volumes:
+    - ../pipeline/dags:/opt/airflow/dags
+    - ../pipeline/src:/opt/airflow/pipeline/src
+    - ../data:/opt/airflow/data
+  networks:
+    - gem_network
+
 services:
 
-  # 1. Cơ sở dữ liệu quan hệ (PostgreSQL)
+  # 1. Cơ sở dữ liệu quan hệ (PostgreSQL 15 — Core, luôn chạy nhẹ)
   postgres:
     image: postgres:15-alpine
     container_name: gem_postgres
-    restart: always
+    restart: unless-stopped
+    cpus: "1.0"
+    mem_limit: 512m
+    mem_reservation: 128m
+    shm_size: 128m
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=128MB"
+      - "-c"
+      - "work_mem=8MB"
+      - "-c"
+      - "maintenance_work_mem=64MB"
+      - "-c"
+      - "max_connections=50"
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:-gem_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gem_secret_password}
+      POSTGRES_DB: ${POSTGRES_DB:-gem_database}
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - gem_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gem_admin} -d ${POSTGRES_DB:-gem_database}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - gem_network
 
-  # 2. Cơ sở dữ liệu Vector (Qdrant)
+  # 2. Cơ sở dữ liệu Vector (Qdrant — Core, tối ưu bộ nhớ)
   qdrant:
     image: qdrant/qdrant:latest
     container_name: gem_qdrant
-    restart: always
+    restart: unless-stopped
+    cpus: "1.0"
+    mem_limit: 768m
+    mem_reservation: 192m
+    environment:
+      - QDRANT__SERVICE__MAX_REQUEST_SIZE_MB=32
+      - QDRANT__TELEMETRY_DISABLED=true
     ports:
-      - "${QDRANT_PORT}:6333"
+      - "${QDRANT_PORT:-6333}:6333"
       - "6334:6334"
     volumes:
       - gem_qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     networks:
       - gem_network
 
-  # 3. Trình duyệt ảo chống Bot (Browserless/Chrome)
-  # 3. Máy chủ chuyên giải mã Cloudflare (FlareSolverr)
+  # 3. Máy chủ giải mã Cloudflare (FlareSolverr — Chỉ bật khi cào dữ liệu)
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
     container_name: gem_flaresolverr
-    restart: always
+    restart: "no"
+    profiles: ["crawler", "pipeline"]
+    cpus: "1.0"
+    mem_limit: 768m
+    mem_reservation: 128m
+    shm_size: 256m
     environment:
       - LOG_LEVEL=info
     ports:
@@ -44,72 +130,24 @@ services:
     networks:
       - gem_network
 
-  # 4. Giao diện quản trị Airflow
+  # 4. Giao diện quản trị Airflow (Chỉ bật khi cần chạy DAGs — tối ưu 1 worker)
   airflow-webserver:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    <<: *airflow-common
     container_name: gem_airflow_webserver
-    restart: always
-    depends_on:
-      - postgres
+    cpus: "0.75"
+    mem_limit: 768m
+    mem_reservation: 256m
     ports:
       - "8080:8080"
-    environment:
-      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_PRE_PING=true
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_RECYCLE=1800
-      - AIRFLOW__CORE__LOAD_EXAMPLES=false
-      - AIRFLOW__WEBSERVER__SECRET_KEY=thu_khoa_bao_mat_cua_gem
-      - CLOUD_DB_URL=${CLOUD_DB_URL}
-      - GITHUB_TOKEN=${GITHUB_TOKEN}
-      - POSTGRES_HOST=postgres
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DB=${POSTGRES_DB}
-      - GEM_DATA_DIR=/opt/airflow/data
-      - FLARESOLVERR_URL=http://flaresolverr:8191/v1
-      - PYTHONPATH=/opt/airflow/pipeline/src
-    volumes:
-      - ../pipeline/dags:/opt/airflow/dags
-      - ../pipeline/src:/opt/airflow/pipeline/src
-      - ../data:/opt/airflow/data
-    networks:
-      - gem_network
     command: webserver
 
-  # 5. Trình lên lịch Airflow Scheduler
+  # 5. Trình lên lịch Airflow Scheduler (Chỉ bật khi cần chạy DAGs — 1 parser)
   airflow-scheduler:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    <<: *airflow-common
     container_name: gem_airflow_scheduler
-    restart: always
-    depends_on:
-      - postgres
-    environment:
-      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_PRE_PING=true
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_RECYCLE=1800
-      - AIRFLOW__CORE__LOAD_EXAMPLES=false
-      - AIRFLOW__WEBSERVER__SECRET_KEY=thu_khoa_bao_mat_cua_gem
-      - CLOUD_DB_URL=${CLOUD_DB_URL}
-      - GITHUB_TOKEN=${GITHUB_TOKEN}
-      - POSTGRES_HOST=postgres
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DB=${POSTGRES_DB}
-      - GEM_DATA_DIR=/opt/airflow/data
-      - FLARESOLVERR_URL=http://flaresolverr:8191/v1
-      - PYTHONPATH=/opt/airflow/pipeline/src
-    volumes:
-      - ../pipeline/dags:/opt/airflow/dags
-      - ../pipeline/src:/opt/airflow/pipeline/src
-      - ../data:/opt/airflow/data
-    networks:
-      - gem_network
+    cpus: "0.75"
+    mem_limit: 768m
+    mem_reservation: 256m
     command: scheduler
 
 volumes:

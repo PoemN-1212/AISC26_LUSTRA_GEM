@@ -1,0 +1,214 @@
+{
+  "num_docs": 280,
+  "ablation_reports": [
+    {
+      "Tên thực nghiệm": "0. Raw LLM (Qwen2.5-7B, no Verifier)",
+      "Strict P": "37.04%",
+      "Strict R": "53.06%",
+      "Strict F1": "43.63%",
+      "Relaxed P": "41.02%",
+      "Relaxed R": "62.38%",
+      "Relaxed F1": "49.50%",
+      "F1 TECH": "60.06%",
+      "F1 ABILITY": "8.58%",
+      "Số lỗi ảo giác": 311,
+      "Tỷ lệ ảo giác (%)": "6.42%",
+      "Số lỗi vi phạm": 114,
+      "Tỷ lệ vi phạm (%)": "2.35%"
+    },
+    {
+      "Tên thực nghiệm": "1. + L1 Evidence Grounding",
+      "Strict P": "40.12%",
+      "Strict R": "54.75%",
+      "Strict F1": "46.31%",
+      "Relaxed P": "43.34%",
+      "Relaxed R": "63.07%",
+      "Relaxed F1": "51.37%",
+      "F1 TECH": "61.47%",
+      "F1 ABILITY": "9.64%",
+      "Số lỗi ảo giác": 0,
+      "Tỷ lệ ảo giác (%)": "0.00%",
+      "Số lỗi vi phạm": 114,
+      "Tỷ lệ vi phạm (%)": "2.46%"
+    },
+    {
+      "Tên thực nghiệm": "2. + L1-L2 (+ Boundary Trim)",
+      "Strict P": "40.18%",
+      "Strict R": "54.75%",
+      "Strict F1": "46.35%",
+      "Relaxed P": "43.39%",
+      "Relaxed R": "63.07%",
+      "Relaxed F1": "51.41%",
+      "F1 TECH": "61.47%",
+      "F1 ABILITY": "9.66%",
+      "Số lỗi ảo giác": 0,
+      "Tỷ lệ ảo giác (%)": "0.00%",
+      "Số lỗi vi phạm": 114,
+      "Tỷ lệ vi phạm (%)": "2.46%"
+    },
+    {
+      "Tên thực nghiệm": "3. + L1-L3 (+ Type Guard)",
+      "Strict P": "40.21%",
+      "Strict R": "54.75%",
+      "Strict F1": "46.37%",
+      "Relaxed P": "43.42%",
+      "Relaxed R": "63.07%",
+      "Relaxed F1": "51.43%",
+      "F1 TECH": "61.47%",
+      "F1 ABILITY": "9.66%",
+      "Số lỗi ảo giác": 0,
+      "Tỷ lệ ảo giác (%)": "0.00%",
+      "Số lỗi vi phạm": 114,
+      "Tỷ lệ vi phạm (%)": "2.46%"
+    },
+    {
+      "Tên thực nghiệm": "4. + L1-L4 (+ Negative Rules)",
+      "Strict P": "40.70%",
+      "Strict R": "54.50%",
+      "Strict F1": "46.60%",
+      "Relaxed P": "43.95%",
+      "Relaxed R": "62.79%",
+      "Relaxed F1": "51.71%",
+      "F1 TECH": "61.43%",
+      "F1 ABILITY": "9.88%",
+      "Số lỗi ảo giác": 0,
+      "Tỷ lệ ảo giác (%)": "0.00%",
+      "Số lỗi vi phạm": 38,
+      "Tỷ lệ vi phạm (%)": "0.83%"
+    },
+    {
+      "Tên thực nghiệm": "5. Verifier 5 Layers (+ Dedup, GEM v1)",
+      "Strict P": "40.70%",
+      "Strict R": "54.50%",
+      "Strict F1": "46.60%",
+      "Relaxed P": "46.84%",
+      "Relaxed R": "62.72%",
+      "Relaxed F1": "53.63%",
+      "F1 TECH": "61.43%",
+      "F1 ABILITY": "9.88%",
+      "Số lỗi ảo giác": 0,
+      "Tỷ lệ ảo giác (%)": "0.00%",
+      "Số lỗi vi phạm": 38,
+      "Tỷ lệ vi phạm (%)": "0.89%"
+    },
+    {
+      "Tên thực nghiệm": "6. Verifier 6 Layers (+ Context/Negation, GEM v2)",
+      "Strict P": "40.99%",
+      "Strict R": "54.41%",
+      "Strict F1": "46.76%",
+      "Relaxed P": "47.19%",
+      "Relaxed R": "62.63%",
+      "Relaxed F1": "53.82%",
+      "F1 TECH": "61.49%",
+      "F1 ABILITY": "9.75%",
+      "Số lỗi ảo giác": 0,
+      "Tỷ lệ ảo giác (%)": "0.00%",
+      "Số lỗi vi phạm": 0,
+      "Tỷ lệ vi phạm (%)": "0.00%"
+    }
+  ],
+  "v6_rejection_breakdown": {
+    "VIOLATE_NEGATIVE_RULES": 76,
+    "HALLUCINATION_EVIDENCE_NOT_FOUND": 311,
+    "DUPLICATE_SKILL_REMOVED": 285,
+    "CONTEXT_OVERLONG_SENTENCE_SPAN": 24,
+    "CONTEXT_NON_SKILL_BENEFIT_OR_DEMOGRAPHIC": 8,
+    "BOUNDARY_TOO_SHORT": 6,
+    "INVALID_TAXONOMY_TYPE": 3,
+    "CONTEXT_BENEFITS_OR_APPLY_SECTION": 6,
+    "TRIMMED_FILLER_WORDS": 1
+  },
+  "adversarial_stress_test": {
+    "total_cases": 10,
+    "v5_accuracy": 0.2,
+    "v6_accuracy": 1.0,
+    "details": [
+      {
+        "case": "VN Negation - Không yêu cầu Kubernetes",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_NEGATED_SKILL"
+        ]
+      },
+      {
+        "case": "VN Negation - Chưa cần kinh nghiệm Rust",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_NEGATED_SKILL"
+        ]
+      },
+      {
+        "case": "VN Post-Negation - Kafka là không bắt buộc",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_NEGATED_SKILL"
+        ]
+      },
+      {
+        "case": "EN Negation - No prior experience in Scala",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_NEGATED_SKILL"
+        ]
+      },
+      {
+        "case": "EN Negation - Not required to know GraphQL",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_NEGATED_SKILL"
+        ]
+      },
+      {
+        "case": "Benefits Section - Annual leaves / probation",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_NON_SKILL_BENEFIT_OR_DEMOGRAPHIC"
+        ]
+      },
+      {
+        "case": "Apply Section - Submit CV via Facebook",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_BENEFITS_OR_APPLY_SECTION"
+        ]
+      },
+      {
+        "case": "Demographic / Years of Experience",
+        "expected_valid": false,
+        "v5_valid": true,
+        "v6_valid": false,
+        "v6_issue": [
+          "CONTEXT_NON_SKILL_BENEFIT_OR_DEMOGRAPHIC"
+        ]
+      },
+      {
+        "case": "Positive Control 1 - Required Python (Must KEEP)",
+        "expected_valid": true,
+        "v5_valid": true,
+        "v6_valid": true,
+        "v6_issue": []
+      },
+      {
+        "case": "Positive Control 2 - Skill mentioned both in Requirements AND Benefits (Must KEEP)",
+        "expected_valid": true,
+        "v5_valid": true,
+        "v6_valid": true,
+        "v6_issue": []
+      }
+    ]
+  }
+}
