@@ -1,421 +1,829 @@
 {
-  "controlled_benchmark": {
-    "ood_merge_accuracy_static": 0.0,
-    "ood_merge_accuracy_hybrid": 1.0,
-    "distinct_safety_cosine_only": 1.0,
-    "distinct_safety_hybrid": 1.0,
-    "overall_accuracy_static": 0.5,
-    "overall_accuracy_hybrid": 1.0,
-    "merge_details": [
-      {
-        "raw": "Postgres Database",
-        "expected": "PostgreSQL",
-        "static": "Postgres Database",
-        "hybrid": "PostgreSQL",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8365,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "MS SQL Server DB",
-        "expected": "Microsoft SQL Server",
-        "static": "Ms Sql Server Db",
-        "hybrid": "Microsoft SQL Server",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8852,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "RESTful Web APIs",
-        "expected": "REST API",
-        "static": "Restful Web Apis",
-        "hybrid": "REST API",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8161,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "Docker Containerization",
-        "expected": "Docker",
-        "static": "Docker Containerization",
-        "hybrid": "Docker",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.7695,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "K8s Orchestration",
-        "expected": "Kubernetes",
-        "static": "K8S Orchestration",
-        "hybrid": "Kubernetes",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.7545,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "Apache Kafka Streaming",
-        "expected": "Apache Kafka",
-        "static": "Apache Kafka Streaming",
-        "hybrid": "Apache Kafka",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8175,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "MongoDB NoSQL Database",
-        "expected": "MongoDB",
-        "static": "Mongodb Nosql Database",
-        "hybrid": "MongoDB",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8294,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "Redis Caching",
-        "expected": "Redis",
-        "static": "Redis Caching",
-        "hybrid": "Redis",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8692,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "Elasticsearch Engine",
-        "expected": "Elasticsearch",
-        "static": "Elasticsearch Engine",
-        "hybrid": "Elasticsearch",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8307,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "Amazon Web Services Cloud",
-        "expected": "AWS",
-        "static": "Amazon Web Services Cloud",
-        "hybrid": "AWS",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8272,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "Google Cloud Platform GCP",
-        "expected": "Google Cloud Platform",
-        "static": "Google Cloud Platform Gcp",
-        "hybrid": "Google Cloud Platform",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8431,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "Git Version Control",
-        "expected": "Git",
-        "static": "Git Version Control",
-        "hybrid": "Git",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.7928,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "ReactJS Frontend",
-        "expected": "React",
-        "static": "Reactjs Frontend",
-        "hybrid": "React",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8275,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "NodeJS Backend",
-        "expected": "Node.js",
-        "static": "Nodejs Backend",
-        "hybrid": "Node.js",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.831,
-        "hybrid_ok": true
-      },
-      {
-        "raw": "FastAPI Framework",
-        "expected": "FastAPI",
-        "static": "Fastapi Framework",
-        "hybrid": "FastAPI",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8887,
-        "hybrid_ok": true
-      }
-    ],
-    "distinct_details": [
-      {
-        "raw": "LangGraph",
-        "hybrid": "LangGraph",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7259,
-        "top_cand": "GraphQL",
-        "safe": true
-      },
-      {
-        "raw": "DuckDB",
-        "hybrid": "DuckDB",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7224,
-        "top_cand": "MongoDB",
-        "safe": true
-      },
-      {
-        "raw": "vLLM",
-        "hybrid": "vLLM",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7484,
-        "top_cand": "Kotlin",
-        "safe": true
-      },
-      {
-        "raw": "Bun",
-        "hybrid": "BUN",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7325,
-        "top_cand": "Rust",
-        "safe": true
-      },
-      {
-        "raw": "ClickHouse",
-        "hybrid": "ClickHouse",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.678,
-        "top_cand": "OpenCV",
-        "safe": true
-      },
-      {
-        "raw": "dbt",
-        "hybrid": "DBT",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.776,
-        "top_cand": "Dart",
-        "safe": true
-      },
-      {
-        "raw": "Qdrant",
-        "hybrid": "Qdrant",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7322,
-        "top_cand": "Cypress",
-        "safe": true
-      },
-      {
-        "raw": "Polars",
-        "hybrid": "Polars",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7093,
-        "top_cand": "SQL",
-        "safe": true
-      },
-      {
-        "raw": "gRPC-Web",
-        "hybrid": "gRPC-Web",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.8804,
-        "top_cand": "gRPC",
-        "safe": true
-      },
-      {
-        "raw": "SvelteKit",
-        "hybrid": "SvelteKit",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7595,
-        "top_cand": "SQLite",
-        "safe": true
-      },
-      {
-        "raw": "Rust Actix",
-        "hybrid": "Rust",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8473,
-        "top_cand": "Rust",
-        "safe": true
-      },
-      {
-        "raw": "Supabase",
-        "hybrid": "Supabase",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.8017,
-        "top_cand": "Firebase",
-        "safe": true
-      },
-      {
-        "raw": "Snowflake",
-        "hybrid": "Snowflake",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7427,
-        "top_cand": "SQLite",
-        "safe": true
-      },
-      {
-        "raw": "Apache Iceberg",
-        "hybrid": "Apache Iceberg",
-        "decision": "NEW_CONCEPT",
-        "top_cos": 0.7206,
-        "top_cand": "WebSocket",
-        "safe": true
-      },
-      {
-        "raw": "Terraform CDK",
-        "hybrid": "Terraform",
-        "decision": "RAG_LLM_MERGE",
-        "top_cos": 0.8236,
-        "top_cand": "Terraform",
-        "safe": true
-      }
-    ]
-  },
-  "real_topcv_ood": {
-    "total_raw_unique_tech": 4925,
-    "static_unique_tech": 4387,
-    "top_ood_evaluated": 60,
-    "merged_count": 3,
-    "new_concept_count": 57,
-    "merged_samples": [
-      {
-        "raw": "Database",
-        "jd_cnt": 24,
-        "merged_to": "SQL",
-        "cos": 0.851,
-        "decision": "RAG_LLM_MERGE"
-      },
-      {
-        "raw": "GitHub Copilot",
-        "jd_cnt": 22,
-        "merged_to": "GitHub",
-        "cos": 0.8072,
-        "decision": "RAG_LLM_MERGE"
-      },
-      {
-        "raw": "NET",
-        "jd_cnt": 21,
-        "merged_to": ".NET",
-        "cos": 0.7729,
-        "decision": "RAG_LLM_MERGE"
-      }
-    ],
-    "new_concept_samples": [
-      {
-        "raw": "Photoshop",
-        "jd_cnt": 141,
-        "canonical": "Photoshop",
-        "cos": 0.7378
-      },
-      {
-        "raw": "Illustrator",
-        "jd_cnt": 105,
-        "canonical": "Illustrator",
-        "cos": 0.7528
-      },
-      {
-        "raw": "Figma",
-        "jd_cnt": 100,
-        "canonical": "Figma",
-        "cos": 0.6973
-      },
-      {
-        "raw": "Jira",
-        "jd_cnt": 76,
-        "canonical": "JIRA",
-        "cos": 0.7575
-      },
-      {
-        "raw": "Scrum",
-        "jd_cnt": 68,
-        "canonical": "Scrum",
-        "cos": 0.7761
-      },
-      {
-        "raw": "API",
-        "jd_cnt": 65,
-        "canonical": "API",
-        "cos": 0.8311
-      },
-      {
-        "raw": "Excel",
-        "jd_cnt": 54,
-        "canonical": "Excel",
-        "cos": 0.8253
-      },
-      {
-        "raw": "Adobe Photoshop",
-        "jd_cnt": 50,
-        "canonical": "Adobe Photoshop",
-        "cos": 0.7322
-      },
-      {
-        "raw": "ERP",
-        "jd_cnt": 47,
-        "canonical": "ERP",
-        "cos": 0.7981
-      },
-      {
-        "raw": "Grafana",
-        "jd_cnt": 46,
-        "canonical": "Grafana",
-        "cos": 0.7021
-      },
-      {
-        "raw": "Prometheus",
-        "jd_cnt": 45,
-        "canonical": "Prometheus",
-        "cos": 0.6951
-      },
-      {
-        "raw": "Claude",
-        "jd_cnt": 41,
-        "canonical": "Claude",
-        "cos": 0.7029
-      },
-      {
-        "raw": "Cloud",
-        "jd_cnt": 40,
-        "canonical": "Cloud",
-        "cos": 0.8215
-      },
-      {
-        "raw": "Firewall",
-        "jd_cnt": 38,
-        "canonical": "Firewall",
-        "cos": 0.7949
-      },
-      {
-        "raw": "Agile",
-        "jd_cnt": 38,
-        "canonical": "Agile",
-        "cos": 0.776
-      },
-      {
-        "raw": "After Effects",
-        "jd_cnt": 36,
-        "canonical": "After Effects",
-        "cos": 0.7371
-      },
-      {
-        "raw": "ChatGPT",
-        "jd_cnt": 36,
-        "canonical": "ChatGPT",
-        "cos": 0.7427
-      },
-      {
-        "raw": "CRM",
-        "jd_cnt": 36,
-        "canonical": "CRM",
-        "cos": 0.7861
-      },
-      {
-        "raw": "DNS",
-        "jd_cnt": 35,
-        "canonical": "DNS",
-        "cos": 0.7631
-      },
-      {
-        "raw": "OOP",
-        "jd_cnt": 35,
-        "canonical": "OOP",
-        "cos": 0.7486
-      }
-    ]
-  }
+  "total_cases": 100,
+  "ood_merge_cases": 50,
+  "distinct_cases": 50,
+  "comparison_summary": [
+    {
+      "method": "1. Static 3-Tier Normalizer (GEM v1)",
+      "ood_merge_acc_pct": 2.0,
+      "distinct_safety_pct": 100.0,
+      "overall_acc_pct": 51.0
+    },
+    {
+      "method": "2. Naive Cosine-Only (>= 0.78, no LLM)",
+      "ood_merge_acc_pct": 80.0,
+      "distinct_safety_pct": 88.0,
+      "overall_acc_pct": 84.0
+    },
+    {
+      "method": "3. GEM Tier-4 RAG + Qwen2.5-7B Disambiguator",
+      "ood_merge_acc_pct": 98.0,
+      "distinct_safety_pct": 94.0,
+      "overall_acc_pct": 96.0
+    }
+  ],
+  "merge_details": [
+    {
+      "raw": "Postgres Database",
+      "expected": "PostgreSQL",
+      "hybrid": "PostgreSQL",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8365,
+      "ok": true
+    },
+    {
+      "raw": "PostgreSQL RDBMS",
+      "expected": "PostgreSQL",
+      "hybrid": "PostgreSQL",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8274,
+      "ok": true
+    },
+    {
+      "raw": "MS SQL Server DB",
+      "expected": "Microsoft SQL Server",
+      "hybrid": "Microsoft SQL Server",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8852,
+      "ok": true
+    },
+    {
+      "raw": "MSSQL Database",
+      "expected": "Microsoft SQL Server",
+      "hybrid": "Microsoft SQL Server",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8531,
+      "ok": true
+    },
+    {
+      "raw": "MySQL RDBMS",
+      "expected": "MySQL",
+      "hybrid": "MySQL",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8899,
+      "ok": true
+    },
+    {
+      "raw": "Oracle DB",
+      "expected": "Oracle Database",
+      "hybrid": "Oracle Database",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8502,
+      "ok": true
+    },
+    {
+      "raw": "MongoDB NoSQL Database",
+      "expected": "MongoDB",
+      "hybrid": "MongoDB",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8294,
+      "ok": true
+    },
+    {
+      "raw": "Redis Caching",
+      "expected": "Redis",
+      "hybrid": "Redis",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8692,
+      "ok": true
+    },
+    {
+      "raw": "Redis In-Memory Store",
+      "expected": "Redis",
+      "hybrid": "Redis",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8516,
+      "ok": true
+    },
+    {
+      "raw": "Elasticsearch Engine",
+      "expected": "Elasticsearch",
+      "hybrid": "Elasticsearch",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8307,
+      "ok": true
+    },
+    {
+      "raw": "RESTful Web APIs",
+      "expected": "REST API",
+      "hybrid": "REST API",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8161,
+      "ok": true
+    },
+    {
+      "raw": "REST API Services",
+      "expected": "REST API",
+      "hybrid": "REST API",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8061,
+      "ok": true
+    },
+    {
+      "raw": "GraphQL API Layer",
+      "expected": "GraphQL",
+      "hybrid": "GraphQL",
+      "decision": "RAG_AUTO_MERGE",
+      "cos": 0.9145,
+      "ok": true
+    },
+    {
+      "raw": "gRPC Protocol",
+      "expected": "gRPC",
+      "hybrid": "gRPC",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8754,
+      "ok": true
+    },
+    {
+      "raw": "Docker Containerization",
+      "expected": "Docker",
+      "hybrid": "Docker",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7695,
+      "ok": true
+    },
+    {
+      "raw": "Docker Containers",
+      "expected": "Docker",
+      "hybrid": "Docker",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.778,
+      "ok": true
+    },
+    {
+      "raw": "K8s Orchestration",
+      "expected": "Kubernetes",
+      "hybrid": "Kubernetes",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7545,
+      "ok": true
+    },
+    {
+      "raw": "Kubernetes Cluster",
+      "expected": "Kubernetes",
+      "hybrid": "Kubernetes",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7793,
+      "ok": true
+    },
+    {
+      "raw": "Apache Kafka Streaming",
+      "expected": "Apache Kafka",
+      "hybrid": "Apache Kafka",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8175,
+      "ok": true
+    },
+    {
+      "raw": "Kafka Message Broker",
+      "expected": "Apache Kafka",
+      "hybrid": "Apache Kafka",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7811,
+      "ok": true
+    },
+    {
+      "raw": "RabbitMQ Messaging",
+      "expected": "RabbitMQ",
+      "hybrid": "RabbitMQ",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8872,
+      "ok": true
+    },
+    {
+      "raw": "Amazon Web Services Cloud",
+      "expected": "AWS",
+      "hybrid": "AWS",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8272,
+      "ok": true
+    },
+    {
+      "raw": "AWS Cloud Infrastructure",
+      "expected": "AWS",
+      "hybrid": "AWS",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7877,
+      "ok": true
+    },
+    {
+      "raw": "Google Cloud Platform GCP",
+      "expected": "Google Cloud Platform",
+      "hybrid": "Google Cloud Platform",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8431,
+      "ok": true
+    },
+    {
+      "raw": "Azure Cloud Platform",
+      "expected": "Microsoft Azure",
+      "hybrid": "Microsoft Azure",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8374,
+      "ok": true
+    },
+    {
+      "raw": "Git Version Control",
+      "expected": "Git",
+      "hybrid": "Git",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7928,
+      "ok": true
+    },
+    {
+      "raw": "GitHub Repositories",
+      "expected": "GitHub",
+      "hybrid": "GitHub",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8552,
+      "ok": true
+    },
+    {
+      "raw": "GitLab DevOps",
+      "expected": "GitLab",
+      "hybrid": "GitLab",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.9069,
+      "ok": true
+    },
+    {
+      "raw": "CI/CD Automation",
+      "expected": "CI/CD",
+      "hybrid": "CI/CD",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7943,
+      "ok": true
+    },
+    {
+      "raw": "Linux Operating System",
+      "expected": "Linux",
+      "hybrid": "Linux",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7694,
+      "ok": true
+    },
+    {
+      "raw": "Nginx Web Server",
+      "expected": "Nginx",
+      "hybrid": "Nginx",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8381,
+      "ok": true
+    },
+    {
+      "raw": "Terraform IaC",
+      "expected": "Terraform",
+      "hybrid": "Terraform",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8413,
+      "ok": true
+    },
+    {
+      "raw": "ReactJS Frontend",
+      "expected": "React",
+      "hybrid": "React",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8275,
+      "ok": true
+    },
+    {
+      "raw": "React UI Library",
+      "expected": "React",
+      "hybrid": "React UI Library",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7556,
+      "ok": false
+    },
+    {
+      "raw": "NextJS Framework",
+      "expected": "Next.js",
+      "hybrid": "Next.js",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8788,
+      "ok": true
+    },
+    {
+      "raw": "VueJS Frontend",
+      "expected": "Vue.js",
+      "hybrid": "Vue.js",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8246,
+      "ok": true
+    },
+    {
+      "raw": "Angular Web Framework",
+      "expected": "Angular",
+      "hybrid": "Angular",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8377,
+      "ok": true
+    },
+    {
+      "raw": "Tailwind CSS Framework",
+      "expected": "TailwindCSS",
+      "hybrid": "TailwindCSS",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8507,
+      "ok": true
+    },
+    {
+      "raw": "NodeJS Backend",
+      "expected": "Node.js",
+      "hybrid": "Node.js",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.831,
+      "ok": true
+    },
+    {
+      "raw": "ExpressJS Server",
+      "expected": "Express.js",
+      "hybrid": "Express.js",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.7612,
+      "ok": true
+    },
+    {
+      "raw": "NestJS Backend",
+      "expected": "NestJS",
+      "hybrid": "NestJS",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8887,
+      "ok": true
+    },
+    {
+      "raw": "FastAPI Framework",
+      "expected": "FastAPI",
+      "hybrid": "FastAPI",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8887,
+      "ok": true
+    },
+    {
+      "raw": "Django Web Framework",
+      "expected": "Django",
+      "hybrid": "Django",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8863,
+      "ok": true
+    },
+    {
+      "raw": "Flask Microframework",
+      "expected": "Flask",
+      "hybrid": "Flask",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8702,
+      "ok": true
+    },
+    {
+      "raw": "Spring Boot Framework",
+      "expected": "Spring Boot",
+      "hybrid": "Spring Boot",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8224,
+      "ok": true
+    },
+    {
+      "raw": "Laravel PHP Framework",
+      "expected": "Laravel",
+      "hybrid": "Laravel",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8977,
+      "ok": true
+    },
+    {
+      "raw": "Golang Programming",
+      "expected": "Go",
+      "hybrid": "Go",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8705,
+      "ok": true
+    },
+    {
+      "raw": "TypeScript Language",
+      "expected": "TypeScript",
+      "hybrid": "TypeScript",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8633,
+      "ok": true
+    },
+    {
+      "raw": "PyTorch Deep Learning",
+      "expected": "PyTorch",
+      "hybrid": "PyTorch",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.9079,
+      "ok": true
+    },
+    {
+      "raw": "TensorFlow Framework",
+      "expected": "TensorFlow",
+      "hybrid": "TensorFlow",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8576,
+      "ok": true
+    }
+  ],
+  "distinct_details": [
+    {
+      "raw": "LangGraph",
+      "hybrid": "LangGraph",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7259,
+      "top_cand": "GraphQL",
+      "safe": true
+    },
+    {
+      "raw": "DuckDB",
+      "hybrid": "DuckDB",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7224,
+      "top_cand": "MongoDB",
+      "safe": true
+    },
+    {
+      "raw": "vLLM",
+      "hybrid": "vLLM",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7484,
+      "top_cand": "Kotlin",
+      "safe": true
+    },
+    {
+      "raw": "Bun",
+      "hybrid": "BUN",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7325,
+      "top_cand": "Rust",
+      "safe": true
+    },
+    {
+      "raw": "ClickHouse",
+      "hybrid": "ClickHouse",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.678,
+      "top_cand": "OpenCV",
+      "safe": true
+    },
+    {
+      "raw": "dbt",
+      "hybrid": "DBT",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.776,
+      "top_cand": "Dart",
+      "safe": true
+    },
+    {
+      "raw": "Qdrant",
+      "hybrid": "Qdrant",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7322,
+      "top_cand": "Cypress",
+      "safe": true
+    },
+    {
+      "raw": "Polars",
+      "hybrid": "Polars",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7093,
+      "top_cand": "SQL",
+      "safe": true
+    },
+    {
+      "raw": "SvelteKit",
+      "hybrid": "SvelteKit",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7595,
+      "top_cand": "SQLite",
+      "safe": true
+    },
+    {
+      "raw": "Supabase",
+      "hybrid": "Supabase",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.8017,
+      "top_cand": "Firebase",
+      "safe": true
+    },
+    {
+      "raw": "Snowflake",
+      "hybrid": "Snowflake",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7427,
+      "top_cand": "SQLite",
+      "safe": true
+    },
+    {
+      "raw": "Apache Iceberg",
+      "hybrid": "Apache Iceberg",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7206,
+      "top_cand": "WebSocket",
+      "safe": true
+    },
+    {
+      "raw": "Milvus",
+      "hybrid": "Milvus",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7336,
+      "top_cand": "GitHub",
+      "safe": true
+    },
+    {
+      "raw": "Weaviate",
+      "hybrid": "Weaviate",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7404,
+      "top_cand": "SQLite",
+      "safe": true
+    },
+    {
+      "raw": "Ollama",
+      "hybrid": "Ollama",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7355,
+      "top_cand": "Kotlin",
+      "safe": true
+    },
+    {
+      "raw": "CrewAI",
+      "hybrid": "CrewAI",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7401,
+      "top_cand": "OpenCV",
+      "safe": true
+    },
+    {
+      "raw": "LlamaIndex",
+      "hybrid": "LlamaIndex",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7012,
+      "top_cand": "Laravel",
+      "safe": true
+    },
+    {
+      "raw": "Astro",
+      "hybrid": "Astro",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7209,
+      "top_cand": "Git",
+      "safe": true
+    },
+    {
+      "raw": "HTMX",
+      "hybrid": "HTMX",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.683,
+      "top_cand": "Kotlin",
+      "safe": true
+    },
+    {
+      "raw": "Tauri",
+      "hybrid": "Tauri",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7096,
+      "top_cand": "Ruby",
+      "safe": true
+    },
+    {
+      "raw": "Deno",
+      "hybrid": "DENO",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7556,
+      "top_cand": "Nginx",
+      "safe": true
+    },
+    {
+      "raw": "Zig",
+      "hybrid": "ZIG",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7426,
+      "top_cand": "RAG",
+      "safe": true
+    },
+    {
+      "raw": "Trino",
+      "hybrid": "Trino",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.6889,
+      "top_cand": "Django",
+      "safe": true
+    },
+    {
+      "raw": "Apache Flink",
+      "hybrid": "Apache Flink",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7291,
+      "top_cand": "Flask",
+      "safe": true
+    },
+    {
+      "raw": "Airbyte",
+      "hybrid": "Airbyte",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7501,
+      "top_cand": "Firebase",
+      "safe": true
+    },
+    {
+      "raw": "gRPC-Web",
+      "hybrid": "gRPC-Web",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.8804,
+      "top_cand": "gRPC",
+      "safe": true
+    },
+    {
+      "raw": "Rust Actix",
+      "hybrid": "Rust",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8473,
+      "top_cand": "Rust",
+      "safe": false
+    },
+    {
+      "raw": "Terraform CDK",
+      "hybrid": "Terraform",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.8236,
+      "top_cand": "Terraform",
+      "safe": false
+    },
+    {
+      "raw": "TimescaleDB",
+      "hybrid": "TimescaleDB",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.765,
+      "top_cand": "Firebase",
+      "safe": true
+    },
+    {
+      "raw": "Cassandra",
+      "hybrid": "Cassandra",
+      "decision": "RAG_LLM_MERGE",
+      "cos": 0.9083,
+      "top_cand": "Cassandra",
+      "safe": false
+    },
+    {
+      "raw": "DynamoDB",
+      "hybrid": "DynamoDB",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7837,
+      "top_cand": "MySQL",
+      "safe": true
+    },
+    {
+      "raw": "Cloudflare Workers",
+      "hybrid": "Cloudflare Workers",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7488,
+      "top_cand": "Ansible",
+      "safe": true
+    },
+    {
+      "raw": "Vercel Edge",
+      "hybrid": "Vercel Edge",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7211,
+      "top_cand": "Laravel",
+      "safe": true
+    },
+    {
+      "raw": "Istio",
+      "hybrid": "Istio",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7494,
+      "top_cand": "Jest",
+      "safe": true
+    },
+    {
+      "raw": "Helm",
+      "hybrid": "HELM",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.72,
+      "top_cand": "GitHub",
+      "safe": true
+    },
+    {
+      "raw": "ArgoCD",
+      "hybrid": "ArgoCD",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7239,
+      "top_cand": "OpenCV",
+      "safe": true
+    },
+    {
+      "raw": "Prometheus",
+      "hybrid": "Prometheus",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.6951,
+      "top_cand": "GitHub",
+      "safe": true
+    },
+    {
+      "raw": "Grafana",
+      "hybrid": "Grafana",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7021,
+      "top_cand": "Laravel",
+      "safe": true
+    },
+    {
+      "raw": "Datadog",
+      "hybrid": "Datadog",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.773,
+      "top_cand": "RAG",
+      "safe": true
+    },
+    {
+      "raw": "Sentry",
+      "hybrid": "Sentry",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7295,
+      "top_cand": "SQL",
+      "safe": true
+    },
+    {
+      "raw": "Celery",
+      "hybrid": "Celery",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7433,
+      "top_cand": "SQL",
+      "safe": true
+    },
+    {
+      "raw": "Pydantic",
+      "hybrid": "Pydantic",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7303,
+      "top_cand": "PyTorch",
+      "safe": true
+    },
+    {
+      "raw": "SQLAlchemy",
+      "hybrid": "SQLAlchemy",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.8092,
+      "top_cand": "SQLite",
+      "safe": true
+    },
+    {
+      "raw": "Prisma",
+      "hybrid": "Prisma",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7634,
+      "top_cand": "Scala",
+      "safe": true
+    },
+    {
+      "raw": "Playwright",
+      "hybrid": "Playwright",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.685,
+      "top_cand": "OpenCV",
+      "safe": true
+    },
+    {
+      "raw": "Vitest",
+      "hybrid": "Vitest",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7363,
+      "top_cand": "R",
+      "safe": true
+    },
+    {
+      "raw": "Drizzle ORM",
+      "hybrid": "Drizzle ORM",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.6935,
+      "top_cand": "Ansible",
+      "safe": true
+    },
+    {
+      "raw": "Remix",
+      "hybrid": "Remix",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7439,
+      "top_cand": "Redis",
+      "safe": true
+    },
+    {
+      "raw": "SolidJS",
+      "hybrid": "SolidJS",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.6949,
+      "top_cand": "Redis",
+      "safe": true
+    },
+    {
+      "raw": "Fastify",
+      "hybrid": "Fastify",
+      "decision": "NEW_CONCEPT",
+      "cos": 0.7316,
+      "top_cand": "FastAPI",
+      "safe": true
+    }
+  ]
 }

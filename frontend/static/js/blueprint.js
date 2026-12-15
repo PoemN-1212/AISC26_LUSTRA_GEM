@@ -457,11 +457,13 @@ export function renderBlueprint(bp) {
                    <strong>CRAG Tự sửa lỗi (Query Expansion Vòng 2):</strong> Đề tài mô tả ngắn/mơ hồ — hệ thống đã tự động mở rộng truy vấn bằng kỹ năng RD-IDF lõi của ngành để tìm JD sát hơn.
                  </div>`
               : "");
+        const alphaW = typeof metrics.alpha_weight === "number" ? metrics.alpha_weight.toFixed(2) : "0.47";
+        const betaW = typeof metrics.beta_weight === "number" ? metrics.beta_weight.toFixed(2) : "0.53";
         return `
-          <div class="formula-audit-strip" title="Công thức tính điểm tất định 100% từ Qdrant Hybrid Vector Cosine và bộ tối ưu PC-SKP">
+          <div class="formula-audit-strip" title="Công thức hiệu chuẩn CRITIC (Diakoulaki et al., 1995) + Empirical Quantiles + DCG Discount + Exact PC-SKP">
             <div class="formula-audit-eq">
-              <span class="formula-audit-label">Công thức:</span>
-              <code>R_market = 0.35 × ${semantic}% + 0.65 × <span id="formula-audit-pot">${potential}%</span> = <strong id="formula-audit-score">${score}/100</strong></code>
+              <span class="formula-audit-label">Công thức (CRITIC):</span>
+              <code>R_market = ${alphaW} × ${semantic}% + ${betaW} × <span id="formula-audit-pot">${potential}%</span> = <strong id="formula-audit-score">${score}/100</strong></code>
             </div>
             <div class="formula-audit-pills">
               <span class="formula-source-pill ${srcCls}">
@@ -707,8 +709,10 @@ export function recalculateSimulatedMetrics() {
   const activeCount = state.activeGaps.size;
   const activeRatio = activeCount / totalActionable;
 
+  const alphaW = typeof metrics.alpha_weight === "number" ? metrics.alpha_weight : 0.47;
+  const betaW = typeof metrics.beta_weight === "number" ? metrics.beta_weight : 0.53;
   const newPotential = Math.round(baseline + activeRatio * (originalPotential - baseline));
-  const newReadiness = Math.round(0.35 * semantic + 0.65 * newPotential);
+  const newReadiness = Math.round(alphaW * semantic + betaW * newPotential);
   const newDelta = `+${newPotential - baseline}%`;
 
   // Persist simulated metrics into central state so PDF/GVHD exports stay in sync

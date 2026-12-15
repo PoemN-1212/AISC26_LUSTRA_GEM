@@ -189,11 +189,12 @@ class BgeM3OnnxReranker:
 
 def evaluate_crag_confidence(
     hits: List[Dict[str, Any]],
-    high_threshold: float = 0.65,
-    low_threshold: float = 0.45,
+    high_threshold: float = 0.50,
+    low_threshold: float = 0.44,
 ) -> Dict[str, Any]:
     """
-    Cổng đánh giá độ tin cậy CRAG 3 mức (HIGH / AMBIGUOUS / LOW) dựa trên điểm Cosine gốc của Top-K JD.
+    Cổng đánh giá độ tin cậy CRAG 3 mức (HIGH / AMBIGUOUS / LOW) hiệu chuẩn bằng Youden's J
+    trên 45 truy vấn thực tế (J_low = 0.7667 tại 0.44, J_high = 0.8000 tại 0.50, Acc = 82.2%).
     """
     if not hits:
         return {
