@@ -71,7 +71,7 @@ def build_candidate_gaps(current_skills: List[str], role_profile: Dict[str, Any]
             "demand_pct": float(s.get("demand_pct", 15.0)),
             "rd_idf": float(s.get("rd_idf", 0.25)),
             "effort_hours": estimate_skill_effort_hours(cname),
-            "opt_value": round(0.6 * float(s.get("rd_idf", 0.25)) + 0.4 * (float(s.get("demand_pct", 15.0)) / 100.0), 4),
+            "opt_value": round(0.50 * float(s.get("rd_idf", 0.25)) + 0.50 * (float(s.get("demand_pct", 15.0)) / 100.0), 4),
         }
         if clow in cur_norm or any(clow in c or c in clow for c in cur_norm if len(c) >= 3):
             covered.append(item)
@@ -104,7 +104,7 @@ def select_rdidf_ratio_greedy(candidates: List[Dict[str, Any]], budget: int) -> 
 
 def run_benchmark():
     print("=" * 124)
-    print("EXPERIMENT E4 & E5: 0/1 KNAPSACK vs EXACT PC-SKP (PRECEDENCE + SUBMODULAR + PPMI) ON 60 REAL GITHUB REPOS")
+    print("EXPERIMENT E4 & E5: 0/1 KNAPSACK vs EXACT PC-SKP (CALIBRATED v4: w=0.5/0.5, l1=0.50, l2=0.04, B=6+10T) ON 100 REAL GITHUB REPOS")
     print("=" * 124)
 
     engine = create_engine(get_db_uri())
@@ -114,7 +114,7 @@ def run_benchmark():
     print(f"Loaded TopCV Empirical PPMI Matrix: {len(ppmi_map)} co-occurrence pairs.")
 
     df_projs = pd.read_sql(
-        "SELECT id, repo_name, language, combined_clean_text FROM cleaned_github_projects ORDER BY id ASC LIMIT 90;",
+        "SELECT id, repo_name, language, combined_clean_text FROM cleaned_github_projects ORDER BY id ASC LIMIT 220;",
         engine,
     )
     df_pskills = pd.read_sql(
@@ -133,7 +133,7 @@ def run_benchmark():
         if len(sk) >= 2:
             role = infer_project_role(str(r["repo_name"] or ""), str(r["combined_clean_text"] or ""), sk)
             projects.append({"id": pid, "repo_name": str(r["repo_name"]), "role": role, "skills": sk})
-        if len(projects) >= 60:
+        if len(projects) >= 100:
             break
 
     role_profiles = {role: profiler.get_role_skill_profile(role, top_k=22) for role in set(p["role"] for p in projects)}
@@ -245,9 +245,9 @@ def run_benchmark():
             f"| PC-SKP: {[x['skill'] for x in g_p]} (Obj={sum_p['pc_skp_objective']}, RedPen=-{sum_p['redundancy_penalty']}, PPMI=+{sum_p['synergy_bonus']})"
         )
 
-    # --- E5: Counterfactual Audit on PC-SKP (50 projects) ---
+    # --- E5: Counterfactual Audit on PC-SKP (100 projects) ---
     budget_mono, inject_mono, det_pass, audit_n = 0, 0, 0, 0
-    for proj in projects[:50]:
+    for proj in projects[:100]:
         rp = role_profiles[proj["role"]]
         covered, candidates = build_candidate_gaps(proj["skills"], rp)
         if not candidates:

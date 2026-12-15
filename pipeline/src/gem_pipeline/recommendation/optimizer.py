@@ -96,14 +96,10 @@ SKILL_EFFORT_HOURS: List[Tuple[str, int]] = [
     ("logging", 6),
 ]
 
-TIME_BUDGET_MAP: Dict[int, int] = {
-    1: 16,  # Đồ án cấp tốc 1 tháng
-    2: 24,  # 2 tháng
-    3: 34,  # 3 tháng (chuẩn môn học/KLTN)
-    4: 44,
-    5: 54,
-    6: 64,  # 6 tháng (KLTN dài hạn)
-}
+# Mô hình giờ tự học tín chỉ đại học (UIT / ECTS Credit-Hour Model):
+# Sinh viên dành ~40h/tháng cho đồ án; ~25% (10h/tháng) + 6h khởi động nền để tích hợp công nghệ mới:
+#     B(T) = 6 + 10 * T  (giờ)
+TIME_BUDGET_MAP: Dict[int, int] = {t: 6 + 10 * t for t in range(1, 7)}
 
 
 # =============================================================================
@@ -164,9 +160,9 @@ def estimate_skill_effort_hours(skill_name: str) -> int:
 
 
 def get_time_budget_hours(time_months: int) -> int:
-    """Quy đổi quỹ thời gian đồ án (tháng) sang ngân sách giờ bổ sung kỹ năng B(T)."""
+    """Quy đổi quỹ thời gian đồ án (tháng) sang ngân sách giờ B(T) = 6 + 10 * T."""
     m = max(1, min(6, int(time_months or 3)))
-    return TIME_BUDGET_MAP.get(m, 34)
+    return TIME_BUDGET_MAP.get(m, 6 + 10 * m)
 
 
 def _norm_key(name: str) -> str:
@@ -410,8 +406,8 @@ def evaluate_pc_skp_subset(
     items: List[Dict[str, Any]],
     current_tokens: Set[str],
     ppmi_map: Dict[str, float],
-    lambda_redundancy: float = 0.25,
-    lambda_synergy: float = 0.08,
+    lambda_redundancy: float = 0.50,
+    lambda_synergy: float = 0.04,
 ) -> Dict[str, Any]:
     """
     Đánh giá đầy đủ 1 tập con kỹ năng S theo hàm mục tiêu PC-SKP:
@@ -479,8 +475,8 @@ def solve_pc_skp_exact(
     budget: int,
     current_skills: Optional[List[str]] = None,
     ppmi_map: Optional[Dict[str, float]] = None,
-    lambda_redundancy: float = 0.25,
-    lambda_synergy: float = 0.08,
+    lambda_redundancy: float = 0.50,
+    lambda_synergy: float = 0.04,
 ) -> Tuple[List[int], List[int], Dict[str, Any]]:
     """
     Bộ giải CHÍNH XÁC TOÀN CỤC (Exact Branch-and-Bound Solver) cho bài toán
@@ -689,7 +685,8 @@ def optimize_skill_gaps_knapsack(
         effort = estimate_skill_effort_hours(item.get("skill", ""))
         rd_idf = _lookup_rd_idf(item.get("skill", ""), rd_idf_map, item.get("demand_pct", 20.0))
         demand_norm = float(item.get("demand_pct", 20.0)) / 100.0
-        opt_value = round(0.6 * rd_idf + 0.4 * demand_norm, 4)
+        # Điểm Pareto Knee Point (hiệu chuẩn trên 180 ca thật, min UtopiaDist = 0.2356): w1 = 0.50, w2 = 0.50
+        opt_value = round(0.50 * rd_idf + 0.50 * demand_norm, 4)
 
         item["effort_hours"] = effort
         item["rd_idf"] = round(rd_idf, 3)

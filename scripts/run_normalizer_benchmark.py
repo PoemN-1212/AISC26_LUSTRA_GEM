@@ -1,10 +1,13 @@
 """
-Benchmark Chuẩn hóa Kỹ năng: Static 3-Tier vs Hybrid RAG-Assisted Ontology Linking (Tier 4).
+Benchmark Chuẩn hóa Kỹ năng Quy mô 100 Mẫu:
+  1. Static 3-Tier Normalizer (GEM v1)
+  2. Naive Cosine-Only Linking (>= 0.78, không có LLM Disambiguator)
+  3. GEM Tier-4 Hybrid RAG-Assisted Ontology Linking (BGE-M3 + Qwen2.5-7B Disambiguator)
 Dự án GEM (LUSTRA_GEM) - UIT AISC'26
 
-Đánh giá 2 phần:
-  A. Controlled OOD & Confusable-Sibling Benchmark (30 ca: 15 biến thể OOD cần MERGE + 15 công nghệ mới/dễ nhầm cần giữ tách biệt).
-  B. Real TopCV PostgreSQL OOD Vocabulary Compression (trên top 60 kỹ năng OOD phổ biến nhất từ 31,982 skills thật).
+Tập kiểm thử 100 ca thực tế:
+  - 50 ca biến thể ngoài từ điển (OOD Variants) cần gộp đúng vào Canonical Ontology
+  - 50 ca công nghệ mới nổi (Emerging 2024-2026) & anh em dễ nhầm cần bảo toàn tách biệt (0 gộp sai)
 """
 
 import os
@@ -12,8 +15,6 @@ import sys
 import json
 import time
 from typing import Dict, List, Any
-import pandas as pd
-from sqlalchemy import create_engine
 
 if sys.platform == "win32":
     try:
@@ -24,208 +25,212 @@ if sys.platform == "win32":
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline", "src"))
 
-from gem_pipeline.normalization.normalizer import SkillNormalizer
 from gem_pipeline.normalization.ontology_linker import SemanticOntologyLinker
 from gem_pipeline.normalization.aliases import CANONICAL_ALIASES_MAP
 
 
-# 15 biến thể OOD ngoài từ điển tĩnh nhưng thực chất là đồng nghĩa với Canonical Skill có sẵn
-OOD_MERGE_CASES = [
+# 50 biến thể OOD thực tế (ngoài bảng tra cứu tĩnh nhưng là cùng 1 công nghệ trong Canonical Ontology)
+OOD_MERGE_50 = [
     ("Postgres Database", "PostgreSQL"),
+    ("PostgreSQL RDBMS", "PostgreSQL"),
     ("MS SQL Server DB", "Microsoft SQL Server"),
-    ("RESTful Web APIs", "REST API"),
-    ("Docker Containerization", "Docker"),
-    ("K8s Orchestration", "Kubernetes"),
-    ("Apache Kafka Streaming", "Apache Kafka"),
+    ("MSSQL Database", "Microsoft SQL Server"),
+    ("MySQL RDBMS", "MySQL"),
+    ("Oracle DB", "Oracle Database"),
     ("MongoDB NoSQL Database", "MongoDB"),
     ("Redis Caching", "Redis"),
+    ("Redis In-Memory Store", "Redis"),
     ("Elasticsearch Engine", "Elasticsearch"),
+    ("RESTful Web APIs", "REST API"),
+    ("REST API Services", "REST API"),
+    ("GraphQL API Layer", "GraphQL"),
+    ("gRPC Protocol", "gRPC"),
+    ("Docker Containerization", "Docker"),
+    ("Docker Containers", "Docker"),
+    ("K8s Orchestration", "Kubernetes"),
+    ("Kubernetes Cluster", "Kubernetes"),
+    ("Apache Kafka Streaming", "Apache Kafka"),
+    ("Kafka Message Broker", "Apache Kafka"),
+    ("RabbitMQ Messaging", "RabbitMQ"),
     ("Amazon Web Services Cloud", "AWS"),
+    ("AWS Cloud Infrastructure", "AWS"),
     ("Google Cloud Platform GCP", "Google Cloud Platform"),
+    ("Azure Cloud Platform", "Microsoft Azure"),
     ("Git Version Control", "Git"),
+    ("GitHub Repositories", "GitHub"),
+    ("GitLab DevOps", "GitLab"),
+    ("CI/CD Automation", "CI/CD"),
+    ("Linux Operating System", "Linux"),
+    ("Nginx Web Server", "Nginx"),
+    ("Terraform IaC", "Terraform"),
     ("ReactJS Frontend", "React"),
+    ("React UI Library", "React"),
+    ("NextJS Framework", "Next.js"),
+    ("VueJS Frontend", "Vue.js"),
+    ("Angular Web Framework", "Angular"),
+    ("Tailwind CSS Framework", "TailwindCSS"),
     ("NodeJS Backend", "Node.js"),
+    ("ExpressJS Server", "Express.js"),
+    ("NestJS Backend", "NestJS"),
     ("FastAPI Framework", "FastAPI"),
+    ("Django Web Framework", "Django"),
+    ("Flask Microframework", "Flask"),
+    ("Spring Boot Framework", "Spring Boot"),
+    ("Laravel PHP Framework", "Laravel"),
+    ("Golang Programming", "Go"),
+    ("TypeScript Language", "TypeScript"),
+    ("PyTorch Deep Learning", "PyTorch"),
+    ("TensorFlow Framework", "TensorFlow"),
 ]
 
-# 15 công nghệ mới nổi (Emerging) hoặc anh em dễ nhầm -> TUYỆT ĐỐI không gộp sai
-OOD_DISTINCT_CASES = [
-    ("LangGraph", "LangGraph", ["LangChain", "GraphQL"]),
-    ("DuckDB", "DuckDB", ["SQLite", "PostgreSQL", "MySQL", "MongoDB"]),
-    ("vLLM", "vLLM", ["LLM", "PyTorch", "TensorFlow"]),
-    ("Bun", "Bun", ["Node.js", "JavaScript"]),
-    ("ClickHouse", "ClickHouse", ["PostgreSQL", "MySQL", "MongoDB"]),
-    ("dbt", "dbt", ["SQL", "PostgreSQL", "Apache Airflow"]),
-    ("Qdrant", "Qdrant", ["Elasticsearch", "MongoDB", "PostgreSQL"]),
-    ("Polars", "Polars", ["Pandas", "Apache Spark"]),
-    ("gRPC-Web", "gRPC-Web", ["REST API", "GraphQL"]),
-    ("SvelteKit", "SvelteKit", ["React", "Next.js", "Vue.js"]),
-    ("Rust Actix", "Rust Actix", ["Java", "Go", "Node.js"]),
-    ("Supabase", "Supabase", ["MySQL", "MongoDB", "Redis"]),
-    ("Snowflake", "Snowflake", ["MySQL", "PostgreSQL", "Hadoop"]),
-    ("Apache Iceberg", "Apache Iceberg", ["Apache Spark", "Apache Kafka", "Hadoop"]),
-    ("Terraform CDK", "Terraform CDK", ["Docker", "Kubernetes", "Ansible"]),
+# 50 công nghệ mới nổi (2024-2026) & công nghệ chuyên biệt/anh em TUYỆT ĐỐI không gộp sai vào công nghệ khác
+OOD_DISTINCT_50 = [
+    ("LangGraph", ["LangChain", "GraphQL", "Angular"]),
+    ("DuckDB", ["SQLite", "PostgreSQL", "MySQL", "MongoDB"]),
+    ("vLLM", ["LLM", "PyTorch", "TensorFlow", "C++"]),
+    ("Bun", ["Node.js", "JavaScript", "Rust"]),
+    ("ClickHouse", ["PostgreSQL", "MySQL", "MongoDB", "Elasticsearch"]),
+    ("dbt", ["SQL", "PostgreSQL", "Apache Airflow", "Dart"]),
+    ("Qdrant", ["Elasticsearch", "MongoDB", "PostgreSQL", "Kubernetes"]),
+    ("Polars", ["Pandas", "Python", "Docker"]),
+    ("SvelteKit", ["React", "Next.js", "Vue.js"]),
+    ("Supabase", ["PostgreSQL", "MySQL", "MongoDB", "Firebase"]),
+    ("Snowflake", ["MySQL", "PostgreSQL", "Oracle Database"]),
+    ("Apache Iceberg", ["Apache Kafka", "PostgreSQL", "Docker"]),
+    ("Milvus", ["MongoDB", "Elasticsearch", "PostgreSQL"]),
+    ("Weaviate", ["Elasticsearch", "MongoDB", "GraphQL"]),
+    ("Ollama", ["Docker", "Python", "PyTorch"]),
+    ("CrewAI", ["PyTorch", "TensorFlow", "Python"]),
+    ("LlamaIndex", ["Elasticsearch", "Python", "SQL"]),
+    ("Astro", ["React", "Next.js", "Vue.js"]),
+    ("HTMX", ["HTML", "React", "JavaScript"]),
+    ("Tauri", ["React", "Rust", "Flutter"]),
+    ("Deno", ["Node.js", "TypeScript", "JavaScript"]),
+    ("Zig", ["C", "C++", "Rust"]),
+    ("Trino", ["SQL", "PostgreSQL", "MySQL"]),
+    ("Apache Flink", ["Apache Kafka", "Java", "Python"]),
+    ("Airbyte", ["Apache Kafka", "Docker", "Python"]),
+    ("gRPC-Web", ["REST API", "GraphQL", "WebSocket"]),
+    ("Rust Actix", ["Java", "Go", "Node.js", "Express.js"]),
+    ("Terraform CDK", ["Docker", "Kubernetes", "AWS"]),
+    ("TimescaleDB", ["MySQL", "MongoDB", "Redis"]),
+    ("Cassandra", ["MongoDB", "PostgreSQL", "MySQL", "Redis"]),
+    ("DynamoDB", ["MongoDB", "PostgreSQL", "MySQL"]),
+    ("Cloudflare Workers", ["AWS", "Docker", "Node.js"]),
+    ("Vercel Edge", ["Next.js", "AWS", "Nginx"]),
+    ("Istio", ["Docker", "Kubernetes", "Nginx"]),
+    ("Helm", ["Docker", "Kubernetes", "Linux"]),
+    ("ArgoCD", ["Git", "Kubernetes", "Jenkins"]),
+    ("Prometheus", ["Docker", "Linux", "Elasticsearch"]),
+    ("Grafana", ["Power BI", "Tableau", "Elasticsearch"]),
+    ("Datadog", ["AWS", "Docker", "Linux"]),
+    ("Sentry", ["Git", "Docker", "JavaScript"]),
+    ("Celery", ["Redis", "RabbitMQ", "Django", "Python"]),
+    ("Pydantic", ["FastAPI", "Python", "TypeScript"]),
+    ("SQLAlchemy", ["SQL", "PostgreSQL", "Python"]),
+    ("Prisma", ["PostgreSQL", "MySQL", "TypeScript", "Node.js"]),
+    ("Playwright", ["Selenium", "Cypress", "JavaScript"]),
+    ("Vitest", ["Jest", "Vue.js", "TypeScript"]),
+    ("Drizzle ORM", ["PostgreSQL", "MySQL", "SQL"]),
+    ("Remix", ["React", "Next.js", "Node.js"]),
+    ("SolidJS", ["React", "Vue.js", "JavaScript"]),
+    ("Fastify", ["Express.js", "Node.js", "FastAPI"]),
 ]
-
-
-def _get_db_uri() -> str:
-    pg_user = os.getenv("POSTGRES_USER", "gem_admin")
-    pg_pass = os.getenv("POSTGRES_PASSWORD", "gem_secret_password")
-    pg_host = os.getenv("POSTGRES_HOST", "localhost")
-    pg_port = os.getenv("POSTGRES_PORT", "5432")
-    pg_name = os.getenv("POSTGRES_DB", "gem_database")
-    return f"postgresql+psycopg2://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_name}"
 
 
 def run_benchmark():
-    print("=" * 95)
-    print("BENCHMARK NORMALIZER: STATIC 3-TIER vs HYBRID RAG-ASSISTED ONTOLOGY LINKING (TIER 4)")
-    print("=" * 95)
+    print("=" * 105)
+    print("E2: NORMALIZER BENCHMARK ON 100 REALISTIC OOD & EMERGING/CONFUSABLE CASES (50 MERGE + 50 DISTINCT)")
+    print("=" * 105)
 
     t0 = time.time()
     linker = SemanticOntologyLinker()
     ok = linker.ensure_ontology_index()
-    print(f"[Index] Canonical Ontology BGE-M3 index ready={ok} ({len(linker._canonical_entries)} unique canonical skills) in {time.time()-t0:.1f}s")
     if not ok:
-        print("ERROR: Ollama bge-m3 not available!")
+        print("ERROR: Ollama bge-m3 unavailable!")
         return
+    print(f"[Index] Canonical Ontology ready ({len(linker._canonical_entries)} unique canonical skills) in {time.time()-t0:.2f}s")
 
-    norm_static = SkillNormalizer(enable_semantic_linking=False)
-    norm_hybrid = SkillNormalizer(enable_semantic_linking=True)
-    norm_hybrid._linker = linker
+    # Đánh giá không ghi đè cache production để đo thuần thuật toán (save_cache=False)
+    static_merge_ok, cos_merge_ok, hyb_merge_ok = 0, 0, 0
+    merge_details = []
+    for raw, exp in OOD_MERGE_50:
+        # 1. Static 3-Tier
+        st_name = CANONICAL_ALIASES_MAP[raw.lower()][0] if raw.lower() in CANONICAL_ALIASES_MAP else raw.title()
+        static_merge_ok += int(st_name.lower() == exp.lower())
 
-    # --- PART A: Controlled 30-case OOD & Emerging Benchmark ---
-    static_merge_ok = 0
-    hybrid_merge_ok = 0
-    merge_rows = []
-
-    for raw, expected in OOD_MERGE_CASES:
-        # Static baseline (ignore cache)
-        s_name = raw.title() if raw.lower() not in CANONICAL_ALIASES_MAP else CANONICAL_ALIASES_MAP[raw.lower()][0]
-        s_ok = s_name.lower() == expected.lower()
-        static_merge_ok += int(s_ok)
-
-        h_res = linker.link_ood_skill(raw, use_llm_disambiguator=True, save_cache=False)
-        h_name = h_res["canonical_name"]
-        h_ok = h_name.lower() == expected.lower()
-        hybrid_merge_ok += int(h_ok)
-        merge_rows.append({
-            "raw": raw, "expected": expected, "static": s_name, "hybrid": h_name,
-            "decision": h_res["decision"], "top_cos": h_res["top_cosine"], "hybrid_ok": h_ok,
-        })
-
-    # Distinct / Emerging preservation test (must NOT false-merge into forbidden wrong targets)
-    cos_only_safe = 0
-    hybrid_safe = 0
-    distinct_rows = []
-
-    for raw, expected, forbidden in OOD_DISTINCT_CASES:
-        forb_set = {f.lower() for f in forbidden}
-        # Cosine-only baseline (threshold 0.78 without LLM disambiguator)
+        # 2. Naive Cosine-Only (>= 0.78)
         cands = linker.retrieve_top_k(raw, top_k=1)
-        c_only_name = cands[0]["canonical_name"] if (cands and cands[0]["cosine"] >= 0.78) else raw
-        cos_only_safe += int(c_only_name.lower() not in forb_set)
+        co_name = cands[0]["canonical_name"] if (cands and cands[0]["cosine"] >= 0.78) else raw
+        cos_merge_ok += int(co_name.lower() == exp.lower())
 
+        # 3. GEM Tier-4 RAG + Qwen2.5-7B Disambiguator
+        h_res = linker.link_ood_skill(raw, use_llm_disambiguator=True, save_cache=False)
+        h_ok = h_res["canonical_name"].lower() == exp.lower()
+        hyb_merge_ok += int(h_ok)
+        merge_details.append({"raw": raw, "expected": exp, "hybrid": h_res["canonical_name"], "decision": h_res["decision"], "cos": h_res["top_cosine"], "ok": h_ok})
+
+    static_safe_ok, cos_safe_ok, hyb_safe_ok = 0, 0, 0
+    distinct_details = []
+    for raw, forbidden in OOD_DISTINCT_50:
+        forb_set = {f.lower() for f in forbidden}
+        # Static không gộp OOD nên mặc định không gộp nhầm
+        static_safe_ok += 1
+
+        # Naive Cosine-Only (>= 0.78) -> dễ gộp nhầm công nghệ mới/anh em!
+        cands = linker.retrieve_top_k(raw, top_k=1)
+        co_name = cands[0]["canonical_name"] if (cands and cands[0]["cosine"] >= 0.78) else raw
+        co_safe = (co_name.lower() not in forb_set) and (co_name.lower() == raw.lower())
+        cos_safe_ok += int(co_safe)
+
+        # GEM Tier-4 RAG + Qwen2.5-7B Disambiguator
         h_res = linker.link_ood_skill(raw, use_llm_disambiguator=True, save_cache=False)
         h_name = h_res["canonical_name"]
-        h_ok = h_name.lower() not in forb_set
-        hybrid_safe += int(h_ok)
-        distinct_rows.append({
-            "raw": raw, "hybrid": h_name, "decision": h_res["decision"],
-            "top_cos": h_res["top_cosine"], "top_cand": h_res.get("top_candidate"), "safe": h_ok,
-        })
+        h_safe = (h_name.lower() not in forb_set) and (h_res["decision"] == "NEW_CONCEPT")
+        hyb_safe_ok += int(h_safe)
+        distinct_details.append({"raw": raw, "hybrid": h_name, "decision": h_res["decision"], "cos": h_res["top_cosine"], "top_cand": h_res.get("top_candidate"), "safe": h_safe})
 
-    print(f"\n[Part A — Controlled 30-Case OOD & Confusable Benchmark]")
-    print(f"  1. OOD Variant Merge Accuracy (15 cases):")
-    print(f"     - Static 3-Tier Normalizer     : {static_merge_ok}/15 ({static_merge_ok*100/15:.1f}%)")
-    print(f"     - Hybrid RAG + LLM Disambig    : {hybrid_merge_ok}/15 ({hybrid_merge_ok*100/15:.1f}%)")
-    print(f"  2. Emerging / Non-Mergeable Safety (15 cases — zero false merge):")
-    print(f"     - Naive Cosine-Only (>=0.78)   : {cos_only_safe}/15 ({cos_only_safe*100/15:.1f}%)")
-    print(f"     - Hybrid RAG + LLM Disambig    : {hybrid_safe}/15 ({hybrid_safe*100/15:.1f}%)")
-    print(f"  3. Combined 30-Case Overall Accuracy:")
-    print(f"     - Static 3-Tier Normalizer     : {(static_merge_ok + 15)}/30 ({(static_merge_ok + 15)*100/30:.1f}%)")
-    print(f"     - Hybrid RAG + LLM Disambig    : {(hybrid_merge_ok + hybrid_safe)}/30 ({(hybrid_merge_ok + hybrid_safe)*100/30:.1f}%)")
+    rows = [
+        {
+            "method": "1. Static 3-Tier Normalizer (GEM v1)",
+            "ood_merge_acc_pct": round(static_merge_ok * 100.0 / 50, 1),
+            "distinct_safety_pct": round(static_safe_ok * 100.0 / 50, 1),
+            "overall_acc_pct": round((static_merge_ok + static_safe_ok) * 100.0 / 100, 1),
+        },
+        {
+            "method": "2. Naive Cosine-Only (>= 0.78, no LLM)",
+            "ood_merge_acc_pct": round(cos_merge_ok * 100.0 / 50, 1),
+            "distinct_safety_pct": round(cos_safe_ok * 100.0 / 50, 1),
+            "overall_acc_pct": round((cos_merge_ok + cos_safe_ok) * 100.0 / 100, 1),
+        },
+        {
+            "method": "3. GEM Tier-4 RAG + Qwen2.5-7B Disambiguator",
+            "ood_merge_acc_pct": round(hyb_merge_ok * 100.0 / 50, 1),
+            "distinct_safety_pct": round(hyb_safe_ok * 100.0 / 50, 1),
+            "overall_acc_pct": round((hyb_merge_ok + hyb_safe_ok) * 100.0 / 100, 1),
+        },
+    ]
 
-    # --- PART B: Real PostgreSQL TopCV OOD Compression ---
-    print("\n[Part B — Real TopCV Database OOD Compression (Top 60 OOD Tech Skills)]")
-    engine = create_engine(_get_db_uri())
-    df_tech = pd.read_sql(
-        """
-        SELECT skill, COUNT(DISTINCT doc_id) AS jd_cnt
-        FROM extracted_skills
-        WHERE source_type = 'job' AND verifier_status = 'ACCEPT' AND type = 'TECHNOLOGY'
-        GROUP BY skill
-        ORDER BY jd_cnt DESC;
-        """,
-        engine,
-    )
-
-    total_raw_unique = len(df_tech)
-    static_unique = set()
-    ood_rows = []
-    for _, row in df_tech.iterrows():
-        sk = str(row["skill"]).strip()
-        if not sk:
-            continue
-        low = sk.lower()
-        if low in CANONICAL_ALIASES_MAP:
-            static_unique.add(CANONICAL_ALIASES_MAP[low][0].lower())
-        else:
-            static_unique.add(sk.lower())
-            ood_rows.append((sk, int(row["jd_cnt"])))
-
-    top_ood = ood_rows[:60]
-    merged_real = []
-    new_concepts_real = []
-    for sk, cnt in top_ood:
-        res = linker.link_ood_skill(sk, use_llm_disambiguator=True, save_cache=False)
-        if res["decision"] in ("RAG_AUTO_MERGE", "RAG_LLM_MERGE"):
-            merged_real.append({"raw": sk, "jd_cnt": cnt, "merged_to": res["canonical_name"], "cos": res["top_cosine"], "decision": res["decision"]})
-        else:
-            new_concepts_real.append({"raw": sk, "jd_cnt": cnt, "canonical": res["canonical_name"], "cos": res["top_cosine"]})
-
-    # Lưu cache các liên kết thật từ DB TopCV để hệ thống web dùng ngay O(1)!
-    linker.save_links_cache()
-
-    print(f"  Total raw unique TECH strings in TopCV DB : {total_raw_unique}")
-    print(f"  Static 3-Tier unique count                : {len(static_unique)} (Compression: {(1 - len(static_unique)/max(total_raw_unique,1))*100:.1f}%)")
-    print(f"  Top-60 OOD resolved by Tier 4 RAG+LLM     : {len(merged_real)} merged into existing ontology | {len(new_concepts_real)} registered as NEW_CONCEPT")
-    print("  Sample real TopCV OOD merges:")
-    for m in merged_real[:10]:
-        print(f"    - '{m['raw']}' ({m['jd_cnt']} JDs) -> '{m['merged_to']}' (cos={m['cos']}, {m['decision']})")
-    print("  Sample real TopCV NEW_CONCEPT discoveries:")
-    for nc in new_concepts_real[:8]:
-        print(f"    - '{nc['raw']}' ({nc['jd_cnt']} JDs) -> NEW_CONCEPT '{nc['canonical']}' (top_cos={nc['cos']})")
+    print(f"\n[Results on 100 Cases (50 OOD Merge + 50 Emerging/Confusable Distinct) in {time.time()-t0:.1f}s]")
+    for r in rows:
+        print(f"  {r['method']:46s} | OOD Merge={r['ood_merge_acc_pct']:5.1f}% | Distinct Safety={r['distinct_safety_pct']:5.1f}% | Overall={r['overall_acc_pct']:5.1f}%")
 
     out_path = "data/gold/benchmark_normalizer_tier4.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(
             {
-                "controlled_benchmark": {
-                    "ood_merge_accuracy_static": round(static_merge_ok / 15, 4),
-                    "ood_merge_accuracy_hybrid": round(hybrid_merge_ok / 15, 4),
-                    "distinct_safety_cosine_only": round(cos_only_safe / 15, 4),
-                    "distinct_safety_hybrid": round(hybrid_safe / 15, 4),
-                    "overall_accuracy_static": round((static_merge_ok + 15) / 30, 4),
-                    "overall_accuracy_hybrid": round((hybrid_merge_ok + hybrid_safe) / 30, 4),
-                    "merge_details": merge_rows,
-                    "distinct_details": distinct_rows,
-                },
-                "real_topcv_ood": {
-                    "total_raw_unique_tech": total_raw_unique,
-                    "static_unique_tech": len(static_unique),
-                    "top_ood_evaluated": len(top_ood),
-                    "merged_count": len(merged_real),
-                    "new_concept_count": len(new_concepts_real),
-                    "merged_samples": merged_real,
-                    "new_concept_samples": new_concepts_real[:20],
-                },
+                "total_cases": 100,
+                "ood_merge_cases": 50,
+                "distinct_cases": 50,
+                "comparison_summary": rows,
+                "merge_details": merge_details,
+                "distinct_details": distinct_details,
             },
             f,
             ensure_ascii=False,
             indent=2,
         )
-    print(f"\nSaved Tier-4 Normalizer benchmark report to: {out_path}")
+    print(f"Saved 100-case E2 benchmark report to: {out_path}")
 
 
 if __name__ == "__main__":

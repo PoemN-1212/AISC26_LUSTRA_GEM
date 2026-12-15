@@ -14,7 +14,11 @@
       "Số lỗi ảo giác": 311,
       "Tỷ lệ ảo giác (%)": "6.42%",
       "Số lỗi vi phạm": 114,
-      "Tỷ lệ vi phạm (%)": "2.35%"
+      "Tỷ lệ vi phạm (%)": "2.35%",
+      "TECH Strict F1": "60.06%",
+      "TECH Relaxed P": "62.30%",
+      "TECH Relaxed R": "70.71%",
+      "TECH Relaxed F1": "66.24%"
     },
     {
       "Tên thực nghiệm": "1. + L1 Evidence Grounding",
@@ -29,7 +33,11 @@
       "Số lỗi ảo giác": 0,
       "Tỷ lệ ảo giác (%)": "0.00%",
       "Số lỗi vi phạm": 114,
-      "Tỷ lệ vi phạm (%)": "2.46%"
+      "Tỷ lệ vi phạm (%)": "2.46%",
+      "TECH Strict F1": "61.47%",
+      "TECH Relaxed P": "62.01%",
+      "TECH Relaxed R": "71.76%",
+      "TECH Relaxed F1": "66.53%"
     },
     {
       "Tên thực nghiệm": "2. + L1-L2 (+ Boundary Trim)",
@@ -44,7 +52,11 @@
       "Số lỗi ảo giác": 0,
       "Tỷ lệ ảo giác (%)": "0.00%",
       "Số lỗi vi phạm": 114,
-      "Tỷ lệ vi phạm (%)": "2.46%"
+      "Tỷ lệ vi phạm (%)": "2.46%",
+      "TECH Strict F1": "61.47%",
+      "TECH Relaxed P": "62.01%",
+      "TECH Relaxed R": "71.76%",
+      "TECH Relaxed F1": "66.53%"
     },
     {
       "Tên thực nghiệm": "3. + L1-L3 (+ Type Guard)",
@@ -59,7 +71,11 @@
       "Số lỗi ảo giác": 0,
       "Tỷ lệ ảo giác (%)": "0.00%",
       "Số lỗi vi phạm": 114,
-      "Tỷ lệ vi phạm (%)": "2.46%"
+      "Tỷ lệ vi phạm (%)": "2.46%",
+      "TECH Strict F1": "61.47%",
+      "TECH Relaxed P": "62.01%",
+      "TECH Relaxed R": "71.76%",
+      "TECH Relaxed F1": "66.53%"
     },
     {
       "Tên thực nghiệm": "4. + L1-L4 (+ Negative Rules)",
@@ -74,7 +90,11 @@
       "Số lỗi ảo giác": 0,
       "Tỷ lệ ảo giác (%)": "0.00%",
       "Số lỗi vi phạm": 38,
-      "Tỷ lệ vi phạm (%)": "0.83%"
+      "Tỷ lệ vi phạm (%)": "0.83%",
+      "TECH Strict F1": "61.43%",
+      "TECH Relaxed P": "62.23%",
+      "TECH Relaxed R": "71.44%",
+      "TECH Relaxed F1": "66.52%"
     },
     {
       "Tên thực nghiệm": "5. Verifier 5 Layers (+ Dedup, GEM v1)",
@@ -89,7 +109,11 @@
       "Số lỗi ảo giác": 0,
       "Tỷ lệ ảo giác (%)": "0.00%",
       "Số lỗi vi phạm": 38,
-      "Tỷ lệ vi phạm (%)": "0.89%"
+      "Tỷ lệ vi phạm (%)": "0.89%",
+      "TECH Strict F1": "61.43%",
+      "TECH Relaxed P": "62.23%",
+      "TECH Relaxed R": "71.44%",
+      "TECH Relaxed F1": "66.52%"
     },
     {
       "Tên thực nghiệm": "6. Verifier 6 Layers (+ Context/Negation, GEM v2)",
@@ -104,7 +128,30 @@
       "Số lỗi ảo giác": 0,
       "Tỷ lệ ảo giác (%)": "0.00%",
       "Số lỗi vi phạm": 0,
-      "Tỷ lệ vi phạm (%)": "0.00%"
+      "Tỷ lệ vi phạm (%)": "0.00%",
+      "TECH Strict F1": "61.49%",
+      "TECH Relaxed P": "62.34%",
+      "TECH Relaxed R": "71.44%",
+      "TECH Relaxed F1": "66.58%"
+    },
+    {
+      "Tên thực nghiệm": "7. Full GEM Pipeline (Verifier 6L + Normalizer 4T)",
+      "Strict P": "41.87%",
+      "Strict R": "56.09%",
+      "Strict F1": "47.95%",
+      "Relaxed P": "46.92%",
+      "Relaxed R": "62.00%",
+      "Relaxed F1": "53.42%",
+      "F1 TECH": "63.33%",
+      "F1 ABILITY": "9.75%",
+      "Số lỗi ảo giác": 0,
+      "Tỷ lệ ảo giác (%)": "0.00%",
+      "Số lỗi vi phạm": 0,
+      "Tỷ lệ vi phạm (%)": "0.00%",
+      "TECH Strict F1": "63.33%",
+      "TECH Relaxed P": "62.01%",
+      "TECH Relaxed R": "71.87%",
+      "TECH Relaxed F1": "66.58%"
     }
   ],
   "v6_rejection_breakdown": {
@@ -119,96 +166,32 @@
     "TRIMMED_FILLER_WORDS": 1
   },
   "adversarial_stress_test": {
-    "total_cases": 10,
-    "v5_accuracy": 0.2,
-    "v6_accuracy": 1.0,
-    "details": [
-      {
-        "case": "VN Negation - Không yêu cầu Kubernetes",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_NEGATED_SKILL"
-        ]
+    "total_cases": 60,
+    "v5_correct": 16,
+    "v5_accuracy": 0.2667,
+    "v6_correct": 58,
+    "v6_accuracy": 0.9667,
+    "by_group": {
+      "VN_NEGATION": {
+        "total": 15,
+        "v5_ok": 0,
+        "v6_ok": 14
       },
-      {
-        "case": "VN Negation - Chưa cần kinh nghiệm Rust",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_NEGATED_SKILL"
-        ]
+      "EN_NEGATION": {
+        "total": 15,
+        "v5_ok": 0,
+        "v6_ok": 14
       },
-      {
-        "case": "VN Post-Negation - Kafka là không bắt buộc",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_NEGATED_SKILL"
-        ]
+      "BENEFIT_OR_TRAP": {
+        "total": 15,
+        "v5_ok": 1,
+        "v6_ok": 15
       },
-      {
-        "case": "EN Negation - No prior experience in Scala",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_NEGATED_SKILL"
-        ]
-      },
-      {
-        "case": "EN Negation - Not required to know GraphQL",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_NEGATED_SKILL"
-        ]
-      },
-      {
-        "case": "Benefits Section - Annual leaves / probation",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_NON_SKILL_BENEFIT_OR_DEMOGRAPHIC"
-        ]
-      },
-      {
-        "case": "Apply Section - Submit CV via Facebook",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_BENEFITS_OR_APPLY_SECTION"
-        ]
-      },
-      {
-        "case": "Demographic / Years of Experience",
-        "expected_valid": false,
-        "v5_valid": true,
-        "v6_valid": false,
-        "v6_issue": [
-          "CONTEXT_NON_SKILL_BENEFIT_OR_DEMOGRAPHIC"
-        ]
-      },
-      {
-        "case": "Positive Control 1 - Required Python (Must KEEP)",
-        "expected_valid": true,
-        "v5_valid": true,
-        "v6_valid": true,
-        "v6_issue": []
-      },
-      {
-        "case": "Positive Control 2 - Skill mentioned both in Requirements AND Benefits (Must KEEP)",
-        "expected_valid": true,
-        "v5_valid": true,
-        "v6_valid": true,
-        "v6_issue": []
+      "HARD_POSITIVE": {
+        "total": 15,
+        "v5_ok": 15,
+        "v6_ok": 15
       }
-    ]
+    }
   }
 }
