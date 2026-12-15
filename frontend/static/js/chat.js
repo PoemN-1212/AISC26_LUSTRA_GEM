@@ -24,7 +24,12 @@ export function appendUserMessage(text) {
   const div = document.createElement("div");
   div.className = "chat-bubble-container user";
   div.innerHTML = `
-    <div class="avatar user" title="Sinh viên / Thí sinh UIT">SV</div>
+    <div class="avatar user" title="Sinh viên / Thí sinh UIT" aria-label="Sinh viên">
+      <svg class="user-avatar-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+        <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+      </svg>
+    </div>
     <div class="bubble-wrapper">
       <div class="bubble-content">
         <div class="bubble-body">
@@ -43,8 +48,12 @@ export function appendGemMessage(markdownText) {
   const div = document.createElement("div");
   div.className = "chat-bubble-container gem";
   div.innerHTML = `
-    <div class="avatar gem" title="GEM AI Advisor (AISC 2026)">
-      <img src="/static/assets/gem_logo.png" class="avatar-logo-img" alt="GEM">
+    <div class="gem-sender-row">
+      <div class="avatar gem" title="Lustra — GEM AI Advisor (AISC 2026)">
+        <img src="/static/assets/lustra_avatar.png?v=2" class="avatar-logo-img" alt="Lustra GEM">
+      </div>
+      <span class="gem-sender-name">Lustra</span>
+      <span class="gem-sender-badge">GEM Advisor</span>
     </div>
     <div class="bubble-wrapper">
       <div class="bubble-content">
@@ -78,26 +87,79 @@ export function appendGemMessage(markdownText) {
   scrollToBottom();
 }
 
+let _pipelineStepperTimer = null;
+
+function removeTypingIndicator(id) {
+  if (_pipelineStepperTimer) {
+    clearInterval(_pipelineStepperTimer);
+    _pipelineStepperTimer = null;
+  }
+  document.getElementById(id)?.remove();
+}
+
 function appendTypingIndicator() {
   const id = `typing-${Date.now()}`;
   const container = document.getElementById("chat-messages");
   if (!container) return id;
+  if (_pipelineStepperTimer) clearInterval(_pipelineStepperTimer);
+
+  const steps = [
+    { tag: "Qdrant Hybrid", text: "Truy xuất ngữ nghĩa BGE-M3 (1024d) + Sparse IDF trên 1,732 JDs TopCV" },
+    { tag: "ONNX Reranker", text: "Chấm lại độ khớp Cross-Encoder & kiểm định cổng CRAG Gate" },
+    { tag: "Exact PC-SKP", text: "Tối ưu hóa kỹ năng theo quỹ thời gian & chặn Over-engineering" },
+    { tag: "Git Artifacts", text: "Tổng hợp bằng chứng kỹ thuật bàn giao & lộ trình Sprint" },
+  ];
+
   const div = document.createElement("div");
   div.id = id;
   div.className = "chat-bubble-container gem";
   div.innerHTML = `
-    <div class="avatar gem"><img src="/static/assets/gem_logo.png" class="avatar-logo-img" alt="GEM"></div>
-    <div class="bubble-content" style="color: var(--text-muted); font-style: italic;">
-      <span>GEM đang phân tích độ vênh kỹ năng và đối chiếu TopCV</span>
-      <span class="typing-dots">
-        <span class="typing-dot"></span>
-        <span class="typing-dot"></span>
-        <span class="typing-dot"></span>
-      </span>
+    <div class="gem-sender-row">
+      <div class="avatar gem" title="Lustra — GEM AI Advisor (AISC 2026)"><img src="/static/assets/lustra_avatar.png?v=2" class="avatar-logo-img" alt="Lustra GEM"></div>
+      <span class="gem-sender-name">Lustra</span>
+      <span class="gem-sender-badge">Đang phân tích</span>
+    </div>
+    <div class="bubble-wrapper">
+      <div class="bubble-content pipeline-trace-card">
+        <div class="pipeline-trace-header">
+          <span class="pipeline-trace-spinner"></span>
+          <span class="pipeline-trace-title">GEM v3.0 Engine đang chạy chẩn đoán thực nghiệm...</span>
+        </div>
+        <div class="pipeline-trace-steps">
+          ${steps.map((s, idx) => `
+            <div class="pipeline-step ${idx === 0 ? "active" : ""}" data-step-idx="${idx}">
+              <span class="pipeline-step-dot"></span>
+              <span class="pipeline-step-tag">${s.tag}</span>
+              <span class="pipeline-step-text">${s.text}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
     </div>
   `;
   container.appendChild(div);
   scrollToBottom();
+
+  let currentStep = 0;
+  _pipelineStepperTimer = setInterval(() => {
+    const el = document.getElementById(id);
+    if (!el) {
+      clearInterval(_pipelineStepperTimer);
+      _pipelineStepperTimer = null;
+      return;
+    }
+    if (currentStep < steps.length - 1) {
+      const prevEl = el.querySelector(`.pipeline-step[data-step-idx="${currentStep}"]`);
+      if (prevEl) {
+        prevEl.classList.remove("active");
+        prevEl.classList.add("done");
+      }
+      currentStep += 1;
+      const nextEl = el.querySelector(`.pipeline-step[data-step-idx="${currentStep}"]`);
+      if (nextEl) nextEl.classList.add("active");
+    }
+  }, 1100);
+
   return id;
 }
 
@@ -106,11 +168,8 @@ export function initChat() {
   if (!container) return;
   container.innerHTML = "";
   appendGemMessage(
-    "👋 Chào bạn! Mình là **GEM** — Nền tảng AI định hướng và khớp nối năng lực Đồ án CNTT với xu hướng tuyển dụng (AISC 2026 - UIT).\n\n" +
-      "Bạn đang có ý tưởng làm đề tài gì cho đồ án tốt nghiệp sắp tới? Hãy chia sẻ tự do:\n" +
-      "• **Bài toán muốn giải quyết** (ví dụ: OLAP Bank Transaction Fraud, Web E-Commerce, Hệ thống Bệnh viện,...)\n" +
-      "• **Vị trí nghề nghiệp đang hướng tới** (Data Engineer, AI Engineer, Backend, DevOps,...)\n" +
-      "• **Quỹ thời gian & công nghệ mong muốn** (3 tháng, 6 tháng, Python, Java,...)"
+    "Chào bạn! Mình là **Lustra** — trợ lý cố vấn đồ án của **GEM**.\n\n" +
+      "Bạn đang ấp ủ ý tưởng đồ án gì thế? Cứ kể tự nhiên cho mình nghe về **đề tài bạn thích**, **vị trí bạn muốn nhắm tới** (Backend, Data, AI, DevOps...) hoặc **quỹ thời gian** hiện có — mình sẽ đối chiếu trực tiếp với dữ liệu tuyển dụng TopCV để cùng bạn chốt hướng làm vừa sức mà vẫn ghi điểm mạnh trên CV nhé!"
   );
 }
 
@@ -142,6 +201,9 @@ export function loadDemoProject(type) {
   } else if (type === "ai") {
     state.projectTopic = "Hệ thống Y tế Hỗ trợ Chẩn đoán Hình ảnh & Bệnh án (HealthTech AI)";
     sendQuickPrompt("Tôi muốn làm hệ thống y tế hỗ trợ chẩn đoán hình ảnh và phân tích bệnh án cho bệnh viện, hướng tới AI Engineer.");
+  } else if (type === "crag") {
+    state.projectTopic = "Hệ thống Điều khiển Tàu ngầm Tự hành bằng Sóng Thủy âm (CRAG Gate Test)";
+    sendQuickPrompt("Tôi muốn làm đồ án điều khiển tàu ngầm tự hành bằng sóng thủy âm trong 1 tháng.");
   }
 }
 
@@ -172,7 +234,7 @@ export async function handleChatSubmit(e) {
 
   try {
     const data = await sendChatMessage(state.sessionId, text);
-    document.getElementById(typingId)?.remove();
+    removeTypingIndicator(typingId);
 
     state.sessionId = data.session_id;
     appendGemMessage(data.reply);
@@ -192,7 +254,7 @@ export async function handleChatSubmit(e) {
       showToast("✓ Đã cập nhật Báo cáo Định hướng & Thu hẹp Skill Gap!", "success");
     }
   } catch (err) {
-    document.getElementById(typingId)?.remove();
+    removeTypingIndicator(typingId);
     appendGemMessage("⚠️ Xin lỗi, đã có lỗi kết nối tới máy chủ GEM. Vui lòng kiểm tra lại dịch vụ Backend (port 8000).");
     showToast("Lỗi kết nối Backend", "error");
     console.error("Chat error:", err);

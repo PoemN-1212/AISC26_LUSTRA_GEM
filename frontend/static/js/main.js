@@ -73,6 +73,37 @@ function toggleTheme() {
   showToast(next === "light" ? "Đã chuyển sang Giao diện Sáng" : "Đã chuyển sang Giao diện Tối", "info");
 }
 
+function initPresentationMode() {
+  const saved = localStorage.getItem("gem_presentation_mode") === "true";
+  document.documentElement.setAttribute("data-presentation", String(saved));
+  const btn = document.getElementById("presentation-toggle-btn");
+  const label = document.getElementById("presentation-toggle-label");
+  if (btn) {
+    btn.classList.toggle("active", saved);
+    btn.setAttribute("aria-pressed", String(saved));
+  }
+  if (label) label.textContent = saved ? "Đang Trình chiếu" : "Trình chiếu";
+}
+
+function togglePresentationMode() {
+  const current = document.documentElement.getAttribute("data-presentation") === "true";
+  const next = !current;
+  document.documentElement.setAttribute("data-presentation", String(next));
+  localStorage.setItem("gem_presentation_mode", String(next));
+  const btn = document.getElementById("presentation-toggle-btn");
+  const label = document.getElementById("presentation-toggle-label");
+  if (btn) {
+    btn.classList.toggle("active", next);
+    btn.setAttribute("aria-pressed", String(next));
+  }
+  if (label) label.textContent = next ? "Đang Trình chiếu" : "Trình chiếu";
+  setTimeout(resizeMarketCharts, 120);
+  showToast(
+    next ? "Đã bật Chế độ Trình chiếu (Phóng to chữ cho máy chiếu)" : "Đã tắt Chế độ Trình chiếu",
+    "info"
+  );
+}
+
 function switchTab(tabId) {
   document.querySelectorAll(".tab-pane").forEach(pane => {
     const active = pane.id === `tab-pane-${tabId}`;
@@ -117,6 +148,7 @@ function bindEvents() {
   });
   document.getElementById("btn-print-report")?.addEventListener("click", printAssessmentReport);
   document.getElementById("starter-kit-btn")?.addEventListener("click", openExportModal);
+  document.getElementById("presentation-toggle-btn")?.addEventListener("click", togglePresentationMode);
   document.getElementById("theme-toggle-btn")?.addEventListener("click", toggleTheme);
 
   // Chat controls
@@ -243,6 +275,7 @@ function bindEvents() {
 document.addEventListener("DOMContentLoaded", () => {
   setSwitchTabCallback(switchTab);
   initTheme();
+  initPresentationMode();
   bindEvents();
   initChat();
   renderEmptyBlueprint();
