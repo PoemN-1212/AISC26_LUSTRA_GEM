@@ -478,15 +478,15 @@
               <h3 class="about-card-title">Công thức Định lượng Điểm Thực Chiến</h3>
             </div>
             <p class="about-text">
-              Điểm thực chiến trong GEM được tính toán minh bạch qua mô hình toán học:
+              Điểm thực chiến trong GEM được tính toán minh bạch qua mô hình toán học tất định (trọng số hiệu chuẩn khách quan bằng phương pháp <b>CRITIC Weighting</b>):
             </p>
             <div class="math-formula-box">
-              <code>R_market = round(0.35 × S_semantic + 0.65 × C_potential)</code>
+              <code>R_market = round(0.47 × S_semantic + 0.53 × C_potential)</code>
             </div>
             <ul class="about-list">
-              <li><b>S_semantic:</b> Độ tương đồng ngữ nghĩa giữa đồ án và kho JD (Cosine qua BGE-M3 trên Qdrant).</li>
-              <li><b>C_baseline:</b> Độ bao phủ kỹ năng tự nhiên của đồ án trước khi can thiệp.</li>
-              <li><b>C_potential:</b> Độ bao phủ tiềm năng sau khi thực hiện các hành động bổ sung.</li>
+              <li><b>S_semantic (47%):</b> Độ tương đồng ngữ nghĩa giữa đồ án và kho JD (Qdrant Hybrid BGE-M3 + Reranker + CRAG Gate, chuẩn hóa theo phân vị thực nghiệm).</li>
+              <li><b>C_baseline:</b> Độ bao phủ kỹ năng tự nhiên của đồ án trước khi can thiệp (trọng số RD-IDF &amp; Distinct-JD TopCV).</li>
+              <li><b>C_potential (53%):</b> Độ bao phủ tiềm năng sau khi áp dụng bộ giải tối ưu <b>Exact PC-SKP</b> trong quỹ giờ <code>B(T) = 6 + 10T</code>.</li>
               <li><b>Δ_reduction:</b> Tỷ lệ thu hẹp Skill Gap thực tế mà đồ án mang lại.</li>
             </ul>
           </div>

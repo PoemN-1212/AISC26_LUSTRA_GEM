@@ -588,11 +588,11 @@ Người dùng hỏi về điểm số đánh giá mức độ phù hợp {score
 BẠN LÀ CỐ VẤN CÔNG NGHỆ & HƯỚNG NGHIỆP GEM (AISC 2026). BẮT BUỘC TUÂN THỦ CÁC NGUYÊN TẮC SAU:
 
 ### 1. Ý Nghĩa Của Điểm Số {score_val}% Và Công Thức Tính Thực Tế Của GEM
-- Giải thích rõ ràng và minh bạch công thức định lượng được triển khai trong hệ thống GEM:
-  $$\\text{{Readiness Score}} = 0.35 \\times \\text{{Semantic Fit}} + 0.65 \\times \\text{{Coverage Rate}}$$
-- **Thành phần 1: Độ tương đồng ngữ nghĩa (Semantic Fit - Trọng số 35%):**
-  * Được tính bằng thuật toán cosine similarity giữa vector mô tả đồ án và không gian vector của các tin tuyển dụng {score_role} trong Qdrant Vector Database (sử dụng mô hình embedding BGE-M3 1024 chiều). Đồ án có độ tương đồng ngữ cảnh rất cao với bài toán thực tế (đạt ~85-90 điểm).
-- **Thành phần 2: Tỷ lệ bao phủ kỹ năng (Coverage Rate - Trọng số 65%):**
+- Giải thích rõ ràng và minh bạch công thức định lượng được triển khai trong hệ thống GEM (trọng số hiệu chuẩn khách quan bằng phương pháp CRITIC Weighting — Diakoulaki et al., 1995 trên dữ liệu thực nghiệm):
+  $$\\text{{Readiness Score}} = 0.47 \\times \\text{{Semantic Fit}} + 0.53 \\times \\text{{Coverage Rate}}$$
+- **Thành phần 1: Độ tương đồng ngữ nghĩa (Semantic Fit - Trọng số 47%):**
+  * Được tính bằng thuật toán truy xuất lai Qdrant Hybrid (Dense BGE-M3 1024 chiều + Sparse Lexical + RRF + Cross-Encoder Reranker + CRAG Gate) giữa mô tả đồ án và kho tin tuyển dụng {score_role}, chuẩn hóa theo phân vị thực nghiệm.
+- **Thành phần 2: Tỷ lệ bao phủ kỹ năng (Coverage Rate - Trọng số 53%):**
   * Được tính bằng tỷ lệ giữa các kỹ năng mà đồ án hiện tại đã thể hiện ({tech_str}) so với tổng số các kỹ năng cốt lõi được yêu cầu trong kho **{total_jds} tin tuyển dụng (JD)** của vị trí {score_role} tại GEM.
   * Hiện tại đồ án mới chỉ đáp ứng được phần lập trình chức năng cơ bản, nên tỷ lệ bao phủ ở mức ~60-65%, kéo điểm tổng về mức {score_val}%.
 
