@@ -226,17 +226,18 @@ export function formatMarkdown(text) {
       const restOfBlock = block.slice(headingMatch[0].length).trim();
       const restHtml = restOfBlock ? `<div class="heading-subcontent">${formatBlockContent(restOfBlock)}</div>` : "";
 
-      let iconHtml = '<span class="heading-icon-badge default">💎 Chẩn đoán</span>';
-      if (headingContent.includes("1.") || headingContent.includes("Nền tảng") || headingContent.includes("Điểm mạnh")) {
-        iconHtml = '<span class="heading-icon-badge strength">🎯 Điểm mạnh sẵn có</span>';
-      } else if (headingContent.includes("2.") || headingContent.includes("Khoảng cách") || headingContent.includes("Actionable Gaps")) {
-        iconHtml = '<span class="heading-icon-badge gap">⚡ Gaps cần lấp đầy</span>';
-      } else if (headingContent.includes("3.") || headingContent.includes("Cảnh báo") || headingContent.includes("Over-Engineering")) {
+      const lowerHeading = headingContent.toLowerCase();
+      let iconHtml = '<span class="heading-icon-badge default">💎 Phân tích</span>';
+      if (lowerHeading.includes("câu hỏi") || lowerHeading.includes("💬") || lowerHeading.includes("probing") || lowerHeading.includes("đồng hành")) {
+        iconHtml = '<span class="heading-icon-badge question">💬 Tương tác</span>';
+      } else if (lowerHeading.includes("cảnh báo") || lowerHeading.includes("over-engineering") || lowerHeading.includes("sa lầy") || lowerHeading.includes("tạm hoãn") || lowerHeading.includes("3.")) {
         iconHtml = '<span class="heading-icon-badge warning">⚠️ Tránh sa lầy</span>';
-      } else if (headingContent.includes("4.") || headingContent.includes("bước tiếp theo") || headingContent.includes("Lộ trình")) {
-        iconHtml = '<span class="heading-icon-badge next">🚀 Bước tiếp theo</span>';
-      } else if (headingContent.includes("Câu hỏi") || headingContent.includes("💬") || headingContent.includes("Probing")) {
-        iconHtml = '<span class="heading-icon-badge question">💬 Câu hỏi phản hồi</span>';
+      } else if (lowerHeading.includes("khoảng cách") || lowerHeading.includes("khoảng trống") || lowerHeading.includes("gap") || lowerHeading.includes("lấp đầy") || lowerHeading.includes("bổ sung") || lowerHeading.includes("2.")) {
+        iconHtml = '<span class="heading-icon-badge gap">⚡ Cần bổ sung</span>';
+      } else if (lowerHeading.includes("lộ trình") || lowerHeading.includes("bước tiếp theo") || lowerHeading.includes("sprint") || lowerHeading.includes("kế hoạch") || lowerHeading.includes("4.")) {
+        iconHtml = '<span class="heading-icon-badge next">🚀 Lộ trình</span>';
+      } else if (lowerHeading.includes("bản chất") || lowerHeading.includes("nền tảng") || lowerHeading.includes("điểm mạnh") || lowerHeading.includes("mổ xẻ") || lowerHeading.includes("cốt lõi") || lowerHeading.includes("1.")) {
+        iconHtml = '<span class="heading-icon-badge strength">🎯 Trọng tâm</span>';
       }
 
       return `
@@ -264,21 +265,41 @@ export function formatMarkdown(text) {
       `;
     }
 
-    // Interactive Probing Numbered Group
+    // Interactive Probing Numbered Group (ONLY when items are actual questions containing '?')
     if (/^1\.\s+[\s\S]+\n2\.\s+[\s\S]+/.test(block)) {
       const items = block.split(/\n(?=\d+\.\s+)/);
-      const itemsHtml = items.map(item => {
+      const questionCount = items.filter(it => it.includes("?")).length;
+      const isQuestionGroup = questionCount >= Math.ceil(items.length / 2);
+
+      if (isQuestionGroup) {
+        const itemsHtml = items.map(item => {
+          const m = item.match(/^(\d+)\.\s+([\s\S]+)$/);
+          if (!m) return `<p class="chat-line">${formatInline(item)}</p>`;
+          const plainQ = m[2].replace(/\*\*/g, "").replace(/`/g, "").trim();
+          const shortQ = plainQ.length > 70 ? `${plainQ.slice(0, 67)}...` : plainQ;
+          return `
+            <div class="chat-probing-card" data-reply-prompt="${escapeHtml(`Về câu hỏi "${shortQ}"`)}" title="Nhấn để trả lời câu hỏi này">
+              <div class="probing-number">${m[1]}</div>
+              <div class="probing-text">${formatInline(m[2])}</div>
+              <span class="probing-action-hint">✍️ Trả lời</span>
+            </div>
+          `;
+        }).join("");
+        return `<div class="chat-probing-group">${itemsHtml}</div>`;
+      }
+
+      // Non-question numbered list: render clean numbered insight items (no 'Trả lời' button)
+      const listHtml = items.map(item => {
         const m = item.match(/^(\d+)\.\s+([\s\S]+)$/);
         if (!m) return `<p class="chat-line">${formatInline(item)}</p>`;
         return `
-          <div class="chat-probing-card" data-reply-prompt="Câu trả lời cho câu ${m[1]}" title="Nhấn để trả lời câu hỏi này">
-            <div class="probing-number">${m[1]}</div>
-            <div class="probing-text">${formatInline(m[2])}</div>
-            <span class="probing-action-hint">✍️ Trả lời</span>
+          <div class="chat-bullet-item">
+            <span class="probing-number" style="width:20px;height:20px;font-size:0.7rem;flex-shrink:0;">${m[1]}</span>
+            <span class="bullet-text">${formatInline(m[2])}</span>
           </div>
         `;
       }).join("");
-      return `<div class="chat-probing-group">${itemsHtml}</div>`;
+      return `<div class="chat-bullet-list">${listHtml}</div>`;
     }
 
     return `<div class="chat-text-paragraph">${formatBlockContent(block)}</div>`;

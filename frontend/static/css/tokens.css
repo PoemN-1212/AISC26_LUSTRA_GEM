@@ -5,43 +5,44 @@
 
 :root,
 [data-theme="light"] {
-  /* CLEAN EDITORIAL LIGHT THEME (DEFAULT) */
-  --bg-main: #f6f7f9;
+  /* GEM Crystal Executive Light Theme (Projector-Optimized High Contrast) */
+  --bg-main: #f4f6fb;
   --bg-surface: #ffffff;
   --bg-card: #f8fafc;
-  --bg-card-hover: #f1f5f9;
-  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-card-hover: #eef2ff;
+  --bg-glass: rgba(255, 255, 255, 0.94);
   --bg-input: #ffffff;
 
-  --border-subtle: #e5e7eb;
-  --border-highlight: #d1d5db;
-  --border-accent: rgba(37, 99, 235, 0.3);
+  --border-subtle: #e2e8f0;
+  --border-highlight: #cbd5e1;
+  --border-accent: rgba(37, 99, 235, 0.34);
 
-  /* Academic Royal Blue Primary + Restrained Semantic Accents */
+  /* GEM Crystal Palette: Deep Indigo + Sapphire + Emerald */
+  --accent-indigo: #1e3a8a;
   --accent-cyan: #2563eb;
-  --accent-cyan-glow: rgba(37, 99, 235, 0.14);
+  --accent-cyan-glow: rgba(37, 99, 235, 0.16);
   --accent-purple: #4f46e5;
-  --accent-purple-glow: rgba(79, 70, 229, 0.14);
+  --accent-purple-glow: rgba(79, 70, 229, 0.16);
   --accent-emerald: #059669;
-  --accent-emerald-glow: rgba(5, 150, 105, 0.14);
+  --accent-emerald-glow: rgba(5, 150, 105, 0.16);
   --accent-amber: #d97706;
-  --accent-amber-glow: rgba(217, 119, 6, 0.14);
+  --accent-amber-glow: rgba(217, 119, 6, 0.16);
   --accent-rose: #dc2626;
-  --accent-rose-glow: rgba(220, 38, 38, 0.14);
+  --accent-rose-glow: rgba(220, 38, 38, 0.16);
 
   --text-primary: #0f172a;
-  --text-secondary: #475569;
+  --text-secondary: #334155;
   --text-muted: #64748b;
 
-  /* Clean Solid / Subtle Surfaces (No Neon Cyberpunk Gradients) */
-  --gradient-gem: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  /* Crystal Surfaces & Subtle Editorial Gradients */
+  --gradient-gem: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
   --gradient-card: #ffffff;
-  --gradient-user-bubble: #2563eb;
-  --gradient-readiness: #ffffff;
+  --gradient-user-bubble: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  --gradient-readiness: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-glow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-glow: 0 8px 24px rgba(30, 58, 138, 0.09);
 
   --radius-sm: 6px;
   --radius-md: 10px;

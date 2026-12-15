@@ -27,6 +27,43 @@ function getScoreColor(score) {
   return "var(--accent-amber)";
 }
 
+function formatProofArtifacts(rawText) {
+  const safe = escapeHtml(rawText || "");
+  return safe.replace(
+    /(\b(?:Dockerfile|docker-compose\.ya?ml|README\.md|openapi\.ya?ml|swagger\.json|pytest\.ini|Makefile|requirements\.txt|\.github\/workflows\/[\w.-]+|[\w./-]+\.(?:ya?ml|json|sql|py|ts|tsx|js|sh|tf|md)|tests\/[\w./-]*)\b)/g,
+    '<code class="git-file-chip">$1</code>'
+  );
+}
+
+function animateGaugeScore(targetScore) {
+  const numEl = document.getElementById("gauge-score-num");
+  const circleEl = document.getElementById("gauge-fill-circle");
+  if (!numEl || !circleEl) return;
+
+  const finalVal = Math.max(0, Math.min(100, Math.round(Number(targetScore) || 0)));
+  const finalOffset = calculateGaugeOffset(finalVal);
+
+  circleEl.style.transition = "none";
+  circleEl.style.strokeDashoffset = "283";
+  void circleEl.getBoundingClientRect();
+  circleEl.style.transition = "stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease";
+  circleEl.style.strokeDashoffset = String(finalOffset);
+
+  const duration = 680;
+  const start = performance.now();
+  const tick = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    numEl.textContent = String(Math.round(finalVal * eased));
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      numEl.textContent = String(finalVal);
+    }
+  };
+  requestAnimationFrame(tick);
+}
+
 export function generateRadarSvg(baselinePct, potentialPct) {
   const cx = 200;
   const cy = 132;
@@ -80,71 +117,104 @@ export function generateRadarSvg(baselinePct, potentialPct) {
 export function renderEmptyBlueprint() {
   const container = document.getElementById("blueprint-content");
   if (!container) return;
+  document.getElementById("blueprint-header-exports")?.classList.remove("has-report");
 
   container.innerHTML = `
-    <div class="empty-blueprint-state">
-      <div class="empty-icon-wrapper">
-        <span class="empty-icon">
-          <svg class="ui-icon ui-icon-xl" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-        </span>
+    <div class="empty-blueprint-state executive-showcase">
+      <div class="showcase-hero">
+        <div class="showcase-eyebrow">
+          <span class="showcase-live-dot"></span>
+          <span>SHIFT-LEFT CAREER ALIGNMENT · GEM v3.0</span>
+        </div>
+        <h3 class="showcase-title">Định lượng Độ vênh Kỹ năng &amp; Chuẩn hóa Bằng chứng Đồ án IT</h3>
+        <p class="showcase-desc">
+          Khớp nối trực tiếp ý tưởng đồ án với dữ liệu tuyển dụng thực tế TopCV, tính điểm thực chiến tất định <code>R_market</code> và chống Over-engineering bằng tối ưu hóa tổ hợp <b>PC-SKP</b>.
+        </p>
+
+        <div class="showcase-kpi-strip">
+          <div class="showcase-kpi">
+            <span class="showcase-kpi-val">1,732</span>
+            <span class="showcase-kpi-lbl">JDs TopCV Sạch</span>
+          </div>
+          <div class="showcase-kpi">
+            <span class="showcase-kpi-val emerald">31,982</span>
+            <span class="showcase-kpi-lbl">Skills · 0% Ảo giác</span>
+          </div>
+          <div class="showcase-kpi">
+            <span class="showcase-kpi-val indigo">529</span>
+            <span class="showcase-kpi-lbl">Đồ án GitHub</span>
+          </div>
+        </div>
+
+        <div class="showcase-pipeline-strip">
+          <span class="pipe-node"><b>1.</b> Qdrant Hybrid BGE-M3</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node"><b>2.</b> ONNX Reranker</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node"><b>3.</b> CRAG Gate</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node"><b>4.</b> Exact PC-SKP</span>
+        </div>
       </div>
-      <h3 class="empty-title">Chưa có ý tưởng nào được phân tích</h3>
-      <p class="empty-desc">
-        Nhập mô tả bài toán đồ án ở khung bên trái hoặc chọn nhanh một đề tài mẫu bên dưới để xem báo cáo Skill Gap.
-      </p>
 
       <div class="demo-showcase-box">
-        <div class="demo-showcase-label">Đề tài mẫu trải nghiệm nhanh (1-Click)</div>
+        <div class="demo-showcase-label">Kịch bản Demo Hội đồng (1-Click Live Run)</div>
         <div class="demo-showcase-buttons">
           <button type="button" class="demo-btn" data-demo="olap">
             <span class="demo-btn-icon">
               <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </span>
             <div class="demo-btn-text">
-              <b>OLAP Big Data &amp; Fraud Detection</b>
-              <span>Data Engineer · ClickHouse &amp; dbt · 3 Tháng</span>
+              <div class="demo-btn-top">
+                <b>OLAP Big Data &amp; Fraud Detection</b>
+                <span class="demo-case-tag tag-blue">CRAG HIGH · Data Engineer</span>
+              </div>
+              <span>ClickHouse, dbt, Airflow · Đối chiếu 100% JD thực tế · 3 Tháng</span>
             </div>
             <span class="demo-arrow">→</span>
           </button>
+
           <button type="button" class="demo-btn" data-demo="ecom">
             <span class="demo-btn-icon">
               <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             </span>
             <div class="demo-btn-text">
-              <b>Web E-Commerce Đa Kênh Tích Hợp</b>
-              <span>Backend Developer · PostgreSQL &amp; Redis · 3 Tháng</span>
+              <div class="demo-btn-top">
+                <b>Web E-Commerce Đa Kênh Tích Hợp</b>
+                <span class="demo-case-tag tag-emerald">Backend · PC-SKP Tối ưu</span>
+              </div>
+              <span>PostgreSQL, Redis, Docker · Thử chuyển 3 Tháng → 1 Tháng để xem PC-SKP</span>
             </div>
             <span class="demo-arrow">→</span>
           </button>
+
           <button type="button" class="demo-btn" data-demo="ai">
             <span class="demo-btn-icon">
               <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
             </span>
             <div class="demo-btn-text">
-              <b>Hệ Thống Y Tế &amp; Chẩn Đoán AI</b>
-              <span>AI / Machine Learning Engineer · FastAPI &amp; Model Serving</span>
+              <div class="demo-btn-top">
+                <b>Hệ Thống Y Tế &amp; Chẩn Đoán Hình Ảnh AI</b>
+                <span class="demo-case-tag tag-purple">AI / ML Engineer</span>
+              </div>
+              <span>FastAPI Model Serving, PyTorch, Docker · Lộ trình chuẩn triển khai</span>
             </div>
             <span class="demo-arrow">→</span>
           </button>
-        </div>
-      </div>
 
-      <div class="empty-features-grid">
-        <div class="empty-feature-item">
-          <b>Đo Điểm Thực Chiến</b>
-          <span>Lượng hóa độ vênh năng lực theo công thức chuẩn TopCV</span>
-        </div>
-        <div class="empty-feature-item">
-          <b>Mô phỏng Kỹ năng Động</b>
-          <span>Bật/tắt công nghệ để xem điểm thay đổi theo thời gian thực</span>
-        </div>
-        <div class="empty-feature-item">
-          <b>Khớp Tin Tuyển Dụng</b>
-          <span>Đối chiếu tin tuyển dụng thực tế sát nhất với đồ án</span>
-        </div>
-        <div class="empty-feature-item">
-          <b>Gói Khởi Động Đồ Án</b>
-          <span>Xuất sẵn docker-compose, README và báo cáo nộp GVHD</span>
+          <button type="button" class="demo-btn demo-btn-crag" data-demo="crag">
+            <span class="demo-btn-icon">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <div class="demo-btn-text">
+              <div class="demo-btn-top">
+                <b>Điều Khiển Tàu Ngầm Tự Hành (Đề Tài Ngách)</b>
+                <span class="demo-case-tag tag-amber">Test CRAG Gate · Chống Bịa</span>
+              </div>
+              <span>Kiểm chứng hệ thống trung thực cảnh báo khi độ khớp JD TopCV thấp</span>
+            </div>
+            <span class="demo-arrow">→</span>
+          </button>
         </div>
       </div>
     </div>
@@ -512,8 +582,10 @@ export function renderBlueprint(bp) {
                 <div class="action-field"><b>🎯 Lý do kỹ thuật:</b> ${escapeHtml(g.why_needed)}</div>
                 <div class="action-field"><b>🛠️ Hành động triển khai:</b> ${escapeHtml(g.action_item)}</div>
                 <div class="proof-artifact-box">
-                  <span>📦</span>
-                  <div class="proof-artifact-text"><b>Bằng chứng nộp Git:</b> ${escapeHtml(g.proof_deliverable)}</div>
+                  <span class="proof-artifact-icon" aria-hidden="true">
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+                  </span>
+                  <div class="proof-artifact-text"><b>Bằng chứng nộp Git:</b> ${formatProofArtifacts(g.proof_deliverable)}</div>
                 </div>
               </div>
             `;
@@ -605,6 +677,8 @@ export function renderBlueprint(bp) {
   }
 
   container.innerHTML = html;
+  document.getElementById("blueprint-header-exports")?.classList.add("has-report");
+  animateGaugeScore(score);
 }
 
 export function handleSkillToggle(checkbox) {
