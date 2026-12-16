@@ -128,13 +128,13 @@ class SkillGapEngine:
         time_months: int = 3,
     ) -> Dict[str, Any]:
         """
-        Tính toán 100% tất định (Deterministic Math) cho toàn bộ chỉ số Readiness Score:
-        1. S_semantic: Trung bình có trọng số thứ hạng Top-K similarity_score từ Qdrant (BGE-M3 Cosine)
-           hoặc SQL Fallback (hiệu chuẩn phân bố BGE-M3 [0.30, 0.85] -> [0, 100]).
+        Tính toán 100% tất định (Deterministic Math - GEM v4.0) cho toàn bộ chỉ số Readiness Score:
+        1. S_semantic: Trung bình có trọng số thứ hạng DCG (w_i = 1/log2(i+1)) trên Top-K BGE-M3 Cosine
+           từ Qdrant Hybrid (hiệu chuẩn phân vị thực nghiệm [0.27, 0.72] -> [0, 100]).
         2. C_baseline & C_potential: Độ bao phủ có trọng số demand_pct thực tế từ TopCV role_profile:
              C_baseline  = sum(w(s) for s in Covered) / W_total
              C_potential = sum(w(s) for s in Covered U Actionable) / W_total
-        3. R_market = round(0.35 * S_semantic + 0.65 * C_potential)
+        3. R_market = round(0.47 * S_semantic + 0.53 * C_potential) (CRITIC Weighting - Diakoulaki et al., 1995)
         """
         # 1. Xây dựng bảng tra cứu trọng số demand_pct thật từ TopCV
         demand_map: Dict[str, float] = {}

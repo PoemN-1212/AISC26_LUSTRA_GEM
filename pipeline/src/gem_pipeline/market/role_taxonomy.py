@@ -3,8 +3,8 @@ Role Taxonomy and Career Classification Patterns.
 Dự án GEM (LUSTRA_GEM) - UIT AISC'26
 
 Cấu trúc Phân tầng 2 Cấp (Hierarchical Career Taxonomy):
-Cấp 1: NGHỀ (Domain / Lĩnh vực lớn - 12 Nhóm)
-Cấp 2: VỊ TRÍ CHUYÊN MÔN (Specific Job Roles - 34 Vị trí)
+Cấp 1: NGHỀ (Domain / Lĩnh vực lớn - 13 Nhóm)
+Cấp 2: VỊ TRÍ CHUYÊN MÔN (Specific Job Roles - 40 Vị trí định nghĩa / 37 có dữ liệu TopCV)
 Kèm biểu thức chính quy (Regex Patterns) tối ưu cho việc nhận diện trên tiêu đề và mô tả tuyển dụng TopCV.
 """
 

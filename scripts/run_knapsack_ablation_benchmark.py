@@ -202,7 +202,7 @@ def run_benchmark():
                 if m_name.startswith("5."):
                     s["total_solve_ms"] += float(pc_sum.get("solve_time_ms", 0.0))
 
-    print("\n--- E4: 5-Way Comparison on 180 Real Project x Time-Budget Cases ---")
+    print("\n--- E4: 5-Way Comparison on 300 Real Project x Time-Budget Cases ---")
     e4_rows = []
     for m_name in methods:
         s = stats[m_name]

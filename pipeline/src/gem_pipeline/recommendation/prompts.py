@@ -12,7 +12,7 @@ def build_idea_analysis_prompt(idea_text: str) -> str:
 Nhiệm vụ: Phân tích sâu sắc ý tưởng đề tài đồ án của sinh viên sau:
 Ý tưởng: "{idea_text}"
 
-Hãy đánh giá nghiệp vụ, các thách thức kỹ thuật và lựa chọn 2-3 vị trí việc làm phù hợp nhất trong 34 vị trí việc làm IT (như Software Engineer, Backend Developer, Frontend Developer, Fullstack, AI / Machine Learning Engineer, Data Engineer, Data Analyst, Automation Tester, DevOps / Cloud, Embedded / IoT, Information Security, Business Analyst,...).
+Hãy đánh giá nghiệp vụ, các thách thức kỹ thuật và lựa chọn 2-3 vị trí việc làm phù hợp nhất trong 40 vị trí việc làm IT (như Software Engineer, Backend Developer, Frontend Developer, Fullstack, AI / Machine Learning Engineer, Data Engineer, Data Analyst, Automation Tester, DevOps / Cloud, Embedded / IoT, Information Security, Business Analyst,...).
 
 Trả về DUY NHẤT một chuỗi JSON hợp lệ theo đúng cấu trúc sau (không kèm markdown giải thích):
 {{

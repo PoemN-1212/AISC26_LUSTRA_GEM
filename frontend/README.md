@@ -1,40 +1,38 @@
-# 🎨 GEM Frontend Web Application
+# 🎨 GEM Frontend Web Application (Clean SaaS v7.0 · Lustra Co-Pilot)
 
-Giao diện Người dùng Tương tác (UI/UX) cho Hệ thống Cố vấn Ý tưởng Đồ án & Định hướng Nghề nghiệp IT (GEM - AISC 2026).
-
----
-
-## 📌 Công nghệ Sử dụng
-* **Core:** React 18 + TypeScript
-* **Build Tool:** Vite 5
-* **Icon Set:** Lucide React
-* **Styling:** Modern CSS (Glassmorphism, Dark Mode, Responsive Design)
+Giao diện Web App SPA mô-đun hóa (Zero-Build, phục vụ trực tiếp qua FastAPI tại `http://127.0.0.1:8000/`) cho Nền tảng **GEM v4.0** (AISC'26 — Đội LUSTRA).
 
 ---
 
-## 🚀 Hướng dẫn Cài đặt & Khởi chạy
+## 📌 Kiến trúc & Công nghệ
 
-```bash
-cd frontend
+- **Core:** Modular HTML5 + Vanilla JavaScript ES Modules (`frontend/static/js/*.js`) — không cần chạy riêng Node/Vite server khi demo Chung kết.
+- **Styling:** Hệ thống Design Tokens & 9 stylesheet tách mô-đun (`tokens.css`, `layout.css`, `chat.css`, `blueprint.css`, `market.css`, `modals.css`, `about.css`, `competition.css`, `print.css` chuẩn in PDF A4).
+- **Charts Offline:** `Chart.js` tích hợp cục bộ trong `frontend/static/vendor/` (hoạt động mượt ngay cả khi không có Internet).
+- **Nhận diện Thương hiệu:** Logo GEM (Light/Dark) + Linh vật **Lustra** (`lustra_avatar.png`, `lustra_mascot_full.png`).
 
-# Cài đặt các dependencies
-npm install
+---
 
-# Khởi chạy server phát triển (Dev server)
-npm run dev
+## 🚀 Cách chạy Giao diện
+
+Giao diện được FastAPI mount trực tiếp tại `/` và `/static/`:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Ứng dụng sẽ khả dụng tại: [http://localhost:5173](http://localhost:5173)
+Truy cập ngay: **http://127.0.0.1:8000/**
 
 ---
 
-## 🌟 Các Phân hệ Chức năng Chính
-1. **AI Ideation Co-Pilot (Giao diện Chat Cố vấn):**
-   - Hộp thoại tương tác đa lượt với GEM Co-Pilot.
-   - Nhận diện ý tưởng đề tài, tự động hiển thị gợi ý nghề nghiệp và kiến trúc 3 lớp.
-2. **Interactive 3-Layer Blueprint:**
-   - Thẻ hiển thị trực quan: *Lớp 1 (Core Stack)*, *Lớp 2 (Career Boosters)*, *Lớp 3 (AI/Data Extension)*.
-   - Lộ trình Sprint theo các tháng trực quan hóa theo timeline.
-3. **Market Intelligence Dashboard:**
-   - Biểu đồ phân bổ 12 Lĩnh vực nghề nghiệp IT tại Việt Nam.
-   - Bảng xếp hạng Top công nghệ có nhu cầu tuyển dụng cao nhất theo từng vị trí (TopCV).
+## 🌟 3 Phân hệ Chức năng Chính
+
+1. **Tab 1 — Cố vấn Định hướng Đồ án (`Lustra Co-Pilot` & `Project Blueprint`):**
+   - Khung chat đa lượt tự nhiên kèm hiệu ứng tiến trình pipeline và câu hỏi gợi mở 1-click.
+   - 4 kịch bản demo sẵn (bao gồm kịch bản *Tàu ngầm tự hành* kiểm chứng **CRAG Gate**).
+   - Báo cáo Skill Gap v4.0: Vòng điểm chạy số động (`animateGaugeScore`), dải kiểm toán công thức CRITIC (`R_market = 0.47 × S_sem + 0.53 × C_pot`), biểu ngữ CRAG & PC-SKP, bộ mô phỏng bật/tắt kỹ năng trực tiếp, chip bằng chứng Git, và nút xuất **PDF A4 / Gói Khởi động ZIP**.
+2. **Tab 2 — Thị trường Tuyển dụng (`Market Intelligence Explorer`):**
+   - **5 Biểu đồ tương tác offline:** Độ lệch Cung–Cầu (`1.732` JD TopCV vs. `529` Repo GitHub), Cơ cấu **13 Lĩnh vực CNTT**, Lương trung vị (`1.017` JD), Động lượng kỹ năng (MoM), Giá trị kinh tế kỹ năng.
+   - Tra cứu chi tiết và **So sánh trực tiếp 2 vị trí việc làm** trong 37 vị trí chuyên môn.
+3. **Tab 3 — Thuyết minh Đề tài:** Triết lý Shift-Left, công thức định lượng v4.0, kiến trúc 3 lớp và đội ngũ LUSTRA.

@@ -123,7 +123,7 @@ function appendTypingIndicator() {
       <div class="bubble-content pipeline-trace-card">
         <div class="pipeline-trace-header">
           <span class="pipeline-trace-spinner"></span>
-          <span class="pipeline-trace-title">GEM v3.0 Engine đang chạy chẩn đoán thực nghiệm...</span>
+          <span class="pipeline-trace-title">GEM v4.0 Engine đang chạy chẩn đoán thực nghiệm...</span>
         </div>
         <div class="pipeline-trace-steps">
           ${steps.map((s, idx) => `
