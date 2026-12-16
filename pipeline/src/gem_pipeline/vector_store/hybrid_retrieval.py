@@ -9,10 +9,10 @@ Cung cấp 3 thành phần truy xuất hiện đại (2024-2026):
 2. BgeM3OnnxReranker (Cross-Encoder Reranker đọc chéo):
    - Dùng trực tiếp BAAI/bge-reranker-v2-m3-int8 (ONNX lượng tử hóa nhẹ qua fastembed, không cần PyTorch).
    - Tinh lọc Top-20 ứng viên từ Hybrid RRF xuống Top-5 bằng Cross-Attention đa ngữ Việt–Anh.
-3. CRAG Gate (Corrective RAG — Cổng kiểm duyệt độ tin cậy 3 mức):
-   - HIGH (>= 0.65): Dùng trực tiếp kết quả truy xuất.
-   - AMBIGUOUS (0.45 - 0.65): Tự động kích hoạt Query Expansion từ Hồ sơ kỹ năng vị trí để tìm lại vòng 2.
-   - LOW (< 0.45): Cảnh báo đề tài ngách / ít JD tương ứng, tránh ép khớp JD rác.
+3. CRAG Gate (Corrective RAG — Cổng kiểm duyệt độ tin cậy 3 mức hiệu chuẩn Youden's J):
+   - HIGH (>= 0.50): Dùng trực tiếp kết quả truy xuất.
+   - AMBIGUOUS (0.44 - 0.50): Tự động kích hoạt Query Expansion từ Hồ sơ kỹ năng vị trí để tìm lại vòng 2.
+   - LOW (< 0.44): Cảnh báo đề tài ngách / ít JD tương ứng, tránh ép khớp JD rác.
 """
 
 import math

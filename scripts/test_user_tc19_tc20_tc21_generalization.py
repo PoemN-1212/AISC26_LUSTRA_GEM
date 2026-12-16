@@ -107,10 +107,10 @@ def run_tc21_generalized(consultant):
 
     reply_lower = reply.lower()
 
-    # 1. Công thức và thành phần điểm
-    assert any(k in reply_lower for k in ["semantic fit", "độ tương đồng ngữ nghĩa", "bge-m3", "cosine", "vector"]), "Phải có thành phần Semantic Fit (35%)"
-    assert any(k in reply_lower for k in ["coverage", "tỷ lệ bao phủ", "bao phủ kỹ năng", "trọng số"]), "Phải có thành phần Coverage Rate (65%)"
-    assert any(k in reply_lower for k in ["0.35", "35%", "0.65", "65%"]), "Phải nêu công thức định lượng 0.35 * Semantic + 0.65 * Coverage"
+    # 1. Công thức và thành phần điểm (GEM v4.0 CRITIC)
+    assert any(k in reply_lower for k in ["semantic fit", "độ tương đồng ngữ nghĩa", "bge-m3", "cosine", "vector"]), "Phải có thành phần Semantic Fit (47%)"
+    assert any(k in reply_lower for k in ["coverage", "tỷ lệ bao phủ", "bao phủ kỹ năng", "trọng số"]), "Phải có thành phần Coverage Rate (53%)"
+    assert any(k in reply_lower for k in ["0.47", "47%", "0.53", "53%"]), "Phải nêu công thức định lượng 0.47 * Semantic + 0.53 * Coverage"
 
     # 2. Đúng số lượng JD của Data Engineer (23 JD)
     assert any(k in reply_lower for k in ["23", "data engineer"]), "Phải đối chiếu với tập JD của Data Engineer (23 JD)"

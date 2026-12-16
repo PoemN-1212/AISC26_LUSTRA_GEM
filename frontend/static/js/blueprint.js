@@ -124,7 +124,7 @@ export function renderEmptyBlueprint() {
       <div class="showcase-hero">
         <div class="showcase-eyebrow">
           <span class="showcase-live-dot"></span>
-          <span>SHIFT-LEFT CAREER ALIGNMENT · GEM v3.0</span>
+          <span>SHIFT-LEFT CAREER ALIGNMENT · GEM v4.0</span>
         </div>
         <h3 class="showcase-title">Định lượng Độ vênh Kỹ năng &amp; Chuẩn hóa Bằng chứng Đồ án IT</h3>
         <p class="showcase-desc">

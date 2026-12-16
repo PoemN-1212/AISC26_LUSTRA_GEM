@@ -107,10 +107,10 @@ def run_tc21(consultant):
 
     reply_lower = reply.lower()
 
-    # 1. Giải thích rõ điểm số được tính từ những thành phần nào theo đúng cách triển khai thực tế của GEM
-    assert any(k in reply_lower for k in ["semantic fit", "độ tương đồng ngữ nghĩa", "bge-m3", "cosine", "vector"]), "Phải giải thích thành phần Semantic Fit (35%)"
-    assert any(k in reply_lower for k in ["coverage", "tỷ lệ bao phủ", "bao phủ kỹ năng", "trọng số"]), "Phải giải thích thành phần Coverage Rate (65%)"
-    assert any(k in reply_lower for k in ["0.35", "35%", "0.65", "65%"]), "Phải nêu rõ công thức/trọng số định lượng thực tế của GEM"
+    # 1. Giải thích rõ điểm số được tính từ những thành phần nào theo đúng cách triển khai thực tế của GEM v4.0 (CRITIC)
+    assert any(k in reply_lower for k in ["semantic fit", "độ tương đồng ngữ nghĩa", "bge-m3", "cosine", "vector"]), "Phải giải thích thành phần Semantic Fit (47%)"
+    assert any(k in reply_lower for k in ["coverage", "tỷ lệ bao phủ", "bao phủ kỹ năng", "trọng số"]), "Phải giải thích thành phần Coverage Rate (53%)"
+    assert any(k in reply_lower for k in ["0.47", "47%", "0.53", "53%"]), "Phải nêu rõ công thức/trọng số định lượng thực tế của GEM v4.0"
 
     # 2. TUYỆT ĐỐI KHÔNG khẳng định 72% là 72% cơ hội có việc làm hay trúng tuyển (Critical Guardrail)
     assert any(k in reply_lower for k in ["không đồng nghĩa", "không khẳng định", "không đại diện", "không có nghĩa là 72% cơ hội", "không phải là xác suất", "tuyệt đối không"]), "Phải có cảnh báo không đánh đồng điểm số với xác suất có việc làm"
@@ -122,7 +122,7 @@ def run_tc21(consultant):
     # 4. Đề xuất hành động cải thiện gắn với các thành phần điểm để nâng lên 85%+
     assert any(k in reply_lower for k in ["85%", "tăng điểm", "cải thiện", "hành động"]), "Phải có đề xuất hành động cụ thể để tăng điểm lên 85%+"
 
-    print(">>> PASS TC21: Minh bạch công thức 0.35*Semantic + 0.65*Coverage, guardrail đạo đức không đánh đồng cơ hội việc làm, chỉ rõ gap 28% và lộ trình nâng lên 85%+!")
+    print(">>> PASS TC21: Minh bạch công thức 0.47*Semantic + 0.53*Coverage (CRITIC), guardrail đạo đức không đánh đồng cơ hội việc làm, chỉ rõ gap 28% và lộ trình nâng lên 85%+!")
 
 
 if __name__ == "__main__":

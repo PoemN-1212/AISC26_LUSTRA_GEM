@@ -588,13 +588,13 @@ class IdeationConsultant:
         return {
             "target_role": target_role,
             "score": score,
-            "formula": "Readiness Score = 0.35 * Semantic Fit + 0.65 * Coverage Rate",
-            "semantic_weight": 0.35,
-            "coverage_weight": 0.65,
+            "formula": "Readiness Score = 0.47 * Semantic Fit + 0.53 * Coverage Rate (CRITIC Weighting)",
+            "semantic_weight": 0.47,
+            "coverage_weight": 0.53,
             "total_jds": total_jds,
             "core_skills": core_skills,
             "boost_skills": boost_skills,
-            "vector_model": "BGE-M3 (1024 dims) qua Qdrant Vector Database",
+            "vector_model": "Qdrant Full Hybrid (BGE-M3 1024d + Sparse IDF + RRF + bge-reranker-v2-m3-int8 + CRAG)",
             "data_source": f"Kho dữ liệu tuyển dụng thực tế TopCV ({total_jds} JDs)",
         }
 

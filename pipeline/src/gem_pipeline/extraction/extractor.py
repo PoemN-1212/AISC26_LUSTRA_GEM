@@ -250,7 +250,7 @@ class SkillExtractor:
         prompt_type: str = "guideline"
     ) -> Tuple[List[VerificationResult], List[VerificationResult]]:
         """
-        Chế độ GEM Pipeline: Kết hợp Prompt LLM + Verifier 5 lớp.
+        Chế độ GEM Pipeline: Kết hợp Prompt LLM + Verifier 6 lớp tất định (v4.0).
         Trả về 2 danh sách:
         1. accepted_skills: Danh sách các kỹ năng hợp lệ / đã chuẩn hóa ranh giới.
         2. rejected_skills: Danh sách các kỹ năng bị loại bỏ kèm lý do (ảo giác, chức danh, từ thừa...).
